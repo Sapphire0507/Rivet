@@ -1,0 +1,25 @@
+# Testing
+
+- [@playwright/test](../notes/npm-playwright--test.md) · 1.66.0 · candidate · A high-level API to automate web browsers
+- [@sinonjs/fake-timers](../notes/npm-sinonjs--fake-timers.md) · 15.5.0 · review · Fake JavaScript timers
+- [@storybook/addon-a11y](../notes/npm-storybook--addon-a11y.md) · 11.0.7 · review · Storybook Addon A11y: Test UI component compliance with WCAG web accessibility standards
+- [@storybook/react](../notes/npm-storybook--react.md) · 11.0.7 · review · Storybook React renderer
+- [@testing-library/dom](../notes/npm-testing-library--dom.md) · 10.4.2 · candidate · Simple and complete DOM testing utilities that encourage good testing practices.
+- [@testing-library/jest-dom](../notes/npm-testing-library--jest-dom.md) · 8.0.0 · candidate · Custom jest matchers to test the state of the DOM
+- [@testing-library/react](../notes/npm-testing-library--react.md) · 16.3.3 · candidate · Simple and complete React DOM testing utilities that encourage good testing practices.
+- [@testing-library/user-event](../notes/npm-testing-library--user-event.md) · 14.6.15 · candidate · Fire events the same way the user does
+- [backstopjs](../notes/npm-backstopjs.md) · 6.3.25 · candidate · BackstopJS: Catch CSS curveballs.
+- [cypress](../notes/npm-cypress.md) · 16.6.0 · review · Cypress is a next generation front end testing tool built for the modern web
+- [fast-check](../notes/npm-fast-check.md) · 5.0.1 · candidate · Property based testing framework for JavaScript (like QuickCheck)
+- [happy-dom](../notes/npm-happy-dom.md) · 21.0.4 · candidate · Happy DOM is a JavaScript implementation of a web browser without its graphical user interface. It includ
+- [jest](../notes/npm-jest.md) · 30.5.2 · candidate · Delightful JavaScript Testing.
+- [jsdom](../notes/npm-jsdom.md) · 31.3.0 · candidate · A JavaScript implementation of many web standards
+- [looks-same](../notes/npm-looks-same.md) · 10.0.1 · candidate · Pure node.js library for comparing PNG-images, taking into account human color perception.
+- [msw](../notes/npm-msw.md) · 3.0.11 · candidate · The industry standard for API mocking in JavaScript.
+- [pixelmatch](../notes/npm-pixelmatch.md) · 8.0.0 · candidate · The smallest and fastest pixel-level image comparison library.
+- [playwright](../notes/npm-playwright.md) · 1.66.0 · candidate · A high-level API to automate web browsers
+- [pngjs](../notes/npm-pngjs.md) · 7.0.0 · candidate · PNG encoder/decoder in pure JS, supporting any bit size & interlace, async & sync with full test suite.
+- [puppeteer](../notes/npm-puppeteer.md) · 26.3.0 · review · A high-level API to control headless Chrome over the DevTools Protocol
+- [sinon](../notes/npm-sinon.md) · 22.1.0 · review · JavaScript test spies, stubs and mocks.
+- [vitest](../notes/npm-vitest.md) · 5.1.2 · candidate · Next generation testing framework powered by Vite
+- [webdriverio](../notes/npm-webdriverio.md) · 10.2.0 · candidate · Next-gen browser and mobile automation test framework for Node.js

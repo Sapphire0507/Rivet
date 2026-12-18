@@ -1,0 +1,62 @@
+[
+  [
+    "@shopify/polaris",
+    "13.9.5",
+    "Polaris React is deprecated and no longer maintained. For building Shopify admin experiences, use Polaris web components: https://shopify.dev/docs/api/polaris — archived docs for this package: https://shopify.github.io/polaris-react-archive/",
+    "https://registry.npmjs.org/@shopify/polaris/-/polaris-13.9.5.tgz"
+  ],
+  [
+    "@shoelace-style/shoelace",
+    "2.20.1",
+    "archived repository",
+    "https://registry.npmjs.org/@shoelace-style/shoelace/-/shoelace-2.20.1.tgz"
+  ],
+  [
+    "fontfaceobserver",
+    "2.3.0",
+    "No longer maintained. All modern browsers support the CSS Font Loading API (document.fonts and FontFace); use that instead.",
+    "https://registry.npmjs.org/fontfaceobserver/-/fontfaceobserver-2.3.0.tgz"
+  ],
+  [
+    "plaiceholder",
+    "3.0.0",
+    "archived repository",
+    "https://registry.npmjs.org/plaiceholder/-/plaiceholder-3.0.0.tgz"
+  ],
+  [
+    "handsontable",
+    "19.0.0",
+    "outside default scope",
+    "https://registry.npmjs.org/handsontable/-/handsontable-19.0.0.tgz"
+  ],
+  [
+    "prosemirror-state",
+    "1.4.4",
+    "archived repository",
+    "https://registry.npmjs.org/prosemirror-state/-/prosemirror-state-1.4.4.tgz"
+  ],
+  [
+    "codemirror",
+    "6.0.2",
+    "archived repository",
+    "https://registry.npmjs.org/codemirror/-/codemirror-6.0.2.tgz"
+  ],
+  [
+    "critters",
+    "0.0.25",
+    "Ownership of Critters has moved to the Nuxt team, who will be maintaining the project going forward. If you'd like to keep using Critters, please switch to the actively-maintained fork at https://github.com/danielroe/beasties",
+    "https://registry.npmjs.org/critters/-/critters-0.0.25.tgz"
+  ],
+  [
+    "@anthropic-ai/claude-code",
+    "2.1.351",
+    "outside default scope",
+    "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.351.tgz"
+  ],
+  [
+    "plyr",
+    "3.8.5",
+    "Plyr is deprecated and receives security updates only. Use Video.js 10 for new projects. Migration guide: https://videojs.org/docs/framework/html/guides/migrate-from-plyr",
+    "https://registry.npmjs.org/plyr/-/plyr-3.8.5.tgz"
+  ]
+]

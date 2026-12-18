@@ -1,0 +1,21 @@
+# Assets
+
+- [@dicebear/core](../notes/npm-dicebear--core.md) · 11.2.0 · candidate · Unique avatars from dozens of styles — deterministic, customizable, vector-based.
+- [@fortawesome/free-solid-svg-icons](../notes/npm-fortawesome--free-solid-svg-icons.md) · 7.3.1 · review · The iconic font, CSS, and SVG framework
+- [@heroicons/react](../notes/npm-heroicons--react.md) · 2.2.0 · candidate · React SVG icons in multiple stroke and fill treatments.
+- [@iconify/react](../notes/npm-iconify--react.md) · 6.0.5 · review · Iconify icon component for React.
+- [@phosphor-icons/react](../notes/npm-phosphor-icons--react.md) · 2.1.10 · candidate · A clean and friendly icon family for React
+- [@radix-ui/react-icons](../notes/npm-radix-ui--react-icons.md) · 1.3.2 · review · Radix UI React Icon Set
+- [@svgr/core](../notes/npm-svgr--core.md) · 8.1.0 · candidate · Transform SVG into React Components.
+- [@tabler/icons-react](../notes/npm-tabler--icons-react.md) · 3.59.0 · candidate · React SVG icons with stroke and size controls.
+- [@unpic/react](../notes/npm-unpic--react.md) · 1.0.2 · review · React component for responsive, high-performance images
+- [blurhash](../notes/npm-blurhash.md) · 2.0.5 · review · Encoder and decoder for the Wolt BlurHash algorithm.
+- [country-flag-icons](../notes/npm-country-flag-icons.md) · 1.6.20 · review · Vector (*.svg) country flag icons in 3x2 aspect ratio.
+- [flag-icons](../notes/npm-flag-icons.md) · 7.9.0 · candidate · SVG country flags and CSS integration. Check local display rules and avoid using flags as languages.
+- [lucide-react](../notes/npm-lucide-react.md) · 1.94.0 · review · A Lucide icon library package for React applications.
+- [perfect-freehand](../notes/npm-perfect-freehand.md) · 1.2.3 · candidate · Draw perfect pressure-sensitive freehand strokes.
+- [react-icons](../notes/npm-react-icons.md) · 5.7.0 · review · SVG React icons of popular icon packs using ES6 imports
+- [roughjs](../notes/npm-roughjs.md) · 4.6.6 · candidate · Create graphics using HTML Canvas or SVG with a hand-drawn, sketchy, appearance.
+- [sharp](../notes/npm-sharp.md) · 0.35.6 · candidate · High performance Node.js image processing, the fastest module to resize JPEG, PNG, WebP, GIF, AVIF and TI
+- [simple-icons](../notes/npm-simple-icons.md) · 16.41.0 · review · Brand SVG icons. Check trademark rules separately.
+- [svgo](../notes/npm-svgo.md) · 4.1.0 · candidate · SVGO is a Node.js library and command-line application for optimizing vector images.

@@ -1,0 +1,4191 @@
+[
+ [
+  "npm-axe-core--playwright",
+  "@axe-core/playwright",
+  "accessibility",
+  "review",
+  "Provides a method to inject and analyze web pages using axe",
+  "resources/notes/npm-axe-core--playwright.md"
+ ],
+ [
+  "npm-axe-core--react",
+  "@axe-core/react",
+  "accessibility",
+  "review",
+  "Dynamic accessibility analysis for React using axe-core",
+  "resources/notes/npm-axe-core--react.md"
+ ],
+ [
+  "npm-react-aria--visually-hidden",
+  "@react-aria/visually-hidden",
+  "accessibility",
+  "candidate",
+  "Spectrum UI components in React",
+  "resources/notes/npm-react-aria--visually-hidden.md"
+ ],
+ [
+  "npm-aria-hidden",
+  "aria-hidden",
+  "accessibility",
+  "candidate",
+  "Cast aria-hidden to everything, except...",
+  "resources/notes/npm-aria-hidden.md"
+ ],
+ [
+  "npm-aria-query",
+  "aria-query",
+  "accessibility",
+  "candidate",
+  "Programmatic access to the ARIA specification",
+  "resources/notes/npm-aria-query.md"
+ ],
+ [
+  "npm-axe-core",
+  "axe-core",
+  "accessibility",
+  "review",
+  "Accessibility engine for automated Web UI testing",
+  "resources/notes/npm-axe-core.md"
+ ],
+ [
+  "npm-dom-accessibility-api",
+  "dom-accessibility-api",
+  "accessibility",
+  "candidate",
+  "Compute accessible names and descriptions for DOM tests.",
+  "resources/notes/npm-dom-accessibility-api.md"
+ ],
+ [
+  "npm-eslint-plugin-jsx-a11y",
+  "eslint-plugin-jsx-a11y",
+  "accessibility",
+  "candidate",
+  "Static AST checker for accessibility rules on JSX elements.",
+  "resources/notes/npm-eslint-plugin-jsx-a11y.md"
+ ],
+ [
+  "npm-focus-trap",
+  "focus-trap",
+  "accessibility",
+  "candidate",
+  "Trap focus within a DOM node.",
+  "resources/notes/npm-focus-trap.md"
+ ],
+ [
+  "npm-focus-trap-react",
+  "focus-trap-react",
+  "accessibility",
+  "candidate",
+  "A React component that traps focus.",
+  "resources/notes/npm-focus-trap-react.md"
+ ],
+ [
+  "npm-jest-axe",
+  "jest-axe",
+  "accessibility",
+  "candidate",
+  "Custom Jest matcher for aXe for testing accessibility",
+  "resources/notes/npm-jest-axe.md"
+ ],
+ [
+  "npm-pa11y",
+  "pa11y",
+  "accessibility",
+  "review",
+  "Pa11y is your automated accessibility testing pal",
+  "resources/notes/npm-pa11y.md"
+ ],
+ [
+  "npm-react-focus-lock",
+  "react-focus-lock",
+  "accessibility",
+  "candidate",
+  "It is a trap! (for a focus)",
+  "resources/notes/npm-react-focus-lock.md"
+ ],
+ [
+  "npm-react-remove-scroll",
+  "react-remove-scroll",
+  "accessibility",
+  "candidate",
+  "Disables scroll outside of `children` node.",
+  "resources/notes/npm-react-remove-scroll.md"
+ ],
+ [
+  "npm-tabbable",
+  "tabbable",
+  "accessibility",
+  "candidate",
+  "Returns an array of all tabbable DOM nodes within a containing node.",
+  "resources/notes/npm-tabbable.md"
+ ],
+ [
+  "npm-wicg-inert",
+  "wicg-inert",
+  "accessibility",
+  "review",
+  "A polyfill for the proposed inert API",
+  "resources/notes/npm-wicg-inert.md"
+ ],
+ [
+  "npm-modelcontextprotocol--sdk",
+  "@modelcontextprotocol/sdk",
+  "agents",
+  "review",
+  "Model Context Protocol implementation for TypeScript",
+  "resources/notes/npm-modelcontextprotocol--sdk.md"
+ ],
+ [
+  "npm-modelcontextprotocol--server-filesystem",
+  "@modelcontextprotocol/server-filesystem",
+  "agents",
+  "review",
+  "MCP server for filesystem access",
+  "resources/notes/npm-modelcontextprotocol--server-filesystem.md"
+ ],
+ [
+  "npm-openai--codex",
+  "@openai/codex",
+  "agents",
+  "review",
+  "Codex CLI is a coding agent from OpenAI that runs locally on your computer.",
+  "resources/notes/npm-openai--codex.md"
+ ],
+ [
+  "npm-playwright--mcp",
+  "@playwright/mcp",
+  "agents",
+  "review",
+  "Playwright Tools for MCP",
+  "resources/notes/npm-playwright--mcp.md"
+ ],
+ [
+  "npm-upstash--context7-mcp",
+  "@upstash/context7-mcp",
+  "agents",
+  "candidate",
+  "MCP server for Context7",
+  "resources/notes/npm-upstash--context7-mcp.md"
+ ],
+ [
+  "npm-chrome-devtools-mcp",
+  "chrome-devtools-mcp",
+  "agents",
+  "review",
+  "MCP server for Chrome DevTools",
+  "resources/notes/npm-chrome-devtools-mcp.md"
+ ],
+ [
+  "npm-repomix",
+  "repomix",
+  "agents",
+  "review",
+  "A tool to pack repository contents to single file for AI consumption",
+  "resources/notes/npm-repomix.md"
+ ],
+ [
+  "npm-dicebear--core",
+  "@dicebear/core",
+  "assets",
+  "candidate",
+  "Unique avatars from dozens of styles — deterministic, customizable, vector-based.",
+  "resources/notes/npm-dicebear--core.md"
+ ],
+ [
+  "npm-fortawesome--free-solid-svg-icons",
+  "@fortawesome/free-solid-svg-icons",
+  "assets",
+  "review",
+  "The iconic font, CSS, and SVG framework",
+  "resources/notes/npm-fortawesome--free-solid-svg-icons.md"
+ ],
+ [
+  "npm-heroicons--react",
+  "@heroicons/react",
+  "assets",
+  "candidate",
+  "React SVG icons in multiple stroke and fill treatments.",
+  "resources/notes/npm-heroicons--react.md"
+ ],
+ [
+  "npm-iconify--react",
+  "@iconify/react",
+  "assets",
+  "review",
+  "Iconify icon component for React.",
+  "resources/notes/npm-iconify--react.md"
+ ],
+ [
+  "npm-phosphor-icons--react",
+  "@phosphor-icons/react",
+  "assets",
+  "candidate",
+  "A clean and friendly icon family for React",
+  "resources/notes/npm-phosphor-icons--react.md"
+ ],
+ [
+  "npm-radix-ui--react-icons",
+  "@radix-ui/react-icons",
+  "assets",
+  "review",
+  "Radix UI React Icon Set",
+  "resources/notes/npm-radix-ui--react-icons.md"
+ ],
+ [
+  "npm-svgr--core",
+  "@svgr/core",
+  "assets",
+  "candidate",
+  "Transform SVG into React Components.",
+  "resources/notes/npm-svgr--core.md"
+ ],
+ [
+  "npm-tabler--icons-react",
+  "@tabler/icons-react",
+  "assets",
+  "candidate",
+  "React SVG icons with stroke and size controls.",
+  "resources/notes/npm-tabler--icons-react.md"
+ ],
+ [
+  "npm-unpic--react",
+  "@unpic/react",
+  "assets",
+  "review",
+  "React component for responsive, high-performance images",
+  "resources/notes/npm-unpic--react.md"
+ ],
+ [
+  "npm-blurhash",
+  "blurhash",
+  "assets",
+  "review",
+  "Encoder and decoder for the Wolt BlurHash algorithm.",
+  "resources/notes/npm-blurhash.md"
+ ],
+ [
+  "npm-country-flag-icons",
+  "country-flag-icons",
+  "assets",
+  "review",
+  "Vector (*.svg) country flag icons in 3x2 aspect ratio.",
+  "resources/notes/npm-country-flag-icons.md"
+ ],
+ [
+  "npm-flag-icons",
+  "flag-icons",
+  "assets",
+  "candidate",
+  "SVG country flags and CSS integration. Check local display rules and avoid using flags as languages.",
+  "resources/notes/npm-flag-icons.md"
+ ],
+ [
+  "npm-lucide-react",
+  "lucide-react",
+  "assets",
+  "review",
+  "A Lucide icon library package for React applications.",
+  "resources/notes/npm-lucide-react.md"
+ ],
+ [
+  "npm-perfect-freehand",
+  "perfect-freehand",
+  "assets",
+  "candidate",
+  "Draw perfect pressure-sensitive freehand strokes.",
+  "resources/notes/npm-perfect-freehand.md"
+ ],
+ [
+  "npm-react-icons",
+  "react-icons",
+  "assets",
+  "review",
+  "SVG React icons of popular icon packs using ES6 imports",
+  "resources/notes/npm-react-icons.md"
+ ],
+ [
+  "npm-roughjs",
+  "roughjs",
+  "assets",
+  "candidate",
+  "Create graphics using HTML Canvas or SVG with a hand-drawn, sketchy, appearance.",
+  "resources/notes/npm-roughjs.md"
+ ],
+ [
+  "npm-sharp",
+  "sharp",
+  "assets",
+  "candidate",
+  "High performance Node.js image processing, the fastest module to resize JPEG, PNG, WebP, GIF, AVIF and TIFF images",
+  "resources/notes/npm-sharp.md"
+ ],
+ [
+  "npm-simple-icons",
+  "simple-icons",
+  "assets",
+  "review",
+  "Brand SVG icons. Check trademark rules separately.",
+  "resources/notes/npm-simple-icons.md"
+ ],
+ [
+  "npm-svgo",
+  "svgo",
+  "assets",
+  "candidate",
+  "SVGO is a Node.js library and command-line application for optimizing vector images.",
+  "resources/notes/npm-svgo.md"
+ ],
+ [
+  "npm-emotion--react",
+  "@emotion/react",
+  "css",
+  "candidate",
+  "> Simple styling in React.",
+  "resources/notes/npm-emotion--react.md"
+ ],
+ [
+  "npm-pandacss--dev",
+  "@pandacss/dev",
+  "css",
+  "candidate",
+  "User-facing Panda CSS development package",
+  "resources/notes/npm-pandacss--dev.md"
+ ],
+ [
+  "npm-tailwindcss--forms",
+  "@tailwindcss/forms",
+  "css",
+  "candidate",
+  "A plugin that provides a basic reset for form styles that makes form elements easy to override with utilities.",
+  "resources/notes/npm-tailwindcss--forms.md"
+ ],
+ [
+  "npm-tailwindcss--typography",
+  "@tailwindcss/typography",
+  "css",
+  "candidate",
+  "A Tailwind CSS plugin for automatically styling plain HTML content with beautiful typographic defaults.",
+  "resources/notes/npm-tailwindcss--typography.md"
+ ],
+ [
+  "npm-vanilla-extract--css",
+  "@vanilla-extract/css",
+  "css",
+  "candidate",
+  "Zero-runtime Stylesheets-in-TypeScript",
+  "resources/notes/npm-vanilla-extract--css.md"
+ ],
+ [
+  "npm-autoprefixer",
+  "autoprefixer",
+  "css",
+  "candidate",
+  "Parse CSS and add vendor prefixes to CSS rules using values from the Can I Use website",
+  "resources/notes/npm-autoprefixer.md"
+ ],
+ [
+  "npm-class-variance-authority",
+  "class-variance-authority",
+  "css",
+  "candidate",
+  "Class Variance Authority 🧬",
+  "resources/notes/npm-class-variance-authority.md"
+ ],
+ [
+  "npm-clsx",
+  "clsx",
+  "css",
+  "candidate",
+  "A tiny (239B) utility for constructing className strings conditionally.",
+  "resources/notes/npm-clsx.md"
+ ],
+ [
+  "npm-cssnano",
+  "cssnano",
+  "css",
+  "review",
+  "A modular CSS minifier, built on top of the PostCSS ecosystem.",
+  "resources/notes/npm-cssnano.md"
+ ],
+ [
+  "npm-less",
+  "less",
+  "css",
+  "review",
+  "CSS preprocessing with variables and mixins.",
+  "resources/notes/npm-less.md"
+ ],
+ [
+  "npm-lightningcss",
+  "lightningcss",
+  "css",
+  "review",
+  "A CSS parser, transformer, and minifier written in Rust",
+  "resources/notes/npm-lightningcss.md"
+ ],
+ [
+  "npm-modern-normalize",
+  "modern-normalize",
+  "css",
+  "candidate",
+  "Normalize browsers' default style",
+  "resources/notes/npm-modern-normalize.md"
+ ],
+ [
+  "npm-normalize-css",
+  "normalize.css",
+  "css",
+  "candidate",
+  "A modern alternative to CSS resets",
+  "resources/notes/npm-normalize-css.md"
+ ],
+ [
+  "npm-open-props",
+  "open-props",
+  "css",
+  "candidate",
+  "Reusable CSS custom properties for spacing, color and animation.",
+  "resources/notes/npm-open-props.md"
+ ],
+ [
+  "npm-postcss",
+  "postcss",
+  "css",
+  "candidate",
+  "Tool for transforming styles with JS plugins",
+  "resources/notes/npm-postcss.md"
+ ],
+ [
+  "npm-postcss-preset-env",
+  "postcss-preset-env",
+  "css",
+  "review",
+  "Convert modern CSS into something browsers understand",
+  "resources/notes/npm-postcss-preset-env.md"
+ ],
+ [
+  "npm-sass",
+  "sass",
+  "css",
+  "candidate",
+  "A pure JavaScript implementation of Sass.",
+  "resources/notes/npm-sass.md"
+ ],
+ [
+  "npm-styled-components",
+  "styled-components",
+  "css",
+  "candidate",
+  "Fast, expressive styling for React.",
+  "resources/notes/npm-styled-components.md"
+ ],
+ [
+  "npm-stylelint",
+  "stylelint",
+  "css",
+  "candidate",
+  "A mighty CSS linter that helps you avoid errors and enforce conventions.",
+  "resources/notes/npm-stylelint.md"
+ ],
+ [
+  "npm-stylus",
+  "stylus",
+  "css",
+  "candidate",
+  "Robust, expressive, and feature-rich CSS superset",
+  "resources/notes/npm-stylus.md"
+ ],
+ [
+  "npm-tailwind-merge",
+  "tailwind-merge",
+  "css",
+  "candidate",
+  "Merge Tailwind CSS classes without style conflicts",
+  "resources/notes/npm-tailwind-merge.md"
+ ],
+ [
+  "npm-tailwindcss",
+  "tailwindcss",
+  "css",
+  "candidate",
+  "A utility-first CSS framework for rapidly building custom user interfaces.",
+  "resources/notes/npm-tailwindcss.md"
+ ],
+ [
+  "npm-unocss",
+  "unocss",
+  "css",
+  "review",
+  "The instant on-demand Atomic CSS engine.",
+  "resources/notes/npm-unocss.md"
+ ],
+ [
+  "npm-glideapps--glide-data-grid",
+  "@glideapps/glide-data-grid",
+  "data",
+  "candidate",
+  "React data grid for beautifully displaying and editing large amounts of data with amazing performance.",
+  "resources/notes/npm-glideapps--glide-data-grid.md"
+ ],
+ [
+  "npm-nivo--bar",
+  "@nivo/bar",
+  "data",
+  "candidate",
+  "Bar chart layouts and renderers for React.",
+  "resources/notes/npm-nivo--bar.md"
+ ],
+ [
+  "npm-observablehq--plot",
+  "@observablehq/plot",
+  "data",
+  "candidate",
+  "A JavaScript library for exploratory data visualization.",
+  "resources/notes/npm-observablehq--plot.md"
+ ],
+ [
+  "npm-tanstack--react-table",
+  "@tanstack/react-table",
+  "data",
+  "candidate",
+  "Headless UI for building powerful tables & datagrids for React.",
+  "resources/notes/npm-tanstack--react-table.md"
+ ],
+ [
+  "npm-tanstack--react-virtual",
+  "@tanstack/react-virtual",
+  "data",
+  "candidate",
+  "Headless UI for virtualizing scrollable elements in React",
+  "resources/notes/npm-tanstack--react-virtual.md"
+ ],
+ [
+  "npm-visx--xychart",
+  "@visx/xychart",
+  "data",
+  "candidate",
+  "Composable cartesian coordinate chart built with visx primitives",
+  "resources/notes/npm-visx--xychart.md"
+ ],
+ [
+  "npm-xyflow--react",
+  "@xyflow/react",
+  "data",
+  "candidate",
+  "React Flow - A highly customizable React library for building node-based editors and interactive flow charts.",
+  "resources/notes/npm-xyflow--react.md"
+ ],
+ [
+  "npm-ag-grid-community",
+  "ag-grid-community",
+  "data",
+  "review",
+  "Advanced Data Grid / Data Table supporting Javascript / Typescript / React / Angular / Vue",
+  "resources/notes/npm-ag-grid-community.md"
+ ],
+ [
+  "npm-chart-js",
+  "chart.js",
+  "data",
+  "candidate",
+  "Simple HTML5 charts using the canvas element.",
+  "resources/notes/npm-chart-js.md"
+ ],
+ [
+  "npm-d3",
+  "d3",
+  "data",
+  "candidate",
+  "Data-Driven Documents",
+  "resources/notes/npm-d3.md"
+ ],
+ [
+  "npm-d3-array",
+  "d3-array",
+  "data",
+  "candidate",
+  "Array manipulation, ordering, searching, summarizing, etc.",
+  "resources/notes/npm-d3-array.md"
+ ],
+ [
+  "npm-d3-format",
+  "d3-format",
+  "data",
+  "candidate",
+  "Format numbers for human consumption.",
+  "resources/notes/npm-d3-format.md"
+ ],
+ [
+  "npm-d3-geo",
+  "d3-geo",
+  "data",
+  "review",
+  "Shapes and calculators for spherical coordinates.",
+  "resources/notes/npm-d3-geo.md"
+ ],
+ [
+  "npm-d3-hierarchy",
+  "d3-hierarchy",
+  "data",
+  "candidate",
+  "Layout algorithms for visualizing hierarchical data.",
+  "resources/notes/npm-d3-hierarchy.md"
+ ],
+ [
+  "npm-d3-scale",
+  "d3-scale",
+  "data",
+  "candidate",
+  "Encodings that map abstract data to visual representation.",
+  "resources/notes/npm-d3-scale.md"
+ ],
+ [
+  "npm-d3-shape",
+  "d3-shape",
+  "data",
+  "candidate",
+  "Graphical primitives for visualization, such as lines and areas.",
+  "resources/notes/npm-d3-shape.md"
+ ],
+ [
+  "npm-d3-time-format",
+  "d3-time-format",
+  "data",
+  "candidate",
+  "A JavaScript time formatter and parser inspired by strftime and strptime.",
+  "resources/notes/npm-d3-time-format.md"
+ ],
+ [
+  "npm-echarts",
+  "echarts",
+  "data",
+  "candidate",
+  "Apache ECharts is a powerful, interactive charting and data visualization library for browser",
+  "resources/notes/npm-echarts.md"
+ ],
+ [
+  "npm-gridjs",
+  "gridjs",
+  "data",
+  "candidate",
+  "Advanced table plugin",
+  "resources/notes/npm-gridjs.md"
+ ],
+ [
+  "npm-mermaid",
+  "mermaid",
+  "data",
+  "candidate",
+  "Markdown-ish syntax for generating flowcharts and other diagrams.",
+  "resources/notes/npm-mermaid.md"
+ ],
+ [
+  "npm-papaparse",
+  "papaparse",
+  "data",
+  "candidate",
+  "Fast and powerful CSV parser for the browser that supports web workers and streaming large files. Converts CSV to JSON a",
+  "resources/notes/npm-papaparse.md"
+ ],
+ [
+  "npm-react-chartjs-2",
+  "react-chartjs-2",
+  "data",
+  "candidate",
+  "React components for Chart.js.",
+  "resources/notes/npm-react-chartjs-2.md"
+ ],
+ [
+  "npm-react-virtualized",
+  "react-virtualized",
+  "data",
+  "candidate",
+  "React components for efficiently rendering large, scrollable lists and tabular data",
+  "resources/notes/npm-react-virtualized.md"
+ ],
+ [
+  "npm-react-virtuoso",
+  "react-virtuoso",
+  "data",
+  "review",
+  "A virtual scroll React component for efficiently rendering large scrollable lists, grids, tables, and feeds",
+  "resources/notes/npm-react-virtuoso.md"
+ ],
+ [
+  "npm-react-window",
+  "react-window",
+  "data",
+  "candidate",
+  "Windowed rendering for long lists and grids.",
+  "resources/notes/npm-react-window.md"
+ ],
+ [
+  "npm-recharts",
+  "recharts",
+  "data",
+  "candidate",
+  "React charts",
+  "resources/notes/npm-recharts.md"
+ ],
+ [
+  "npm-uplot",
+  "uplot",
+  "data",
+  "candidate",
+  "A small, fast chart for time series, lines, areas, ohlc & bars",
+  "resources/notes/npm-uplot.md"
+ ],
+ [
+  "npm-vega-lite",
+  "vega-lite",
+  "data",
+  "review",
+  "Vega-Lite is a concise high-level language for interactive visualization.",
+  "resources/notes/npm-vega-lite.md"
+ ],
+ [
+  "npm-victory",
+  "victory",
+  "data",
+  "candidate",
+  "Data viz for React",
+  "resources/notes/npm-victory.md"
+ ],
+ [
+  "npm-blocknote--react",
+  "@blocknote/react",
+  "editors",
+  "review",
+  "A \"Notion-style\" block-based extensible text editor built on top of Prosemirror and Tiptap.",
+  "resources/notes/npm-blocknote--react.md"
+ ],
+ [
+  "npm-codemirror--view",
+  "@codemirror/view",
+  "editors",
+  "review",
+  "DOM view component for the CodeMirror code editor",
+  "resources/notes/npm-codemirror--view.md"
+ ],
+ [
+  "npm-tiptap--react",
+  "@tiptap/react",
+  "editors",
+  "candidate",
+  "React components for tiptap",
+  "resources/notes/npm-tiptap--react.md"
+ ],
+ [
+  "npm-highlight-js",
+  "highlight.js",
+  "editors",
+  "review",
+  "Syntax highlighting with language autodetection.",
+  "resources/notes/npm-highlight-js.md"
+ ],
+ [
+  "npm-lexical",
+  "lexical",
+  "editors",
+  "candidate",
+  "Lexical is an extensible text editor framework that provides excellent reliability, accessible and performance.",
+  "resources/notes/npm-lexical.md"
+ ],
+ [
+  "npm-markdown-it",
+  "markdown-it",
+  "editors",
+  "candidate",
+  "Markdown-it - modern pluggable markdown parser.",
+  "resources/notes/npm-markdown-it.md"
+ ],
+ [
+  "npm-marked",
+  "marked",
+  "editors",
+  "candidate",
+  "A markdown parser built for speed",
+  "resources/notes/npm-marked.md"
+ ],
+ [
+  "npm-monaco-editor",
+  "monaco-editor",
+  "editors",
+  "candidate",
+  "A browser based code editor",
+  "resources/notes/npm-monaco-editor.md"
+ ],
+ [
+  "npm-prismjs",
+  "prismjs",
+  "editors",
+  "candidate",
+  "Lightweight, robust, elegant syntax highlighting. A spin-off project from Dabblet.",
+  "resources/notes/npm-prismjs.md"
+ ],
+ [
+  "npm-quill",
+  "quill",
+  "editors",
+  "review",
+  "Your powerful, rich text editor",
+  "resources/notes/npm-quill.md"
+ ],
+ [
+  "npm-react-markdown",
+  "react-markdown",
+  "editors",
+  "candidate",
+  "React component to render markdown",
+  "resources/notes/npm-react-markdown.md"
+ ],
+ [
+  "npm-rehype-sanitize",
+  "rehype-sanitize",
+  "editors",
+  "candidate",
+  "rehype plugin to sanitize HTML",
+  "resources/notes/npm-rehype-sanitize.md"
+ ],
+ [
+  "npm-remark-gfm",
+  "remark-gfm",
+  "editors",
+  "candidate",
+  "remark plugin to support GFM (autolink literals, footnotes, strikethrough, tables, tasklists)",
+  "resources/notes/npm-remark-gfm.md"
+ ],
+ [
+  "npm-shiki",
+  "shiki",
+  "editors",
+  "candidate",
+  "A beautiful Syntax Highlighter.",
+  "resources/notes/npm-shiki.md"
+ ],
+ [
+  "npm-slate",
+  "slate",
+  "editors",
+  "review",
+  "A completely customizable framework for building rich text editors.",
+  "resources/notes/npm-slate.md"
+ ],
+ [
+  "npm-y-prosemirror",
+  "y-prosemirror",
+  "editors",
+  "candidate",
+  "Prosemirror bindings for Yjs",
+  "resources/notes/npm-y-prosemirror.md"
+ ],
+ [
+  "npm-yjs",
+  "yjs",
+  "editors",
+  "candidate",
+  "Shared Editing Library",
+  "resources/notes/npm-yjs.md"
+ ],
+ [
+  "npm-fullcalendar--daygrid",
+  "@fullcalendar/daygrid",
+  "forms",
+  "candidate",
+  "FullCalendar v6 only (in v7, this plugin is built into each framework package, e.g. @fullcalendar/react/daygrid). Displa",
+  "resources/notes/npm-fullcalendar--daygrid.md"
+ ],
+ [
+  "npm-fullcalendar--react",
+  "@fullcalendar/react",
+  "forms",
+  "candidate",
+  "FullCalendar React package for rendering a calendar",
+  "resources/notes/npm-fullcalendar--react.md"
+ ],
+ [
+  "npm-hookform--resolvers",
+  "@hookform/resolvers",
+  "forms",
+  "candidate",
+  "React Hook Form validation resolvers: Yup, Joi, Superstruct, Zod, Vest, Class Validator, io-ts, Nope, computed-types, Ty",
+  "resources/notes/npm-hookform--resolvers.md"
+ ],
+ [
+  "npm-internationalized--date",
+  "@internationalized/date",
+  "forms",
+  "candidate",
+  "Internationalized calendar, date, and time manipulation utilities",
+  "resources/notes/npm-internationalized--date.md"
+ ],
+ [
+  "npm-tanstack--react-form",
+  "@tanstack/react-form",
+  "forms",
+  "candidate",
+  "Powerful, type-safe forms for React.",
+  "resources/notes/npm-tanstack--react-form.md"
+ ],
+ [
+  "npm-ajv",
+  "ajv",
+  "forms",
+  "candidate",
+  "Another JSON Schema Validator",
+  "resources/notes/npm-ajv.md"
+ ],
+ [
+  "npm-date-fns",
+  "date-fns",
+  "forms",
+  "review",
+  "Modern JavaScript date utility library",
+  "resources/notes/npm-date-fns.md"
+ ],
+ [
+  "npm-dayjs",
+  "dayjs",
+  "forms",
+  "candidate",
+  "2KB immutable date time library alternative to Moment.js with the same modern API",
+  "resources/notes/npm-dayjs.md"
+ ],
+ [
+  "npm-downshift",
+  "downshift",
+  "forms",
+  "candidate",
+  "🏎 A set of primitives to build simple, flexible, WAI-ARIA compliant React autocomplete, combobox or select dropdown comp",
+  "resources/notes/npm-downshift.md"
+ ],
+ [
+  "npm-final-form",
+  "final-form",
+  "forms",
+  "candidate",
+  "🏁 Framework agnostic, high performance, subscription-based form state management",
+  "resources/notes/npm-final-form.md"
+ ],
+ [
+  "npm-formik",
+  "formik",
+  "forms",
+  "review",
+  "Build forms in React, without the tears",
+  "resources/notes/npm-formik.md"
+ ],
+ [
+  "npm-input-otp",
+  "input-otp",
+  "forms",
+  "candidate",
+  "One-time password input component for React.",
+  "resources/notes/npm-input-otp.md"
+ ],
+ [
+  "npm-libphonenumber-js",
+  "libphonenumber-js",
+  "forms",
+  "review",
+  "A simpler (and smaller) rewrite of Google Android's libphonenumber library in javascript",
+  "resources/notes/npm-libphonenumber-js.md"
+ ],
+ [
+  "npm-luxon",
+  "luxon",
+  "forms",
+  "candidate",
+  "Immutable date wrapper",
+  "resources/notes/npm-luxon.md"
+ ],
+ [
+  "npm-react-big-calendar",
+  "react-big-calendar",
+  "forms",
+  "candidate",
+  "Calendar! with events",
+  "resources/notes/npm-react-big-calendar.md"
+ ],
+ [
+  "npm-react-day-picker",
+  "react-day-picker",
+  "forms",
+  "candidate",
+  "Customizable Date Picker for React",
+  "resources/notes/npm-react-day-picker.md"
+ ],
+ [
+  "npm-react-hook-form",
+  "react-hook-form",
+  "forms",
+  "candidate",
+  "Performant, flexible and extensible forms library for React Hooks",
+  "resources/notes/npm-react-hook-form.md"
+ ],
+ [
+  "npm-react-number-format",
+  "react-number-format",
+  "forms",
+  "candidate",
+  "React component to format number in an input or as a text.",
+  "resources/notes/npm-react-number-format.md"
+ ],
+ [
+  "npm-react-select",
+  "react-select",
+  "forms",
+  "candidate",
+  "A Select control built with and for ReactJS",
+  "resources/notes/npm-react-select.md"
+ ],
+ [
+  "npm-valibot",
+  "valibot",
+  "forms",
+  "candidate",
+  "The modular and type safe schema library for validating structural data",
+  "resources/notes/npm-valibot.md"
+ ],
+ [
+  "npm-yup",
+  "yup",
+  "forms",
+  "candidate",
+  "Dead simple Object schema validation",
+  "resources/notes/npm-yup.md"
+ ],
+ [
+  "npm-zod",
+  "zod",
+  "forms",
+  "candidate",
+  "TypeScript-first schema declaration and validation library with static type inference",
+  "resources/notes/npm-zod.md"
+ ],
+ [
+  "npm-babylonjs--core",
+  "@babylonjs/core",
+  "graphics",
+  "review",
+  "Scene graph, cameras, materials and rendering for interactive 3D.",
+  "resources/notes/npm-babylonjs--core.md"
+ ],
+ [
+  "npm-gltf-transform--core",
+  "@gltf-transform/core",
+  "graphics",
+  "review",
+  "glTF 2.0 SDK for JavaScript and TypeScript, on Web and Node.js.",
+  "resources/notes/npm-gltf-transform--core.md"
+ ],
+ [
+  "npm-google--model-viewer",
+  "@google/model-viewer",
+  "graphics",
+  "candidate",
+  "Easily display interactive 3D models on the web and in AR!",
+  "resources/notes/npm-google--model-viewer.md"
+ ],
+ [
+  "npm-react-three--a11y",
+  "@react-three/a11y",
+  "graphics",
+  "candidate",
+  "👩‍🦯 Provide accessibility support to R3F such as focus indication, keyboard tab index, and screen reader support",
+  "resources/notes/npm-react-three--a11y.md"
+ ],
+ [
+  "npm-react-three--drei",
+  "@react-three/drei",
+  "graphics",
+  "candidate",
+  "useful add-ons for react-three-fiber",
+  "resources/notes/npm-react-three--drei.md"
+ ],
+ [
+  "npm-react-three--fiber",
+  "@react-three/fiber",
+  "graphics",
+  "review",
+  "A React renderer for Threejs",
+  "resources/notes/npm-react-three--fiber.md"
+ ],
+ [
+  "npm-react-three--postprocessing",
+  "@react-three/postprocessing",
+  "graphics",
+  "candidate",
+  "postprocessing wrapper for React and @react-three/fiber",
+  "resources/notes/npm-react-three--postprocessing.md"
+ ],
+ [
+  "npm-react-three--rapier",
+  "@react-three/rapier",
+  "graphics",
+  "review",
+  "Rigid-body physics bindings for React Three Fiber.",
+  "resources/notes/npm-react-three--rapier.md"
+ ],
+ [
+  "npm-webgpu--types",
+  "@webgpu/types",
+  "graphics",
+  "review",
+  "TypeScript declarations for WebGPU. Test runtime support separately.",
+  "resources/notes/npm-webgpu--types.md"
+ ],
+ [
+  "npm-cannon-es",
+  "cannon-es",
+  "graphics",
+  "review",
+  "A lightweight 3D physics engine written in JavaScript.",
+  "resources/notes/npm-cannon-es.md"
+ ],
+ [
+  "npm-fabric",
+  "fabric",
+  "graphics",
+  "candidate",
+  "Object model for HTML5 canvas, and SVG-to-canvas parser. Backed by jsdom and node-canvas.",
+  "resources/notes/npm-fabric.md"
+ ],
+ [
+  "npm-gl-matrix",
+  "gl-matrix",
+  "graphics",
+  "candidate",
+  "Javascript Matrix and Vector library for High Performance WebGL apps",
+  "resources/notes/npm-gl-matrix.md"
+ ],
+ [
+  "npm-konva",
+  "konva",
+  "graphics",
+  "candidate",
+  "HTML5 2d canvas library for interactive graphics, design editors, whiteboards, and diagrams.",
+  "resources/notes/npm-konva.md"
+ ],
+ [
+  "npm-matter-js",
+  "matter-js",
+  "graphics",
+  "candidate",
+  "a 2D rigid body physics engine for the web",
+  "resources/notes/npm-matter-js.md"
+ ],
+ [
+  "npm-ogl",
+  "ogl",
+  "graphics",
+  "review",
+  "WebGL Library",
+  "resources/notes/npm-ogl.md"
+ ],
+ [
+  "npm-p5",
+  "p5",
+  "graphics",
+  "review",
+  "Creative coding with canvas, drawing and interaction primitives.",
+  "resources/notes/npm-p5.md"
+ ],
+ [
+  "npm-paper",
+  "paper",
+  "graphics",
+  "candidate",
+  "The Swiss Army Knife of Vector Graphics Scripting",
+  "resources/notes/npm-paper.md"
+ ],
+ [
+  "npm-pixi-js",
+  "pixi.js",
+  "graphics",
+  "candidate",
+  "Accelerated 2D sprites, graphics and scene management.",
+  "resources/notes/npm-pixi-js.md"
+ ],
+ [
+  "npm-postprocessing",
+  "postprocessing",
+  "graphics",
+  "review",
+  "A post processing library for three.js.",
+  "resources/notes/npm-postprocessing.md"
+ ],
+ [
+  "npm-react-konva",
+  "react-konva",
+  "graphics",
+  "candidate",
+  "React components for the Konva 2d canvas library. Build interactive graphics, design editors, and whiteboards with JSX.",
+  "resources/notes/npm-react-konva.md"
+ ],
+ [
+  "npm-regl",
+  "regl",
+  "graphics",
+  "candidate",
+  "regl is a fast functional WebGL framework.",
+  "resources/notes/npm-regl.md"
+ ],
+ [
+  "npm-simplex-noise",
+  "simplex-noise",
+  "graphics",
+  "candidate",
+  "simplex-noise is a fast simplex noise implementation in Javascript. Works in node and in the browser.",
+  "resources/notes/npm-simplex-noise.md"
+ ],
+ [
+  "npm-stats-js",
+  "stats.js",
+  "graphics",
+  "candidate",
+  "JavaScript Performance Monitor",
+  "resources/notes/npm-stats-js.md"
+ ],
+ [
+  "npm-three",
+  "three",
+  "graphics",
+  "candidate",
+  "JavaScript 3D library",
+  "resources/notes/npm-three.md"
+ ],
+ [
+  "npm-troika-three-text",
+  "troika-three-text",
+  "graphics",
+  "candidate",
+  "SDF-based text rendering for Three.js",
+  "resources/notes/npm-troika-three-text.md"
+ ],
+ [
+  "npm-twgl-js",
+  "twgl.js",
+  "graphics",
+  "candidate",
+  "A Tiny WebGL helper library",
+  "resources/notes/npm-twgl-js.md"
+ ],
+ [
+  "npm-deck-gl--core",
+  "@deck.gl/core",
+  "maps",
+  "candidate",
+  "deck.gl core library",
+  "resources/notes/npm-deck-gl--core.md"
+ ],
+ [
+  "npm-turf--turf",
+  "@turf/turf",
+  "maps",
+  "candidate",
+  "a JavaScript library for performing geospatial operations with GeoJSON",
+  "resources/notes/npm-turf--turf.md"
+ ],
+ [
+  "npm-geojson-vt",
+  "geojson-vt",
+  "maps",
+  "candidate",
+  "Slice GeoJSON data into vector tiles efficiently",
+  "resources/notes/npm-geojson-vt.md"
+ ],
+ [
+  "npm-leaflet",
+  "leaflet",
+  "maps",
+  "review",
+  "JavaScript library for mobile-friendly interactive maps",
+  "resources/notes/npm-leaflet.md"
+ ],
+ [
+  "npm-maplibre-gl",
+  "maplibre-gl",
+  "maps",
+  "review",
+  "BSD licensed community fork of mapbox-gl, a WebGL interactive maps library",
+  "resources/notes/npm-maplibre-gl.md"
+ ],
+ [
+  "npm-ol",
+  "ol",
+  "maps",
+  "review",
+  "OpenLayers mapping library",
+  "resources/notes/npm-ol.md"
+ ],
+ [
+  "npm-pmtiles",
+  "pmtiles",
+  "maps",
+  "review",
+  "PMTiles archive decoder for browsers",
+  "resources/notes/npm-pmtiles.md"
+ ],
+ [
+  "npm-react-leaflet",
+  "react-leaflet",
+  "maps",
+  "review",
+  "React components for Leaflet maps",
+  "resources/notes/npm-react-leaflet.md"
+ ],
+ [
+  "npm-supercluster",
+  "supercluster",
+  "maps",
+  "candidate",
+  "A very fast geospatial point clustering library.",
+  "resources/notes/npm-supercluster.md"
+ ],
+ [
+  "npm-cropperjs",
+  "cropperjs",
+  "media",
+  "candidate",
+  "JavaScript image cropper.",
+  "resources/notes/npm-cropperjs.md"
+ ],
+ [
+  "npm-dashjs",
+  "dashjs",
+  "media",
+  "review",
+  "A reference client implementation for the playback of MPEG DASH via Javascript and compliant browsers.",
+  "resources/notes/npm-dashjs.md"
+ ],
+ [
+  "npm-hls-js",
+  "hls.js",
+  "media",
+  "review",
+  "JavaScript HLS client using MediaSourceExtension",
+  "resources/notes/npm-hls-js.md"
+ ],
+ [
+  "npm-howler",
+  "howler",
+  "media",
+  "review",
+  "Javascript audio library for the modern web.",
+  "resources/notes/npm-howler.md"
+ ],
+ [
+  "npm-photoswipe",
+  "photoswipe",
+  "media",
+  "candidate",
+  "JavaScript gallery",
+  "resources/notes/npm-photoswipe.md"
+ ],
+ [
+  "npm-react-easy-crop",
+  "react-easy-crop",
+  "media",
+  "review",
+  "A React component to crop images/videos with easy interactions",
+  "resources/notes/npm-react-easy-crop.md"
+ ],
+ [
+  "npm-react-player",
+  "react-player",
+  "media",
+  "candidate",
+  "A React component for playing a variety of URLs, including file paths, Mux, YouTube, Vimeo, and Wistia",
+  "resources/notes/npm-react-player.md"
+ ],
+ [
+  "npm-video-js",
+  "video.js",
+  "media",
+  "review",
+  "Points Video.js installs to @videojs/html and @videojs/react, and throws coded errors for Video.js 8 patterns",
+  "resources/notes/npm-video-js.md"
+ ],
+ [
+  "npm-wavesurfer-js",
+  "wavesurfer.js",
+  "media",
+  "review",
+  "Audio waveform player",
+  "resources/notes/npm-wavesurfer-js.md"
+ ],
+ [
+  "npm-yet-another-react-lightbox",
+  "yet-another-react-lightbox",
+  "media",
+  "review",
+  "Modern React lightbox component",
+  "resources/notes/npm-yet-another-react-lightbox.md"
+ ],
+ [
+  "npm-formkit--auto-animate",
+  "@formkit/auto-animate",
+  "motion",
+  "candidate",
+  "Add motion to your apps with a single line of code.",
+  "resources/notes/npm-formkit--auto-animate.md"
+ ],
+ [
+  "npm-number-flow--react",
+  "@number-flow/react",
+  "motion",
+  "candidate",
+  "A component to transition and format numbers.",
+  "resources/notes/npm-number-flow--react.md"
+ ],
+ [
+  "npm-react-spring--web",
+  "@react-spring/web",
+  "motion",
+  "candidate",
+  "`react-dom` support",
+  "resources/notes/npm-react-spring--web.md"
+ ],
+ [
+  "npm-rive-app--react-canvas",
+  "@rive-app/react-canvas",
+  "motion",
+  "review",
+  "React runtime for Rive, using @rive-app/canvas. Rive is an agent-native 2D and 3D engine for games, apps, and interactiv",
+  "resources/notes/npm-rive-app--react-canvas.md"
+ ],
+ [
+  "npm-tsparticles--react",
+  "@tsparticles/react",
+  "motion",
+  "review",
+  "React host for configurable particle scenes.",
+  "resources/notes/npm-tsparticles--react.md"
+ ],
+ [
+  "npm-tweenjs--tween-js",
+  "@tweenjs/tween.js",
+  "motion",
+  "candidate",
+  "Simple and fast tweening engine with optimised Robert Penner's equations.",
+  "resources/notes/npm-tweenjs--tween-js.md"
+ ],
+ [
+  "npm-use-gesture--react",
+  "@use-gesture/react",
+  "motion",
+  "candidate",
+  "React target for @use-gesture",
+  "resources/notes/npm-use-gesture--react.md"
+ ],
+ [
+  "npm-animejs",
+  "animejs",
+  "motion",
+  "candidate",
+  "Fast, versatile and lightweight animation engine for the web",
+  "resources/notes/npm-animejs.md"
+ ],
+ [
+  "npm-aos",
+  "aos",
+  "motion",
+  "candidate",
+  "Animate on scroll library",
+  "resources/notes/npm-aos.md"
+ ],
+ [
+  "npm-canvas-confetti",
+  "canvas-confetti",
+  "motion",
+  "candidate",
+  "performant confetti animation in the browser",
+  "resources/notes/npm-canvas-confetti.md"
+ ],
+ [
+  "npm-embla-carousel-react",
+  "embla-carousel-react",
+  "motion",
+  "review",
+  "A lightweight carousel library with fluid motion and great swipe precision",
+  "resources/notes/npm-embla-carousel-react.md"
+ ],
+ [
+  "npm-gsap",
+  "gsap",
+  "motion",
+  "review",
+  "Timeline-based JavaScript animation for coordinated DOM, SVG and object changes. Check the custom license.",
+  "resources/notes/npm-gsap.md"
+ ],
+ [
+  "npm-keen-slider",
+  "keen-slider",
+  "motion",
+  "candidate",
+  "The HTML touch slider carousel with the most native feeling you will get.",
+  "resources/notes/npm-keen-slider.md"
+ ],
+ [
+  "npm-lenis",
+  "lenis",
+  "motion",
+  "candidate",
+  "How smooth scroll should be",
+  "resources/notes/npm-lenis.md"
+ ],
+ [
+  "npm-lottie-react",
+  "lottie-react",
+  "motion",
+  "candidate",
+  "Lottie animations in React: one component for the easy path, the whole engine when you need control.",
+  "resources/notes/npm-lottie-react.md"
+ ],
+ [
+  "npm-lottie-web",
+  "lottie-web",
+  "motion",
+  "candidate",
+  "After Effects plugin for exporting animations to SVG + JavaScript or canvas + JavaScript",
+  "resources/notes/npm-lottie-web.md"
+ ],
+ [
+  "npm-motion",
+  "motion",
+  "motion",
+  "candidate",
+  "An animation library for JavaScript and React.",
+  "resources/notes/npm-motion.md"
+ ],
+ [
+  "npm-popmotion",
+  "popmotion",
+  "motion",
+  "review",
+  "The animator's toolbox",
+  "resources/notes/npm-popmotion.md"
+ ],
+ [
+  "npm-react-countup",
+  "react-countup",
+  "motion",
+  "candidate",
+  "A React component wrapper around CountUp.js",
+  "resources/notes/npm-react-countup.md"
+ ],
+ [
+  "npm-react-fast-marquee",
+  "react-fast-marquee",
+  "motion",
+  "candidate",
+  "A lightweight React component that utilizes the power of CSS animations to create silky smooth marquees.",
+  "resources/notes/npm-react-fast-marquee.md"
+ ],
+ [
+  "npm-react-intersection-observer",
+  "react-intersection-observer",
+  "motion",
+  "candidate",
+  "Monitor if a component is inside the viewport, using IntersectionObserver API",
+  "resources/notes/npm-react-intersection-observer.md"
+ ],
+ [
+  "npm-react-transition-group",
+  "react-transition-group",
+  "motion",
+  "review",
+  "A react component toolset for managing animations",
+  "resources/notes/npm-react-transition-group.md"
+ ],
+ [
+  "npm-swiper",
+  "swiper",
+  "motion",
+  "candidate",
+  "Most modern mobile touch slider and framework with hardware accelerated transitions",
+  "resources/notes/npm-swiper.md"
+ ],
+ [
+  "npm-lhci--cli",
+  "@lhci/cli",
+  "performance",
+  "candidate",
+  "Collect and evaluate Lighthouse runs in continuous integration.",
+  "resources/notes/npm-lhci--cli.md"
+ ],
+ [
+  "npm-bundlesize",
+  "bundlesize",
+  "performance",
+  "candidate",
+  "Keep your library size in check",
+  "resources/notes/npm-bundlesize.md"
+ ],
+ [
+  "npm-lazysizes",
+  "lazysizes",
+  "performance",
+  "candidate",
+  "High performance (jankfree) lazy loader for images (including responsive images), iframes and scripts (widgets).",
+  "resources/notes/npm-lazysizes.md"
+ ],
+ [
+  "npm-lighthouse",
+  "lighthouse",
+  "performance",
+  "candidate",
+  "Automated auditing, performance metrics, and best practices for the web.",
+  "resources/notes/npm-lighthouse.md"
+ ],
+ [
+  "npm-quicklink",
+  "quicklink",
+  "performance",
+  "candidate",
+  "Faster subsequent page-loads by prefetching in-viewport links during idle time",
+  "resources/notes/npm-quicklink.md"
+ ],
+ [
+  "npm-rollup-plugin-visualizer",
+  "rollup-plugin-visualizer",
+  "performance",
+  "candidate",
+  "Visualize and analyze bundle sizes and module dependencies in Rollup, Rolldown, and Vite.",
+  "resources/notes/npm-rollup-plugin-visualizer.md"
+ ],
+ [
+  "npm-size-limit",
+  "size-limit",
+  "performance",
+  "candidate",
+  "CLI tool for Size Limit",
+  "resources/notes/npm-size-limit.md"
+ ],
+ [
+  "npm-source-map-explorer",
+  "source-map-explorer",
+  "performance",
+  "candidate",
+  "Analyze and debug space usage through source maps",
+  "resources/notes/npm-source-map-explorer.md"
+ ],
+ [
+  "npm-vite-plugin-pwa",
+  "vite-plugin-pwa",
+  "performance",
+  "candidate",
+  "Zero-config PWA for Vite",
+  "resources/notes/npm-vite-plugin-pwa.md"
+ ],
+ [
+  "npm-web-vitals",
+  "web-vitals",
+  "performance",
+  "candidate",
+  "Easily measure performance metrics in JavaScript",
+  "resources/notes/npm-web-vitals.md"
+ ],
+ [
+  "npm-webpack-bundle-analyzer",
+  "webpack-bundle-analyzer",
+  "performance",
+  "candidate",
+  "Webpack plugin and CLI utility that represents bundle content as convenient interactive zoomable treemap",
+  "resources/notes/npm-webpack-bundle-analyzer.md"
+ ],
+ [
+  "npm-workbox-precaching",
+  "workbox-precaching",
+  "performance",
+  "candidate",
+  "This module efficiently precaches assets.",
+  "resources/notes/npm-workbox-precaching.md"
+ ],
+ [
+  "npm-workbox-strategies",
+  "workbox-strategies",
+  "performance",
+  "candidate",
+  "A service worker helper library implementing common caching strategies.",
+  "resources/notes/npm-workbox-strategies.md"
+ ],
+ [
+  "npm-workbox-window",
+  "workbox-window",
+  "performance",
+  "candidate",
+  "Simplifies communications with Workbox packages running in the service worker",
+  "resources/notes/npm-workbox-window.md"
+ ],
+ [
+  "npm-ariakit--react",
+  "@ariakit/react",
+  "primitives",
+  "review",
+  "Toolkit for building accessible web apps with React",
+  "resources/notes/npm-ariakit--react.md"
+ ],
+ [
+  "npm-ark-ui--react",
+  "@ark-ui/react",
+  "primitives",
+  "candidate",
+  "A collection of unstyled, accessible UI components for React, utilizing state machines for seamless interaction.",
+  "resources/notes/npm-ark-ui--react.md"
+ ],
+ [
+  "npm-base-ui--react",
+  "@base-ui/react",
+  "primitives",
+  "candidate",
+  "Base UI is a library of headless ('unstyled') React components and low-level hooks. You gain complete control over your ",
+  "resources/notes/npm-base-ui--react.md"
+ ],
+ [
+  "npm-floating-ui--react",
+  "@floating-ui/react",
+  "primitives",
+  "candidate",
+  "Floating UI for React",
+  "resources/notes/npm-floating-ui--react.md"
+ ],
+ [
+  "npm-headlessui--react",
+  "@headlessui/react",
+  "primitives",
+  "candidate",
+  "A set of completely unstyled, fully accessible UI components for React, designed to integrate beautifully with Tailwind ",
+  "resources/notes/npm-headlessui--react.md"
+ ],
+ [
+  "npm-radix-ui--react-dialog",
+  "@radix-ui/react-dialog",
+  "primitives",
+  "candidate",
+  "Accessible dialog composition for React with portal and focus management.",
+  "resources/notes/npm-radix-ui--react-dialog.md"
+ ],
+ [
+  "npm-radix-ui--react-popover",
+  "@radix-ui/react-popover",
+  "primitives",
+  "candidate",
+  "Anchored, dismissible React content with controllable open state.",
+  "resources/notes/npm-radix-ui--react-popover.md"
+ ],
+ [
+  "npm-radix-ui--react-tabs",
+  "@radix-ui/react-tabs",
+  "primitives",
+  "candidate",
+  "React tab lists, triggers and corresponding panels.",
+  "resources/notes/npm-radix-ui--react-tabs.md"
+ ],
+ [
+  "npm-radix-ui--react-tooltip",
+  "@radix-ui/react-tooltip",
+  "primitives",
+  "candidate",
+  "Delay-aware supplemental descriptions on focus and hover.",
+  "resources/notes/npm-radix-ui--react-tooltip.md"
+ ],
+ [
+  "npm-reach--skip-nav",
+  "@reach/skip-nav",
+  "primitives",
+  "candidate",
+  "Skip navigation links for screen reader and keyboard users.",
+  "resources/notes/npm-reach--skip-nav.md"
+ ],
+ [
+  "npm-react-aria--focus",
+  "@react-aria/focus",
+  "primitives",
+  "candidate",
+  "Spectrum UI components in React",
+  "resources/notes/npm-react-aria--focus.md"
+ ],
+ [
+  "npm-react-aria--interactions",
+  "@react-aria/interactions",
+  "primitives",
+  "candidate",
+  "Spectrum UI components in React",
+  "resources/notes/npm-react-aria--interactions.md"
+ ],
+ [
+  "npm-react-aria--live-announcer",
+  "@react-aria/live-announcer",
+  "primitives",
+  "candidate",
+  "Spectrum UI components in React",
+  "resources/notes/npm-react-aria--live-announcer.md"
+ ],
+ [
+  "npm-react-aria--overlays",
+  "@react-aria/overlays",
+  "primitives",
+  "candidate",
+  "Spectrum UI components in React",
+  "resources/notes/npm-react-aria--overlays.md"
+ ],
+ [
+  "npm-zag-js--core",
+  "@zag-js/core",
+  "primitives",
+  "candidate",
+  "A minimal implementation of xstate fsm for UI machines",
+  "resources/notes/npm-zag-js--core.md"
+ ],
+ [
+  "npm-react",
+  "react",
+  "primitives",
+  "candidate",
+  "React is a JavaScript library for building user interfaces.",
+  "resources/notes/npm-react.md"
+ ],
+ [
+  "npm-react-aria-components",
+  "react-aria-components",
+  "primitives",
+  "candidate",
+  "A library of styleable components built using React Aria",
+  "resources/notes/npm-react-aria-components.md"
+ ],
+ [
+  "npm-react-dom",
+  "react-dom",
+  "primitives",
+  "candidate",
+  "React package for working with the DOM.",
+  "resources/notes/npm-react-dom.md"
+ ],
+ [
+  "npm-reduxjs--toolkit",
+  "@reduxjs/toolkit",
+  "production",
+  "candidate",
+  "The official, opinionated, batteries-included toolset for efficient Redux development",
+  "resources/notes/npm-reduxjs--toolkit.md"
+ ],
+ [
+  "npm-tanstack--react-query",
+  "@tanstack/react-query",
+  "production",
+  "candidate",
+  "Hooks for managing, caching and syncing asynchronous and remote data in React",
+  "resources/notes/npm-tanstack--react-query.md"
+ ],
+ [
+  "npm-tanstack--react-router",
+  "@tanstack/react-router",
+  "production",
+  "candidate",
+  "Modern and scalable routing for React applications",
+  "resources/notes/npm-tanstack--react-router.md"
+ ],
+ [
+  "npm-vitejs--plugin-react",
+  "@vitejs/plugin-react",
+  "production",
+  "candidate",
+  "The default Vite plugin for React projects",
+  "resources/notes/npm-vitejs--plugin-react.md"
+ ],
+ [
+  "npm-astro",
+  "astro",
+  "production",
+  "candidate",
+  "Astro is a modern site builder with web best practices, performance, and DX front-of-mind.",
+  "resources/notes/npm-astro.md"
+ ],
+ [
+  "npm-axios",
+  "axios",
+  "production",
+  "candidate",
+  "Promise based HTTP client for the browser and node.js",
+  "resources/notes/npm-axios.md"
+ ],
+ [
+  "npm-dexie",
+  "dexie",
+  "production",
+  "review",
+  "A Minimalistic Wrapper for IndexedDB",
+  "resources/notes/npm-dexie.md"
+ ],
+ [
+  "npm-dompurify",
+  "dompurify",
+  "production",
+  "review",
+  "Sanitize HTML for a defined rendering context using a reviewed allowlist.",
+  "resources/notes/npm-dompurify.md"
+ ],
+ [
+  "npm-express",
+  "express",
+  "production",
+  "candidate",
+  "Fast, unopinionated, minimalist web framework",
+  "resources/notes/npm-express.md"
+ ],
+ [
+  "npm-helmet",
+  "helmet",
+  "production",
+  "candidate",
+  "help secure Express/Connect apps with various HTTP headers",
+  "resources/notes/npm-helmet.md"
+ ],
+ [
+  "npm-i18next",
+  "i18next",
+  "production",
+  "review",
+  "Your site or app in more languages. Every text in a plain file in your repo.",
+  "resources/notes/npm-i18next.md"
+ ],
+ [
+  "npm-idb",
+  "idb",
+  "production",
+  "candidate",
+  "A small wrapper that makes IndexedDB usable",
+  "resources/notes/npm-idb.md"
+ ],
+ [
+  "npm-immer",
+  "immer",
+  "production",
+  "candidate",
+  "Create your next immutable state by mutating the current one",
+  "resources/notes/npm-immer.md"
+ ],
+ [
+  "npm-jotai",
+  "jotai",
+  "production",
+  "candidate",
+  "👻 Primitive and flexible state management for React",
+  "resources/notes/npm-jotai.md"
+ ],
+ [
+  "npm-ky",
+  "ky",
+  "production",
+  "candidate",
+  "Tiny and elegant HTTP client based on the Fetch API",
+  "resources/notes/npm-ky.md"
+ ],
+ [
+  "npm-localforage",
+  "localforage",
+  "production",
+  "review",
+  "Offline storage, improved.",
+  "resources/notes/npm-localforage.md"
+ ],
+ [
+  "npm-next",
+  "next",
+  "production",
+  "review",
+  "The React Framework",
+  "resources/notes/npm-next.md"
+ ],
+ [
+  "npm-next-seo",
+  "next-seo",
+  "production",
+  "candidate",
+  "SEO plugin for Next.js projects",
+  "resources/notes/npm-next-seo.md"
+ ],
+ [
+  "npm-react-helmet-async",
+  "react-helmet-async",
+  "production",
+  "candidate",
+  "Thread-safe Helmet for React 16–18, with native support for React 19+",
+  "resources/notes/npm-react-helmet-async.md"
+ ],
+ [
+  "npm-react-i18next",
+  "react-i18next",
+  "production",
+  "review",
+  "Internationalization for react done right. Using the i18next i18n ecosystem.",
+  "resources/notes/npm-react-i18next.md"
+ ],
+ [
+  "npm-react-intl",
+  "react-intl",
+  "production",
+  "review",
+  "Internationalize React apps. This library provides React components and an API to format dates, numbers, and strings, in",
+  "resources/notes/npm-react-intl.md"
+ ],
+ [
+  "npm-react-router",
+  "react-router",
+  "production",
+  "candidate",
+  "Declarative routing for React",
+  "resources/notes/npm-react-router.md"
+ ],
+ [
+  "npm-sanitize-html",
+  "sanitize-html",
+  "production",
+  "review",
+  "Clean up user-submitted HTML, preserving allowlisted elements and allowlisted attributes on a per-element basis",
+  "resources/notes/npm-sanitize-html.md"
+ ],
+ [
+  "npm-schema-dts",
+  "schema-dts",
+  "production",
+  "candidate",
+  "A TypeScript package with latest Schema.org Schema Typings",
+  "resources/notes/npm-schema-dts.md"
+ ],
+ [
+  "npm-swr",
+  "swr",
+  "production",
+  "candidate",
+  "React Hooks library for remote data fetching",
+  "resources/notes/npm-swr.md"
+ ],
+ [
+  "npm-vite",
+  "vite",
+  "production",
+  "candidate",
+  "Native-ESM powered web dev build tool",
+  "resources/notes/npm-vite.md"
+ ],
+ [
+  "npm-xstate",
+  "xstate",
+  "production",
+  "candidate",
+  "Finite State Machines and Statecharts for the Modern Web.",
+  "resources/notes/npm-xstate.md"
+ ],
+ [
+  "npm-zustand",
+  "zustand",
+  "production",
+  "candidate",
+  "🐻 Bear necessities for state management in React",
+  "resources/notes/npm-zustand.md"
+ ],
+ [
+  "npm-blueprintjs--core",
+  "@blueprintjs/core",
+  "systems",
+  "review",
+  "Core styles & components",
+  "resources/notes/npm-blueprintjs--core.md"
+ ],
+ [
+  "npm-carbon--react",
+  "@carbon/react",
+  "systems",
+  "candidate",
+  "React components for the Carbon Design System",
+  "resources/notes/npm-carbon--react.md"
+ ],
+ [
+  "npm-chakra-ui--react",
+  "@chakra-ui/react",
+  "systems",
+  "candidate",
+  "Responsive and accessible React UI components built with React and Emotion",
+  "resources/notes/npm-chakra-ui--react.md"
+ ],
+ [
+  "npm-fluentui--react-components",
+  "@fluentui/react-components",
+  "systems",
+  "candidate",
+  "Suite package for converged React components",
+  "resources/notes/npm-fluentui--react-components.md"
+ ],
+ [
+  "npm-heroui--react",
+  "@heroui/react",
+  "systems",
+  "candidate",
+  "🚀 Beautiful and modern React UI library built with Tailwind CSS 4.0.",
+  "resources/notes/npm-heroui--react.md"
+ ],
+ [
+  "npm-mantine--core",
+  "@mantine/core",
+  "systems",
+  "candidate",
+  "React components library focused on usability, accessibility and developer experience",
+  "resources/notes/npm-mantine--core.md"
+ ],
+ [
+  "npm-mantine--hooks",
+  "@mantine/hooks",
+  "systems",
+  "candidate",
+  "A collection of 50+ hooks for state and UI management",
+  "resources/notes/npm-mantine--hooks.md"
+ ],
+ [
+  "npm-mui--material",
+  "@mui/material",
+  "systems",
+  "candidate",
+  "Material UI is an open-source React component library that implements Google's Material Design. It's comprehensive and c",
+  "resources/notes/npm-mui--material.md"
+ ],
+ [
+  "npm-mui--x-data-grid",
+  "@mui/x-data-grid",
+  "systems",
+  "review",
+  "The Community plan edition of the MUI X Data Grid components.",
+  "resources/notes/npm-mui--x-data-grid.md"
+ ],
+ [
+  "npm-primer--react",
+  "@primer/react",
+  "systems",
+  "review",
+  "An implementation of GitHub's Primer Design System using React",
+  "resources/notes/npm-primer--react.md"
+ ],
+ [
+  "npm-spectrum-web-components--button",
+  "@spectrum-web-components/button",
+  "systems",
+  "review",
+  "Spectrum button web component for actions and links.",
+  "resources/notes/npm-spectrum-web-components--button.md"
+ ],
+ [
+  "npm-antd",
+  "antd",
+  "systems",
+  "candidate",
+  "An enterprise-class UI design language and React components implementation",
+  "resources/notes/npm-antd.md"
+ ],
+ [
+  "npm-cmdk",
+  "cmdk",
+  "systems",
+  "candidate",
+  "Composable command menu, search input and keyboard selection for React.",
+  "resources/notes/npm-cmdk.md"
+ ],
+ [
+  "npm-daisyui",
+  "daisyui",
+  "systems",
+  "candidate",
+  "daisyUI 5 - The Tailwind CSS Component Library",
+  "resources/notes/npm-daisyui.md"
+ ],
+ [
+  "npm-react-hot-toast",
+  "react-hot-toast",
+  "systems",
+  "candidate",
+  "Smoking hot React Notifications. Lightweight, customizable and beautiful by default.",
+  "resources/notes/npm-react-hot-toast.md"
+ ],
+ [
+  "npm-shadcn",
+  "shadcn",
+  "systems",
+  "candidate",
+  "Add components to your apps.",
+  "resources/notes/npm-shadcn.md"
+ ],
+ [
+  "npm-sonner",
+  "sonner",
+  "systems",
+  "candidate",
+  "An opinionated toast component for React.",
+  "resources/notes/npm-sonner.md"
+ ],
+ [
+  "npm-vaul",
+  "vaul",
+  "systems",
+  "candidate",
+  "Drawer component for React.",
+  "resources/notes/npm-vaul.md"
+ ],
+ [
+  "npm-playwright--test",
+  "@playwright/test",
+  "testing",
+  "candidate",
+  "A high-level API to automate web browsers",
+  "resources/notes/npm-playwright--test.md"
+ ],
+ [
+  "npm-sinonjs--fake-timers",
+  "@sinonjs/fake-timers",
+  "testing",
+  "review",
+  "Fake JavaScript timers",
+  "resources/notes/npm-sinonjs--fake-timers.md"
+ ],
+ [
+  "npm-storybook--addon-a11y",
+  "@storybook/addon-a11y",
+  "testing",
+  "review",
+  "Storybook Addon A11y: Test UI component compliance with WCAG web accessibility standards",
+  "resources/notes/npm-storybook--addon-a11y.md"
+ ],
+ [
+  "npm-storybook--react",
+  "@storybook/react",
+  "testing",
+  "review",
+  "Storybook React renderer",
+  "resources/notes/npm-storybook--react.md"
+ ],
+ [
+  "npm-testing-library--dom",
+  "@testing-library/dom",
+  "testing",
+  "candidate",
+  "Simple and complete DOM testing utilities that encourage good testing practices.",
+  "resources/notes/npm-testing-library--dom.md"
+ ],
+ [
+  "npm-testing-library--jest-dom",
+  "@testing-library/jest-dom",
+  "testing",
+  "candidate",
+  "Custom jest matchers to test the state of the DOM",
+  "resources/notes/npm-testing-library--jest-dom.md"
+ ],
+ [
+  "npm-testing-library--react",
+  "@testing-library/react",
+  "testing",
+  "candidate",
+  "Simple and complete React DOM testing utilities that encourage good testing practices.",
+  "resources/notes/npm-testing-library--react.md"
+ ],
+ [
+  "npm-testing-library--user-event",
+  "@testing-library/user-event",
+  "testing",
+  "candidate",
+  "Fire events the same way the user does",
+  "resources/notes/npm-testing-library--user-event.md"
+ ],
+ [
+  "npm-backstopjs",
+  "backstopjs",
+  "testing",
+  "candidate",
+  "BackstopJS: Catch CSS curveballs.",
+  "resources/notes/npm-backstopjs.md"
+ ],
+ [
+  "npm-cypress",
+  "cypress",
+  "testing",
+  "review",
+  "Cypress is a next generation front end testing tool built for the modern web",
+  "resources/notes/npm-cypress.md"
+ ],
+ [
+  "npm-fast-check",
+  "fast-check",
+  "testing",
+  "candidate",
+  "Property based testing framework for JavaScript (like QuickCheck)",
+  "resources/notes/npm-fast-check.md"
+ ],
+ [
+  "npm-happy-dom",
+  "happy-dom",
+  "testing",
+  "candidate",
+  "Happy DOM is a JavaScript implementation of a web browser without its graphical user interface. It includes many web sta",
+  "resources/notes/npm-happy-dom.md"
+ ],
+ [
+  "npm-jest",
+  "jest",
+  "testing",
+  "candidate",
+  "Delightful JavaScript Testing.",
+  "resources/notes/npm-jest.md"
+ ],
+ [
+  "npm-jsdom",
+  "jsdom",
+  "testing",
+  "candidate",
+  "A JavaScript implementation of many web standards",
+  "resources/notes/npm-jsdom.md"
+ ],
+ [
+  "npm-looks-same",
+  "looks-same",
+  "testing",
+  "candidate",
+  "Pure node.js library for comparing PNG-images, taking into account human color perception.",
+  "resources/notes/npm-looks-same.md"
+ ],
+ [
+  "npm-msw",
+  "msw",
+  "testing",
+  "candidate",
+  "The industry standard for API mocking in JavaScript.",
+  "resources/notes/npm-msw.md"
+ ],
+ [
+  "npm-pixelmatch",
+  "pixelmatch",
+  "testing",
+  "candidate",
+  "The smallest and fastest pixel-level image comparison library.",
+  "resources/notes/npm-pixelmatch.md"
+ ],
+ [
+  "npm-playwright",
+  "playwright",
+  "testing",
+  "candidate",
+  "A high-level API to automate web browsers",
+  "resources/notes/npm-playwright.md"
+ ],
+ [
+  "npm-pngjs",
+  "pngjs",
+  "testing",
+  "candidate",
+  "PNG encoder/decoder in pure JS, supporting any bit size & interlace, async & sync with full test suite.",
+  "resources/notes/npm-pngjs.md"
+ ],
+ [
+  "npm-puppeteer",
+  "puppeteer",
+  "testing",
+  "review",
+  "A high-level API to control headless Chrome over the DevTools Protocol",
+  "resources/notes/npm-puppeteer.md"
+ ],
+ [
+  "npm-sinon",
+  "sinon",
+  "testing",
+  "review",
+  "JavaScript test spies, stubs and mocks.",
+  "resources/notes/npm-sinon.md"
+ ],
+ [
+  "npm-vitest",
+  "vitest",
+  "testing",
+  "candidate",
+  "Next generation testing framework powered by Vite",
+  "resources/notes/npm-vitest.md"
+ ],
+ [
+  "npm-webdriverio",
+  "webdriverio",
+  "testing",
+  "candidate",
+  "Next-gen browser and mobile automation test framework for Node.js",
+  "resources/notes/npm-webdriverio.md"
+ ],
+ [
+  "npm-biomejs--biome",
+  "@biomejs/biome",
+  "tooling",
+  "review",
+  "Biome is a toolchain for the web: formatter, linter and more",
+  "resources/notes/npm-biomejs--biome.md"
+ ],
+ [
+  "npm-csstools--css-parser-algorithms",
+  "@csstools/css-parser-algorithms",
+  "tooling",
+  "candidate",
+  "Algorithms to help you parse CSS from an array of tokens.",
+  "resources/notes/npm-csstools--css-parser-algorithms.md"
+ ],
+ [
+  "npm-swc--core",
+  "@swc/core",
+  "tooling",
+  "review",
+  "Super-fast alternative for babel",
+  "resources/notes/npm-swc--core.md"
+ ],
+ [
+  "npm-vitejs--plugin-vue",
+  "@vitejs/plugin-vue",
+  "tooling",
+  "review",
+  "The official plugin for Vue SFC support in Vite.",
+  "resources/notes/npm-vitejs--plugin-vue.md"
+ ],
+ [
+  "npm-chroma-js",
+  "chroma-js",
+  "tooling",
+  "review",
+  "JavaScript library for color conversions",
+  "resources/notes/npm-chroma-js.md"
+ ],
+ [
+  "npm-colorjs-io",
+  "colorjs.io",
+  "tooling",
+  "review",
+  "Let’s get serious about color",
+  "resources/notes/npm-colorjs-io.md"
+ ],
+ [
+  "npm-culori",
+  "culori",
+  "tooling",
+  "review",
+  "A general-purpose color library for JavaScript",
+  "resources/notes/npm-culori.md"
+ ],
+ [
+  "npm-esbuild",
+  "esbuild",
+  "tooling",
+  "review",
+  "An extremely fast JavaScript and CSS bundler and minifier.",
+  "resources/notes/npm-esbuild.md"
+ ],
+ [
+  "npm-eslint",
+  "eslint",
+  "tooling",
+  "candidate",
+  "An AST-based pattern checker for JavaScript.",
+  "resources/notes/npm-eslint.md"
+ ],
+ [
+  "npm-html-validate",
+  "html-validate",
+  "tooling",
+  "review",
+  "Offline HTML5 validator and linter",
+  "resources/notes/npm-html-validate.md"
+ ],
+ [
+  "npm-polished",
+  "polished",
+  "tooling",
+  "review",
+  "A lightweight toolset for writing styles in Javascript.",
+  "resources/notes/npm-polished.md"
+ ],
+ [
+  "npm-postcss-selector-parser",
+  "postcss-selector-parser",
+  "tooling",
+  "review",
+  "Selector parser with built in methods for working with selector strings.",
+  "resources/notes/npm-postcss-selector-parser.md"
+ ],
+ [
+  "npm-prettier",
+  "prettier",
+  "tooling",
+  "review",
+  "Prettier is an opinionated code formatter",
+  "resources/notes/npm-prettier.md"
+ ],
+ [
+  "npm-rollup",
+  "rollup",
+  "tooling",
+  "candidate",
+  "Next-generation ES module bundler",
+  "resources/notes/npm-rollup.md"
+ ],
+ [
+  "npm-style-dictionary",
+  "style-dictionary",
+  "tooling",
+  "review",
+  "Style once, use everywhere. A build system for creating cross-platform styles.",
+  "resources/notes/npm-style-dictionary.md"
+ ],
+ [
+  "npm-tinycolor2",
+  "tinycolor2",
+  "tooling",
+  "candidate",
+  "Fast Color Parsing and Manipulation",
+  "resources/notes/npm-tinycolor2.md"
+ ],
+ [
+  "npm-typescript",
+  "typescript",
+  "tooling",
+  "review",
+  "TypeScript is a language for application scale JavaScript development",
+  "resources/notes/npm-typescript.md"
+ ],
+ [
+  "npm-webpack",
+  "webpack",
+  "tooling",
+  "review",
+  "Bundle modules and split browser assets across entry points.",
+  "resources/notes/npm-webpack.md"
+ ],
+ [
+  "npm-capsizecss--core",
+  "@capsizecss/core",
+  "type",
+  "candidate",
+  "Flipping how we define typography",
+  "resources/notes/npm-capsizecss--core.md"
+ ],
+ [
+  "npm-fontsource-variable--inter",
+  "@fontsource-variable/inter",
+  "type",
+  "review",
+  "Self-host the Inter font in a neatly bundled NPM package.",
+  "resources/notes/npm-fontsource-variable--inter.md"
+ ],
+ [
+  "npm-fontsource-variable--jetbrains-mono",
+  "@fontsource-variable/jetbrains-mono",
+  "type",
+  "review",
+  "Self-host the JetBrains Mono font in a neatly bundled NPM package.",
+  "resources/notes/npm-fontsource-variable--jetbrains-mono.md"
+ ],
+ [
+  "npm-fontsource-variable--roboto-flex",
+  "@fontsource-variable/roboto-flex",
+  "type",
+  "review",
+  "Self-host the Roboto Flex font in a neatly bundled NPM package.",
+  "resources/notes/npm-fontsource-variable--roboto-flex.md"
+ ],
+ [
+  "npm-fontsource-variable--source-serif-4",
+  "@fontsource-variable/source-serif-4",
+  "type",
+  "review",
+  "Self-host the Source Serif 4 font in a neatly bundled NPM package.",
+  "resources/notes/npm-fontsource-variable--source-serif-4.md"
+ ],
+ [
+  "npm-fontsource--ibm-plex-sans",
+  "@fontsource/ibm-plex-sans",
+  "type",
+  "review",
+  "Self-host the IBM Plex Sans font in a neatly bundled NPM package.",
+  "resources/notes/npm-fontsource--ibm-plex-sans.md"
+ ],
+ [
+  "npm-fontsource--noto-sans-devanagari",
+  "@fontsource/noto-sans-devanagari",
+  "type",
+  "review",
+  "Self-host the Noto Sans Devanagari font in a neatly bundled NPM package.",
+  "resources/notes/npm-fontsource--noto-sans-devanagari.md"
+ ],
+ [
+  "npm-tiptap--extension-typography",
+  "@tiptap/extension-typography",
+  "type",
+  "candidate",
+  "typography extension for tiptap",
+  "resources/notes/npm-tiptap--extension-typography.md"
+ ],
+ [
+  "npm-fontkit",
+  "fontkit",
+  "type",
+  "candidate",
+  "An advanced font engine for Node and the browser",
+  "resources/notes/npm-fontkit.md"
+ ],
+ [
+  "npm-opentype-js",
+  "opentype.js",
+  "type",
+  "candidate",
+  "OpenType font parser",
+  "resources/notes/npm-opentype-js.md"
+ ],
+ [
+  "npm-webfontloader",
+  "webfontloader",
+  "type",
+  "review",
+  "Web Font Loader gives you added control when using linked fonts via @font-face.",
+  "resources/notes/npm-webfontloader.md"
+ ],
+ [
+  "npm-ai-sdk--react",
+  "@ai-sdk/react",
+  "workspace",
+  "candidate",
+  "React hooks for the AI SDK — optional frontend integration for streaming chat, tool calls, and structured outputs.",
+  "resources/notes/npm-ai-sdk--react.md"
+ ],
+ [
+  "npm-atlaskit--pragmatic-drag-and-drop",
+  "@atlaskit/pragmatic-drag-and-drop",
+  "workspace",
+  "candidate",
+  "The core package for Pragmatic drag and drop - enabling fast drag and drop for any experience on any tech stack",
+  "resources/notes/npm-atlaskit--pragmatic-drag-and-drop.md"
+ ],
+ [
+  "npm-dnd-kit--core",
+  "@dnd-kit/core",
+  "workspace",
+  "candidate",
+  "dnd kit – a lightweight React library for building performant and accessible drag and drop experiences",
+  "resources/notes/npm-dnd-kit--core.md"
+ ],
+ [
+  "npm-dnd-kit--react",
+  "@dnd-kit/react",
+  "workspace",
+  "candidate",
+  "React bindings for the modular dnd-kit generation.",
+  "resources/notes/npm-dnd-kit--react.md"
+ ],
+ [
+  "npm-dnd-kit--sortable",
+  "@dnd-kit/sortable",
+  "workspace",
+  "candidate",
+  "Official sortable preset and sensors for dnd kit",
+  "resources/notes/npm-dnd-kit--sortable.md"
+ ],
+ [
+  "npm-hello-pangea--dnd",
+  "@hello-pangea/dnd",
+  "workspace",
+  "candidate",
+  "Beautiful and accessible drag and drop for lists with React",
+  "resources/notes/npm-hello-pangea--dnd.md"
+ ],
+ [
+  "npm-uppy--core",
+  "@uppy/core",
+  "workspace",
+  "candidate",
+  "File selection, upload queue and plugin lifecycle management.",
+  "resources/notes/npm-uppy--core.md"
+ ],
+ [
+  "npm-uppy--dashboard",
+  "@uppy/dashboard",
+  "workspace",
+  "candidate",
+  "Universal UI plugin for Uppy.",
+  "resources/notes/npm-uppy--dashboard.md"
+ ],
+ [
+  "npm-ai",
+  "ai",
+  "workspace",
+  "candidate",
+  "Streaming, structured output and provider adapters for AI applications. Hosted model charges are separate.",
+  "resources/notes/npm-ai.md"
+ ],
+ [
+  "npm-algoliasearch",
+  "algoliasearch",
+  "workspace",
+  "candidate",
+  "A fully-featured and blazing-fast JavaScript API client to interact with Algolia API.",
+  "resources/notes/npm-algoliasearch.md"
+ ],
+ [
+  "npm-fflate",
+  "fflate",
+  "workspace",
+  "candidate",
+  "High performance (de)compression in an 8kB package",
+  "resources/notes/npm-fflate.md"
+ ],
+ [
+  "npm-file-saver",
+  "file-saver",
+  "workspace",
+  "candidate",
+  "An HTML5 saveAs() FileSaver implementation",
+  "resources/notes/npm-file-saver.md"
+ ],
+ [
+  "npm-flexsearch",
+  "flexsearch",
+  "workspace",
+  "candidate",
+  "Next-Generation full-text search library for Browser and Node.js",
+  "resources/notes/npm-flexsearch.md"
+ ],
+ [
+  "npm-fuse-js",
+  "fuse.js",
+  "workspace",
+  "candidate",
+  "Lightweight fuzzy-search",
+  "resources/notes/npm-fuse-js.md"
+ ],
+ [
+  "npm-instantsearch-js",
+  "instantsearch.js",
+  "workspace",
+  "candidate",
+  "InstantSearch.js is a JavaScript library for building performant and instant search experiences with Algolia.",
+  "resources/notes/npm-instantsearch-js.md"
+ ],
+ [
+  "npm-jszip",
+  "jszip",
+  "workspace",
+  "review",
+  "Create and read ZIP archives in JavaScript with explicit input-size limits.",
+  "resources/notes/npm-jszip.md"
+ ],
+ [
+  "npm-lunr",
+  "lunr",
+  "workspace",
+  "candidate",
+  "Simple full-text search in your browser.",
+  "resources/notes/npm-lunr.md"
+ ],
+ [
+  "npm-minisearch",
+  "minisearch",
+  "workspace",
+  "candidate",
+  "Tiny but powerful full-text search engine for browser and Node",
+  "resources/notes/npm-minisearch.md"
+ ],
+ [
+  "npm-pdfjs-dist",
+  "pdfjs-dist",
+  "workspace",
+  "review",
+  "Generic build of Mozilla's PDF.js library.",
+  "resources/notes/npm-pdfjs-dist.md"
+ ],
+ [
+  "npm-react-dropzone",
+  "react-dropzone",
+  "workspace",
+  "candidate",
+  "Simple HTML5 drag-drop zone with React.js",
+  "resources/notes/npm-react-dropzone.md"
+ ],
+ [
+  "npm-react-grid-layout",
+  "react-grid-layout",
+  "workspace",
+  "candidate",
+  "A draggable and resizable grid layout with responsive breakpoints, for React.",
+  "resources/notes/npm-react-grid-layout.md"
+ ],
+ [
+  "npm-react-pdf",
+  "react-pdf",
+  "workspace",
+  "candidate",
+  "Display PDFs in your React app as easily as if they were images.",
+  "resources/notes/npm-react-pdf.md"
+ ],
+ [
+  "npm-react-resizable-panels",
+  "react-resizable-panels",
+  "workspace",
+  "candidate",
+  "Adjustable split panes for inspector and editor layouts.",
+  "resources/notes/npm-react-resizable-panels.md"
+ ],
+ [
+  "npm-tus-js-client",
+  "tus-js-client",
+  "workspace",
+  "candidate",
+  "A pure JavaScript client for the tus resumable upload protocol",
+  "resources/notes/npm-tus-js-client.md"
+ ],
+ [
+  "shadcn-button",
+  "Button",
+  "shadcn/ui",
+  "action",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-alert",
+  "Alert",
+  "shadcn/ui",
+  "feedback",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-alert-dialog",
+  "Alert Dialog",
+  "shadcn/ui",
+  "overlay",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-accordion",
+  "Accordion",
+  "shadcn/ui",
+  "disclosure",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-badge",
+  "Badge",
+  "shadcn/ui",
+  "status",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-breadcrumb",
+  "Breadcrumb",
+  "shadcn/ui",
+  "navigation",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-calendar",
+  "Calendar",
+  "shadcn/ui",
+  "date",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-carousel",
+  "Carousel",
+  "shadcn/ui",
+  "media",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-checkbox",
+  "Checkbox",
+  "shadcn/ui",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-command",
+  "Command",
+  "shadcn/ui",
+  "navigation",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-dialog",
+  "Dialog",
+  "shadcn/ui",
+  "overlay",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-dropdown-menu",
+  "Dropdown Menu",
+  "shadcn/ui",
+  "navigation",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-empty",
+  "Empty",
+  "shadcn/ui",
+  "feedback",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-field",
+  "Field",
+  "shadcn/ui",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-input",
+  "Input",
+  "shadcn/ui",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-item",
+  "Item",
+  "shadcn/ui",
+  "list",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-popover",
+  "Popover",
+  "shadcn/ui",
+  "overlay",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-progress",
+  "Progress",
+  "shadcn/ui",
+  "feedback",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-radio-group",
+  "Radio Group",
+  "shadcn/ui",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-resizable",
+  "Resizable",
+  "shadcn/ui",
+  "layout",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-scroll-area",
+  "Scroll Area",
+  "shadcn/ui",
+  "layout",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-select",
+  "Select",
+  "shadcn/ui",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-sheet",
+  "Sheet",
+  "shadcn/ui",
+  "overlay",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-sidebar",
+  "Sidebar",
+  "shadcn/ui",
+  "navigation",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-skeleton",
+  "Skeleton",
+  "shadcn/ui",
+  "feedback",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-switch",
+  "Switch",
+  "shadcn/ui",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-table",
+  "Table",
+  "shadcn/ui",
+  "data",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-tabs",
+  "Tabs",
+  "shadcn/ui",
+  "navigation",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-textarea",
+  "Textarea",
+  "shadcn/ui",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-toast",
+  "Toast",
+  "shadcn/ui",
+  "feedback",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "shadcn-tooltip",
+  "Tooltip",
+  "shadcn/ui",
+  "feedback",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "radix-dialog",
+  "Dialog",
+  "Radix Primitives",
+  "overlay",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "radix-alert-dialog",
+  "AlertDialog",
+  "Radix Primitives",
+  "overlay",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "radix-popover",
+  "Popover",
+  "Radix Primitives",
+  "overlay",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "radix-dropdown-menu",
+  "DropdownMenu",
+  "Radix Primitives",
+  "navigation",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "radix-tabs",
+  "Tabs",
+  "Radix Primitives",
+  "navigation",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "radix-select",
+  "Select",
+  "Radix Primitives",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "radix-checkbox",
+  "Checkbox",
+  "Radix Primitives",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "radix-slider",
+  "Slider",
+  "Radix Primitives",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "radix-toolbar",
+  "Toolbar",
+  "Radix Primitives",
+  "navigation",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "radix-collapsible",
+  "Collapsible",
+  "Radix Primitives",
+  "disclosure",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "base-dialog",
+  "Dialog",
+  "Base UI",
+  "overlay",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "base-combobox",
+  "Combobox",
+  "Base UI",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "base-number-field",
+  "Number Field",
+  "Base UI",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "base-menu",
+  "Menu",
+  "Base UI",
+  "navigation",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "base-field",
+  "Field",
+  "Base UI",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "base-select",
+  "Select",
+  "Base UI",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "base-slider",
+  "Slider",
+  "Base UI",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "base-drawer",
+  "Drawer",
+  "Base UI",
+  "overlay",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "aria-table",
+  "Table",
+  "React Aria",
+  "data",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "aria-gridlist",
+  "GridList",
+  "React Aria",
+  "data",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "aria-listbox",
+  "ListBox",
+  "React Aria",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "aria-combobox",
+  "ComboBox",
+  "React Aria",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "aria-datefield",
+  "DateField",
+  "React Aria",
+  "date",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "aria-datepicker",
+  "DatePicker",
+  "React Aria",
+  "date",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "aria-daterangepicker",
+  "DateRangePicker",
+  "React Aria",
+  "date",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "aria-numberfield",
+  "NumberField",
+  "React Aria",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "aria-select",
+  "Select",
+  "React Aria",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "aria-tabs",
+  "Tabs",
+  "React Aria",
+  "navigation",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "aria-button",
+  "Button",
+  "React Aria",
+  "action",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "aria-searchfield",
+  "SearchField",
+  "React Aria",
+  "form",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "tanstack-sorting",
+  "Sorting",
+  "TanStack Table",
+  "data",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "tanstack-filtering",
+  "Column / Global Filtering",
+  "TanStack Table",
+  "data",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "tanstack-pagination",
+  "Pagination",
+  "TanStack Table",
+  "data",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "tanstack-row-selection",
+  "Row Selection",
+  "TanStack Table",
+  "data",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "tanstack-column-visibility",
+  "Column Visibility",
+  "TanStack Table",
+  "data",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "recharts-linechart",
+  "LineChart",
+  "Recharts",
+  "chart",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "recharts-barchart",
+  "BarChart",
+  "Recharts",
+  "chart",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "recharts-areachart",
+  "AreaChart",
+  "Recharts",
+  "chart",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "recharts-scatterchart",
+  "ScatterChart",
+  "Recharts",
+  "chart",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "recharts-tooltip",
+  "Tooltip",
+  "Recharts",
+  "chart",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "recharts-responsivecontainer",
+  "ResponsiveContainer",
+  "Recharts",
+  "chart",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "dnd-sortable",
+  "useSortable",
+  "dnd-kit",
+  "drag-drop",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "dnd-keyboard",
+  "KeyboardSensor",
+  "dnd-kit",
+  "drag-drop",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "dnd-provider",
+  "DragDropProvider",
+  "dnd-kit",
+  "drag-drop",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "fullcalendar-timegrid",
+  "TimeGrid",
+  "FullCalendar Standard",
+  "calendar",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "fullcalendar-daygrid",
+  "DayGrid",
+  "FullCalendar Standard",
+  "calendar",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "fullcalendar-list",
+  "List",
+  "FullCalendar Standard",
+  "calendar",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "fullcalendar-interaction",
+  "Interaction plugin",
+  "FullCalendar Standard",
+  "calendar",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "motion-motion",
+  "motion",
+  "Motion",
+  "motion",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "motion-presence",
+  "AnimatePresence",
+  "Motion",
+  "motion",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "motion-layout",
+  "Layout animation",
+  "Motion",
+  "motion",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "motion-config",
+  "MotionConfig",
+  "Motion",
+  "motion",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "motion-scroll",
+  "useScroll",
+  "Motion",
+  "motion",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "gsap-scrolltrigger",
+  "ScrollTrigger",
+  "GSAP",
+  "scroll",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "gsap-flip",
+  "Flip",
+  "GSAP",
+  "motion",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "gsap-matchmedia",
+  "gsap.matchMedia",
+  "GSAP",
+  "motion",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "magic-hero-video-dialog",
+  "Hero Video Dialog",
+  "Magic UI",
+  "media",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "magic-animated-list",
+  "Animated List",
+  "Magic UI",
+  "motion",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "magic-animated-beam",
+  "Animated Beam",
+  "Magic UI",
+  "decoration",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "magic-border-beam",
+  "Border Beam",
+  "Magic UI",
+  "decoration",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "mp-morphing-dialog",
+  "Morphing Dialog",
+  "Motion Primitives (ibelick)",
+  "overlay",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "ai-chat",
+  "Chat",
+  "shadcn AI Elements",
+  "ai",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "ai-message",
+  "Message",
+  "shadcn AI Elements",
+  "ai",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "ai-prompt-input",
+  "Prompt Input",
+  "shadcn AI Elements",
+  "ai",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "ai-confirmation",
+  "Confirmation",
+  "shadcn AI Elements",
+  "ai",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "ai-tool",
+  "Tool",
+  "shadcn AI Elements",
+  "ai",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "ai-sources",
+  "Sources",
+  "shadcn AI Elements",
+  "ai",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "ai-model-selector",
+  "Model Selector",
+  "shadcn AI Elements",
+  "ai",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "ai-inline-citation",
+  "Inline Citation",
+  "shadcn AI Elements",
+  "ai",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "kokonut-ai-composer",
+  "AI Composer",
+  "Kokonut UI",
+  "ai",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "kokonut-ai-tool-approval",
+  "AI Tool Approval",
+  "Kokonut UI",
+  "ai",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "kokonut-ai-attachment",
+  "AI Attachment",
+  "Kokonut UI",
+  "ai",
+  "historical",
+  "resources/capabilities.json"
+ ],
+ [
+  "recipes",
+  "B01 — Personal command center",
+  "recipes/B01.md"
+ ],
+ [
+  "recipes",
+  "B02 — Weekly calendar and planner",
+  "recipes/B02.md"
+ ],
+ [
+  "recipes",
+  "B03 — Kanban project workspace",
+  "recipes/B03.md"
+ ],
+ [
+  "recipes",
+  "B04 — Academic course tracker",
+  "recipes/B04.md"
+ ],
+ [
+  "recipes",
+  "B05 — Focus session screen",
+  "recipes/B05.md"
+ ],
+ [
+  "recipes",
+  "B06 — Analytics report",
+  "recipes/B06.md"
+ ],
+ [
+  "recipes",
+  "B07 — Dense data table",
+  "recipes/B07.md"
+ ],
+ [
+  "recipes",
+  "B08 — Settings and preferences",
+  "recipes/B08.md"
+ ],
+ [
+  "recipes",
+  "B09 — AI chat and tool workspace",
+  "recipes/B09.md"
+ ],
+ [
+  "recipes",
+  "B10 — Research or document workspace",
+  "recipes/B10.md"
+ ],
+ [
+  "recipes",
+  "B11 — SaaS marketing landing page",
+  "recipes/B11.md"
+ ],
+ [
+  "recipes",
+  "B12 — High-end product storytelling",
+  "recipes/B12.md"
+ ],
+ [
+  "recipes",
+  "B13 — Portfolio and case study",
+  "recipes/B13.md"
+ ],
+ [
+  "recipes",
+  "B14 — E-commerce catalogue and checkout",
+  "recipes/B14.md"
+ ],
+ [
+  "recipes",
+  "B15 — Onboarding and setup wizard",
+  "recipes/B15.md"
+ ],
+ [
+  "recipes",
+  "B16 — Fitness and habit tracker",
+  "recipes/B16.md"
+ ],
+ [
+  "recipes",
+  "B17 — File browser and upload center",
+  "recipes/B17.md"
+ ],
+ [
+  "recipes",
+  "B18 — Notifications and activity feed",
+  "recipes/B18.md"
+ ],
+ [
+  "recipes",
+  "B19 — Admin permissions and review",
+  "recipes/B19.md"
+ ],
+ [
+  "recipes",
+  "B20 — Empty, failure and offline screens",
+  "recipes/B20.md"
+ ],
+ [
+  "recipes",
+  "B21 — Enterprise operations",
+  "recipes/B21.md"
+ ],
+ [
+  "recipes",
+  "B22 — Developer platform",
+  "recipes/B22.md"
+ ],
+ [
+  "recipes",
+  "B23 — Documentation site",
+  "recipes/B23.md"
+ ],
+ [
+  "recipes",
+  "B24 — Agency site",
+  "recipes/B24.md"
+ ],
+ [
+  "recipes",
+  "B25 — Authentication",
+  "recipes/B25.md"
+ ],
+ [
+  "recipes",
+  "B26 — Pricing and billing",
+  "recipes/B26.md"
+ ],
+ [
+  "recipes",
+  "B27 — Checkout recovery",
+  "recipes/B27.md"
+ ],
+ [
+  "recipes",
+  "B28 — Conditional application",
+  "recipes/B28.md"
+ ],
+ [
+  "recipes",
+  "B29 — Faceted search",
+  "recipes/B29.md"
+ ],
+ [
+  "recipes",
+  "B30 — Media player",
+  "recipes/B30.md"
+ ],
+ [
+  "recipes",
+  "B31 — Shared document",
+  "recipes/B31.md"
+ ],
+ [
+  "recipes",
+  "B32 — Editorial feature",
+  "recipes/B32.md"
+ ],
+ [
+  "recipes",
+  "B33 — Interactive story",
+  "recipes/B33.md"
+ ],
+ [
+  "recipes",
+  "B34 — Mobile field capture",
+  "recipes/B34.md"
+ ],
+ [
+  "recipes",
+  "B35 — Launch event",
+  "recipes/B35.md"
+ ],
+ [
+  "recipes",
+  "B36 — Learning platform",
+  "recipes/B36.md"
+ ],
+ [
+  "recipes",
+  "B37 — Developer console",
+  "recipes/B37.md"
+ ],
+ [
+  "recipes",
+  "B38 — Location explorer",
+  "recipes/B38.md"
+ ],
+ [
+  "recipes",
+  "B39 — Team scheduling",
+  "recipes/B39.md"
+ ],
+ [
+  "recipes",
+  "B40 — Creative portfolio reel",
+  "recipes/B40.md"
+ ],
+ [
+  "skills",
+  "Discovery and contracts",
+  "skills/01-discovery-and-contracts/SKILL.md"
+ ],
+ [
+  "skills",
+  "Creative direction",
+  "skills/02-creative-direction/SKILL.md"
+ ],
+ [
+  "skills",
+  "Responsive composition",
+  "skills/03-responsive-composition/SKILL.md"
+ ],
+ [
+  "skills",
+  "Type and content",
+  "skills/04-type-and-content/SKILL.md"
+ ],
+ [
+  "skills",
+  "Semantic tokens",
+  "skills/05-semantic-tokens/SKILL.md"
+ ],
+ [
+  "skills",
+  "React architecture",
+  "skills/06-react-architecture/SKILL.md"
+ ],
+ [
+  "skills",
+  "Component engineering",
+  "skills/07-component-engineering/SKILL.md"
+ ],
+ [
+  "skills",
+  "State forms and data",
+  "skills/08-state-forms-and-data/SKILL.md"
+ ],
+ [
+  "skills",
+  "Motion engineering",
+  "skills/09-motion-engineering/SKILL.md"
+ ],
+ [
+  "skills",
+  "Advanced experiences",
+  "skills/10-advanced-experiences/SKILL.md"
+ ],
+ [
+  "skills",
+  "Marketing and narrative",
+  "skills/11-marketing-and-narrative/SKILL.md"
+ ],
+ [
+  "skills",
+  "Inclusive engineering",
+  "skills/12-inclusive-engineering/SKILL.md"
+ ],
+ [
+  "skills",
+  "Rendering performance",
+  "skills/13-rendering-performance/SKILL.md"
+ ],
+ [
+  "skills",
+  "Production readiness",
+  "skills/14-production-readiness/SKILL.md"
+ ],
+ [
+  "skills",
+  "Visual diagnosis",
+  "skills/15-visual-diagnosis/SKILL.md"
+ ],
+ [
+  "skills",
+  "Redesign and migration",
+  "skills/16-redesign-and-migration/SKILL.md"
+ ],
+ [
+  "skills",
+  "Tests and benchmarks",
+  "skills/17-tests-and-benchmarks/SKILL.md"
+ ],
+ [
+  "patterns",
+  "accordion",
+  "patterns/accordion.html"
+ ],
+ [
+  "patterns",
+  "active-link",
+  "patterns/active-link.html"
+ ],
+ [
+  "patterns",
+  "card",
+  "patterns/card.html"
+ ],
+ [
+  "patterns",
+  "chart",
+  "patterns/chart.html"
+ ],
+ [
+  "patterns",
+  "demo",
+  "patterns/demo.html"
+ ],
+ [
+  "patterns",
+  "dialog",
+  "patterns/dialog.html"
+ ],
+ [
+  "patterns",
+  "drawer",
+  "patterns/drawer.html"
+ ],
+ [
+  "patterns",
+  "empty",
+  "patterns/empty.html"
+ ],
+ [
+  "patterns",
+  "form",
+  "patterns/form.html"
+ ],
+ [
+  "patterns",
+  "gallery",
+  "patterns/gallery.html"
+ ],
+ [
+  "patterns",
+  "hero",
+  "patterns/hero.html"
+ ],
+ [
+  "patterns",
+  "loading",
+  "patterns/loading.html"
+ ],
+ [
+  "patterns",
+  "mobile",
+  "patterns/mobile.html"
+ ],
+ [
+  "patterns",
+  "navigation",
+  "patterns/navigation.html"
+ ],
+ [
+  "patterns",
+  "notice",
+  "patterns/notice.html"
+ ],
+ [
+  "patterns",
+  "palette",
+  "patterns/palette.html"
+ ],
+ [
+  "patterns",
+  "scroll",
+  "patterns/scroll.html"
+ ],
+ [
+  "patterns",
+  "skeleton",
+  "patterns/skeleton.html"
+ ],
+ [
+  "patterns",
+  "svg",
+  "patterns/svg.html"
+ ],
+ [
+  "patterns",
+  "table",
+  "patterns/table.html"
+ ],
+ [
+  "patterns",
+  "tabs",
+  "patterns/tabs.html"
+ ],
+ [
+  "patterns",
+  "texture",
+  "patterns/texture.html"
+ ],
+ [
+  "patterns",
+  "tooltip",
+  "patterns/tooltip.html"
+ ],
+ [
+  "patterns",
+  "transition",
+  "patterns/transition.html"
+ ],
+ [
+  "patterns",
+  "workspace",
+  "patterns/workspace.html"
+ ],
+ [
+  "examples",
+  "directory",
+  "examples/directory.html"
+ ],
+ [
+  "examples",
+  "dispatch",
+  "examples/dispatch.html"
+ ],
+ [
+  "examples",
+  "edition",
+  "examples/edition.html"
+ ],
+ [
+  "examples",
+  "motion",
+  "examples/motion.html"
+ ],
+ [
+  "examples",
+  "queue",
+  "examples/queue.html"
+ ],
+ [
+  "templates",
+  "capture",
+  "templates/capture.ts"
+ ],
+ [
+  "templates",
+  "detail",
+  "templates/detail.tsx"
+ ],
+ [
+  "templates",
+  "metrics",
+  "templates/metrics.ts"
+ ],
+ [
+  "templates",
+  "modern",
+  "templates/modern.css"
+ ],
+ [
+  "templates",
+  "motion",
+  "templates/motion.ts"
+ ],
+ [
+  "templates",
+  "qa-audit.spec",
+  "templates/qa-audit.spec.ts"
+ ],
+ [
+  "templates",
+  "react-patterns",
+  "templates/react-patterns.tsx"
+ ],
+ [
+  "templates",
+  "route",
+  "templates/route.tsx"
+ ],
+ [
+  "templates",
+  "theme",
+  "templates/theme.ts"
+ ],
+ [
+  "templates",
+  "tokens",
+  "templates/tokens.css"
+ ],
+ [
+  "templates",
+  "transaction",
+  "templates/transaction.mjs"
+ ],
+ [
+  "templates",
+  "workspace-shell",
+  "templates/workspace-shell.css"
+ ],
+ [
+  "guides",
+  "advanced",
+  "guides/advanced.md"
+ ],
+ [
+  "guides",
+  "art-direction",
+  "guides/art-direction.md"
+ ],
+ [
+  "guides",
+  "lifeos",
+  "guides/lifeos.md"
+ ],
+ [
+  "guides",
+  "production",
+  "guides/production.md"
+ ],
+ [
+  "guides",
+  "visual-review",
+  "guides/visual-review.md"
+ ],
+ [
+  "guides",
+  "visual-vocabulary",
+  "guides/visual-vocabulary.md"
+ ]
+]

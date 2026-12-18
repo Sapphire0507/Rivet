@@ -1,0 +1,25 @@
+# Motion
+
+- [@formkit/auto-animate](../notes/npm-formkit--auto-animate.md) · 0.11.0 · candidate · Add motion to your apps with a single line of code.
+- [@number-flow/react](../notes/npm-number-flow--react.md) · 0.6.2 · candidate · A component to transition and format numbers.
+- [@react-spring/web](../notes/npm-react-spring--web.md) · 10.1.2 · candidate · `react-dom` support
+- [@rive-app/react-canvas](../notes/npm-rive-app--react-canvas.md) · 4.44.0 · review · React runtime for Rive, using @rive-app/canvas. Rive is an agent-native 2D and 3D engine for games, apps,
+- [@tsparticles/react](../notes/npm-tsparticles--react.md) · 4.6.0 · review · React host for configurable particle scenes.
+- [@tweenjs/tween.js](../notes/npm-tweenjs--tween-js.md) · 25.0.0 · candidate · Simple and fast tweening engine with optimised Robert Penner's equations.
+- [@use-gesture/react](../notes/npm-use-gesture--react.md) · 10.3.1 · candidate · React target for @use-gesture
+- [animejs](../notes/npm-animejs.md) · 5.1.0 · candidate · Fast, versatile and lightweight animation engine for the web
+- [aos](../notes/npm-aos.md) · 2.3.4 · candidate · Animate on scroll library
+- [canvas-confetti](../notes/npm-canvas-confetti.md) · 1.9.4 · candidate · performant confetti animation in the browser
+- [embla-carousel-react](../notes/npm-embla-carousel-react.md) · 8.6.0 · review · A lightweight carousel library with fluid motion and great swipe precision
+- [gsap](../notes/npm-gsap.md) · 3.15.1 · review · Timeline-based JavaScript animation for coordinated DOM, SVG and object changes. Check the custom license
+- [keen-slider](../notes/npm-keen-slider.md) · 6.8.6 · candidate · The HTML touch slider carousel with the most native feeling you will get.
+- [lenis](../notes/npm-lenis.md) · 1.3.31 · candidate · How smooth scroll should be
+- [lottie-react](../notes/npm-lottie-react.md) · 3.1.2 · candidate · Lottie animations in React: one component for the easy path, the whole engine when you need control.
+- [lottie-web](../notes/npm-lottie-web.md) · 5.13.0 · candidate · After Effects plugin for exporting animations to SVG + JavaScript or canvas + JavaScript
+- [motion](../notes/npm-motion.md) · 15.0.3 · candidate · An animation library for JavaScript and React.
+- [popmotion](../notes/npm-popmotion.md) · 11.0.5 · review · The animator's toolbox
+- [react-countup](../notes/npm-react-countup.md) · 6.5.3 · candidate · A React component wrapper around CountUp.js
+- [react-fast-marquee](../notes/npm-react-fast-marquee.md) · 1.6.5 · candidate · A lightweight React component that utilizes the power of CSS animations to create silky smooth marquees.
+- [react-intersection-observer](../notes/npm-react-intersection-observer.md) · 11.0.1 · candidate · Monitor if a component is inside the viewport, using IntersectionObserver API
+- [react-transition-group](../notes/npm-react-transition-group.md) · 4.4.5 · review · A react component toolset for managing animations
+- [swiper](../notes/npm-swiper.md) · 14.5.0 · candidate · Most modern mobile touch slider and framework with hardware accelerated transitions

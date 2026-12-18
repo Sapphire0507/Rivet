@@ -1,0 +1,18 @@
+.record-region {container-type:inline-size}
+.record {display:grid;gap:1rem;overflow-wrap:anywhere}
+@container (min-width: 34rem) {
+ .record {grid-template-columns:minmax(0,1fr) auto;align-items:center}
+}
+.record:focus-within {outline:2px solid var(--focus);outline-offset:4px}
+@supports selector(:has(*)) {
+ .record:has([aria-invalid=true]) {border-inline-start:4px solid var(--danger)}
+}
+.record-title {font-size:1.5rem;font-size:clamp(1.35rem,1.1rem + 2cqi,2.2rem);text-wrap:balance}
+.record-hint {background:var(--surface-muted);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.swipe {touch-action:pan-y pinch-zoom}
+@supports (animation-timeline:view()) {
+ @media (prefers-reduced-motion:no-preference) {
+ .record-art {animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+ @keyframes lift {from{transform:translateY(.75rem)}to{transform:none}}
+ }
+}

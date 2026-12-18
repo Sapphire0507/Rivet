@@ -1,0 +1,15 @@
+# zustand · 5.1.0
+
+🐻 Bear necessities for state management in React
+
+**Decision** — Keep secrets server-side. Treat cache identity and route scope explicitly. Test hydration, denied access and rollback before rollout.
+
+**Entry points to inspect** — create and selector subscriptions
+
+**Integration** — After project review in a disposable npm app, use `npm install --ignore-scripts --save-exact zustand@5.1.0`. Check required build scripts separately. Peer constraints: `{"immer": ">=9.0.6", "react": ">=18.0.0", "@types/react": ">=18.0.0", "use-sync-external-store": ">=1.2.0"}`. Runtime constraints: `{"node": ">=12.20.0"}`. Absence of a declared constraint does not establish compatibility.
+
+**Fallback** — Platform APIs and existing project conventions. See the [local interaction specimen](../../patterns/navigation.html) for a related browser behavior. It does not import this package.
+
+**Rights** — Permissive candidate with notices. Manifest declares MIT. Package marker MIT. Repository marker MIT. Preserve applicable notices. Check transitive terms, media, trademarks, service limits and any exceptions independently.
+
+[Project or package page](https://github.com/pmndrs/zustand) · [Distribution](https://registry.npmjs.org/zustand/-/zustand-5.1.0.tgz) · [Repository terms](https://raw.githubusercontent.com/pmndrs/zustand/main/LICENSE)

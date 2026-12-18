@@ -1,0 +1,26 @@
+# Workspace
+
+- [@ai-sdk/react](../notes/npm-ai-sdk--react.md) · 4.0.208 · candidate · React hooks for the AI SDK — optional frontend integration for streaming chat, tool calls, and structured
+- [@atlaskit/pragmatic-drag-and-drop](../notes/npm-atlaskit--pragmatic-drag-and-drop.md) · 4.0.1 · candidate · The core package for Pragmatic drag and drop - enabling fast drag and drop for any experience on any tech
+- [@dnd-kit/core](../notes/npm-dnd-kit--core.md) · 6.3.1 · candidate · dnd kit – a lightweight React library for building performant and accessible drag and drop experiences
+- [@dnd-kit/react](../notes/npm-dnd-kit--react.md) · 0.5.4 · candidate · React bindings for the modular dnd-kit generation.
+- [@dnd-kit/sortable](../notes/npm-dnd-kit--sortable.md) · 10.0.0 · candidate · Official sortable preset and sensors for dnd kit
+- [@hello-pangea/dnd](../notes/npm-hello-pangea--dnd.md) · 18.0.1 · candidate · Beautiful and accessible drag and drop for lists with React
+- [@uppy/core](../notes/npm-uppy--core.md) · 6.4.0 · candidate · File selection, upload queue and plugin lifecycle management.
+- [@uppy/dashboard](../notes/npm-uppy--dashboard.md) · 6.0.4 · candidate · Universal UI plugin for Uppy.
+- [ai](../notes/npm-ai.md) · 7.1.11 · candidate · Streaming, structured output and provider adapters for AI applications. Hosted model charges are separate
+- [algoliasearch](../notes/npm-algoliasearch.md) · 5.68.0 · candidate · A fully-featured and blazing-fast JavaScript API client to interact with Algolia API.
+- [fflate](../notes/npm-fflate.md) · 0.8.4 · candidate · High performance (de)compression in an 8kB package
+- [file-saver](../notes/npm-file-saver.md) · 2.0.5 · candidate · An HTML5 saveAs() FileSaver implementation
+- [flexsearch](../notes/npm-flexsearch.md) · 0.8.212 · candidate · Next-Generation full-text search library for Browser and Node.js
+- [fuse.js](../notes/npm-fuse-js.md) · 7.5.0 · candidate · Lightweight fuzzy-search
+- [instantsearch.js](../notes/npm-instantsearch-js.md) · 5.0.0 · candidate · InstantSearch.js is a JavaScript library for building performant and instant search experiences with Algo
+- [jszip](../notes/npm-jszip.md) · 3.10.2 · review · Create and read ZIP archives in JavaScript with explicit input-size limits.
+- [lunr](../notes/npm-lunr.md) · 2.3.9 · candidate · Simple full-text search in your browser.
+- [minisearch](../notes/npm-minisearch.md) · 7.2.0 · candidate · Tiny but powerful full-text search engine for browser and Node
+- [pdfjs-dist](../notes/npm-pdfjs-dist.md) · 6.5.438 · review · Generic build of Mozilla's PDF.js library.
+- [react-dropzone](../notes/npm-react-dropzone.md) · 20.2.3 · candidate · Simple HTML5 drag-drop zone with React.js
+- [react-grid-layout](../notes/npm-react-grid-layout.md) · 3.1.0 · candidate · A draggable and resizable grid layout with responsive breakpoints, for React.
+- [react-pdf](../notes/npm-react-pdf.md) · 11.1.0 · candidate · Display PDFs in your React app as easily as if they were images.
+- [react-resizable-panels](../notes/npm-react-resizable-panels.md) · 4.27.5 · candidate · Adjustable split panes for inspector and editor layouts.
+- [tus-js-client](../notes/npm-tus-js-client.md) · 4.3.1 · candidate · A pure JavaScript client for the tus resumable upload protocol

@@ -1,0 +1,30 @@
+# Production
+
+- [@reduxjs/toolkit](../notes/npm-reduxjs--toolkit.md) · 2.16.0 · candidate · The official, opinionated, batteries-included toolset for efficient Redux development
+- [@tanstack/react-query](../notes/npm-tanstack--react-query.md) · 5.108.8 · candidate · Hooks for managing, caching and syncing asynchronous and remote data in React
+- [@tanstack/react-router](../notes/npm-tanstack--react-router.md) · 1.171.0 · candidate · Modern and scalable routing for React applications
+- [@vitejs/plugin-react](../notes/npm-vitejs--plugin-react.md) · 6.3.1 · candidate · The default Vite plugin for React projects
+- [astro](../notes/npm-astro.md) · 7.5.2 · candidate · Astro is a modern site builder with web best practices, performance, and DX front-of-mind.
+- [axios](../notes/npm-axios.md) · 1.22.0 · candidate · Promise based HTTP client for the browser and node.js
+- [dexie](../notes/npm-dexie.md) · 4.4.7 · review · A Minimalistic Wrapper for IndexedDB
+- [dompurify](../notes/npm-dompurify.md) · 3.5.1 · review · Sanitize HTML for a defined rendering context using a reviewed allowlist.
+- [express](../notes/npm-express.md) · 5.3.0 · candidate · Fast, unopinionated, minimalist web framework
+- [helmet](../notes/npm-helmet.md) · 9.0.0 · candidate · help secure Express/Connect apps with various HTTP headers
+- [i18next](../notes/npm-i18next.md) · 27.2.13 · review · Your site or app in more languages. Every text in a plain file in your repo.
+- [idb](../notes/npm-idb.md) · 8.0.4 · candidate · A small wrapper that makes IndexedDB usable
+- [immer](../notes/npm-immer.md) · 11.2.15 · candidate · Create your next immutable state by mutating the current one
+- [jotai](../notes/npm-jotai.md) · 3.1.0 · candidate · 👻 Primitive and flexible state management for React
+- [ky](../notes/npm-ky.md) · 2.3.0 · candidate · Tiny and elegant HTTP client based on the Fetch API
+- [localforage](../notes/npm-localforage.md) · 1.10.0 · review · Offline storage, improved.
+- [next](../notes/npm-next.md) · 16.5.3 · review · The React Framework
+- [next-seo](../notes/npm-next-seo.md) · 7.3.0 · candidate · SEO plugin for Next.js projects
+- [react-helmet-async](../notes/npm-react-helmet-async.md) · 3.2.0 · candidate · Thread-safe Helmet for React 16–18, with native support for React 19+
+- [react-i18next](../notes/npm-react-i18next.md) · 18.0.3 · review · Internationalization for react done right. Using the i18next i18n ecosystem.
+- [react-intl](../notes/npm-react-intl.md) · 12.2.3 · review · Internationalize React apps. This library provides React components and an API to format dates, numbers, 
+- [react-router](../notes/npm-react-router.md) · 8.5.5 · candidate · Declarative routing for React
+- [sanitize-html](../notes/npm-sanitize-html.md) · 2.19.0 · review · Clean up user-submitted HTML, preserving allowlisted elements and allowlisted attributes on a per-element
+- [schema-dts](../notes/npm-schema-dts.md) · 2.1.0 · candidate · A TypeScript package with latest Schema.org Schema Typings
+- [swr](../notes/npm-swr.md) · 2.5.1 · candidate · React Hooks library for remote data fetching
+- [vite](../notes/npm-vite.md) · 8.4.4 · candidate · Native-ESM powered web dev build tool
+- [xstate](../notes/npm-xstate.md) · 5.33.5 · candidate · Finite State Machines and Statecharts for the Modern Web.
+- [zustand](../notes/npm-zustand.md) · 5.1.0 · candidate · 🐻 Bear necessities for state management in React

@@ -1,0 +1,377 @@
+"""Rivet desktop protocol. Only the native parent owns these pipes."""
+
+import asyncio
+import json
+import os
+import sys
+import threading
+import uuid
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Any
+
+from . import credentials
+from .agent import State
+from .cli import select
+from .config import HOME, load
+from .discovery import availability, catalog, client_for
+from .gateway import Data, Failure, Gateway
+from .memory import Store
+from .project import inspect_git
+from .retry import chat_with_retry
+from .runtime import Runtime
+from .workspace import Root
+
+_output_lock = threading.Lock()
+
+
+def send(kind: str, **fields: Any) -> None:
+    line = json.dumps(dict(kind=kind, **fields), ensure_ascii=True)
+    with _output_lock:
+        print(line, flush=True)
+
+
+class Bridge:
+    def __init__(self) -> None:
+        config = os.environ.get("RIVET_DESKTOP_CONFIG")
+        self.cfg = load(Path(config) if config else None)
+        self.path = Path(os.environ.get("RIVET_WORKSPACE", os.getcwd())).resolve(
+            strict=True
+        )
+        self.preferred = os.environ.get("RIVET_DESKTOP_MODEL")
+        self.closed = False
+        self.pending: tuple[str, threading.Event] | None = None
+        self.auto_edits = False
+        self.pending_edit = False
+        self.allowed = False
+        self.running: asyncio.Task[None] | None = None
+        self.loop = asyncio.get_running_loop()
+        self.cancelled = False
+        self.lock = threading.Lock()
+        self.selected = HOME / "selected"
+
+    def approve(self, level: str, name: str, args: Data) -> bool:
+        token = uuid.uuid4().hex
+        signal = threading.Event()
+        with self.lock:
+            if self.cancelled or self.closed:
+                return False
+            self.pending_edit = level == "modify" and name in {
+                "write_file",
+                "edit_file",
+                "batch_edit",
+                "batch_write",
+            }
+            if self.auto_edits and self.pending_edit:
+                return True
+            self.pending = (token, signal)
+            self.allowed = False
+            send("approval", token=token, level=level, name=name, args=args)
+        signal.wait()
+        self.pending = None
+        return self.allowed and not self.cancelled
+
+    def interrupt(self) -> None:
+        with self.lock:
+            self.cancelled = True
+            if self.pending:
+                self.pending[1].set()
+        if self.running:
+            self.loop.call_soon_threadsafe(self.running.cancel)
+
+    def history(self, store: Store) -> list[Data]:
+        rows = store.db.execute(
+            """SELECT id, json_extract(data,'$.model'), json_extract(data,'$.status'),substr(json_extract(data,'$.task'),1,180),datetime(updated),json_extract(data,'$.events') FROM sessions WHERE root=? ORDER BY updated DESC""",
+            (store.key,),
+        )
+        result = []
+        for sid, model, status, title, stamp, events in rows:
+            usage = [e["usage"] for e in json.loads(events or "[]") if e.get("usage")]
+
+            def total(key: str, entries: list[Data] = usage) -> int | None:
+                numbers = [u[key] for u in entries if type(u.get(key)) is int]
+                return sum(numbers) if numbers else None
+
+            result.append(
+                dict(
+                    id=sid,
+                    model=model,
+                    status=status,
+                    title=title,
+                    date=stamp.replace(" ", "T") + "Z",
+                    input=total("prompt_tokens"),
+                    output=total("completion_tokens"),
+                    tokens=total("total_tokens"),
+                )
+            )
+        return result
+
+    def snapshot(self, s: State) -> Data:
+        messages = [dict(role="user", content=s.task)]
+        messages.extend(
+            dict(role=m["role"], content=m["content"])
+            for m in s.messages
+            if m["role"] in ("user", "assistant") and m.get("content")
+        )
+        return dict(
+            id=s.id,
+            model=s.model,
+            status=s.status,
+            messages=messages,
+            events=s.events,
+            checks=s.checks,
+            changed=s.changed,
+            todos=s.todos or s.plan,
+            approach=s.approach,
+        )
+
+    async def models(self, packet: Data) -> Data:
+        cfg = self.cfg
+        action = packet["action"]
+        notice = ""
+        verified = {}
+        source = packet.get("provider", "")
+        if action in {"key", "forget", "unlock"}:
+            if source not in cfg.providers or not cfg.providers[source].api_key_env:
+                raise Failure("Unknown provider")
+            if action == "unlock":
+                notice = await asyncio.to_thread(credentials.restore, cfg, source)
+            elif action == "forget":
+                notice = await asyncio.to_thread(credentials.forget, cfg, source)
+            else:
+                from .discovery import validate_key
+
+                verified[source] = await validate_key(
+                    cfg, source, lambda n: select(cfg, n), packet.pop("key").strip()
+                )
+                notice = (
+                    (await asyncio.to_thread(credentials.persist, cfg, source))
+                    if packet.get("save") is True
+                    else "Key active for this session only."
+                )
+        status = await availability(cfg, lambda n: select(cfg, n), verified=verified)
+        preferred = (
+            self.selected.read_text().strip() if self.selected.exists() else cfg.default
+        )
+        return dict(
+            preferred=cfg.resolve(self.preferred or preferred),
+            notice=notice,
+            notes=cfg._discovery_notes,
+            providers=[
+                dict(name=n, connected=bool(p._saved_key or os.getenv(p.api_key_env)))
+                for n, p in cfg.providers.items()
+                if p.api_key_env
+            ],
+            models=[
+                dict(
+                    alias=a,
+                    id=n,
+                    provider=cfg.models[n].provider,
+                    model=cfg.models[n].model_id,
+                    context=cfg.models[n].context,
+                    output=cfg.models[n].output,
+                    status=status[n],
+                    reasoning=select(cfg, n).reasoning_control,
+                )
+                for a, n in cfg.visible().items()
+            ],
+        )
+
+    async def execute(self, p: Data, store: Store) -> Any:
+        cfg = self.cfg
+        root = store.root
+        action = p["action"]
+        if action == "open":
+            path = Path(p["path"]).expanduser().resolve(strict=True)
+            if not path.is_dir():
+                raise Failure("Choose a directory")
+            Root(path, cfg)
+            self.path = path
+            return str(path)
+        if action == "home":
+            return dict(
+                path=str(self.path),
+                sessions=self.history(store),
+                policy=cfg.security.model_dump(),
+                limits=cfg.agent.model_dump(),
+                providers={n: e.base_url for n, e in cfg.providers.items()},
+            )
+        if action in {"models", "key", "forget", "unlock"}:
+            return await self.models(p)
+        if action == "doctor":
+            results = {
+                "Database": store.db.execute("PRAGMA quick_check").fetchone()[0],
+                "Python": sys.version.split()[0],
+                "Workspace": str(self.path),
+            }
+            for name in cfg.providers:
+                client = client_for(cfg, name, lambda n: select(cfg, n))
+                if client:
+                    try:
+                        results[name] = f"{len(await catalog(client))} catalog entries"
+                    except Failure as exc:
+                        results[name] = str(exc)
+            return results
+        if action == "session":
+            return self.snapshot(store.get(p["id"]))
+        if action == "diff":
+            if (
+                cfg.security.command == "deny"
+                or cfg.security.network == "deny"
+                or not self.approve(
+                    "command", "git_inspect", dict(action="diff", cwd=str(self.path))
+                )
+            ):
+                raise Failure("Diff declined")
+            return await inspect_git(root, "diff")
+        if action == "default":
+            if p["model"] not in cfg.visible().values():
+                raise Failure("Model unavailable")
+            HOME.mkdir(parents=True, exist_ok=True)
+            self.selected.write_text(p["model"])
+            self.preferred = None
+            return p["model"]
+        if action not in {"run", "ask"}:
+            raise Failure("Unsupported operation")
+        prompt = p["prompt"].strip()
+        if not prompt:
+            raise Failure("Enter a task")
+        alias = p["model"]
+
+        def configured(name: str) -> Gateway:
+            gateway = select(cfg, name)
+            if isinstance(p.get("reasoning"), bool):
+                gateway.set_reasoning(p["reasoning"])
+            return gateway
+
+        client = configured(alias)
+
+        def report(e: Data) -> None:
+            send("event", data=e)
+
+        if action == "ask":
+            reply = await chat_with_retry(
+                client,
+                client.endpoint,
+                [{"role": "user", "content": prompt}],
+                [],
+                report,
+                lambda text: send("chunk", text=text),
+            )
+            return dict(answer=reply.text, usage=reply.usage)
+        s = store.get(p["id"]) if p.get("id") else State(prompt, alias)
+        if s.model != alias:
+            raise Failure("Start a new session to change models")
+        if p.get("id"):
+            s.messages.append({"role": "user", "content": prompt})
+        runtime = Runtime(
+            store,
+            configured,
+            self.approve,
+            report,
+            lambda text: send("output", text=text),
+        )
+        await runtime.run(s)
+        return self.snapshot(s)
+
+    async def handle(self, p: Data) -> None:
+        key = p.get("request")
+        store = None
+        try:
+            store = Store(Path(self.cfg.session.database), Root(self.path, self.cfg))
+            result = await self.execute(p, store)
+            send("result", request=key, data=result)
+        except asyncio.CancelledError:
+            if not self.closed:
+                send("error", request=key, message="Stopped")
+        except Failure as exc:
+            send("error", request=key, message=str(exc))
+        except Exception as exc:
+            send(
+                "error",
+                request=key,
+                message=f"Cannot complete {p.get('action')} ({type(exc).__name__})",
+            )
+        finally:
+            if store:
+                store.db.close()
+
+    def inspect(self, packet: Data, path: Path) -> None:
+        request = packet["request"]
+        try:
+            root = Root(path, self.cfg)
+            if packet["action"] == "files":
+                send(
+                    "result",
+                    request=request,
+                    data=[name for name, _ in root.walk(depth=12)],
+                )
+            else:
+                send("result", request=request, data=root.read(packet["path"]))
+        except (KeyError, ValueError, OSError, TypeError):
+            send(
+                "error",
+                request=request,
+                message="File unavailable or restricted by the workspace policy.",
+            )
+
+    async def serve(self) -> None:
+        queue: asyncio.Queue[Data | None] = asyncio.Queue()
+
+        reads = ThreadPoolExecutor(max_workers=2)
+
+        def read() -> None:
+            try:
+                for line in sys.stdin:
+                    p = json.loads(line)
+                    if p["action"] in ("read", "files"):
+                        reads.submit(self.inspect, p, self.path)
+                    elif p["action"] == "revoke":
+                        with self.lock:
+                            self.auto_edits = False
+                    elif p["action"] == "approve":
+                        with self.lock:
+                            if (
+                                self.pending
+                                and p.get("token") == self.pending[0]
+                                and not self.pending[1].is_set()
+                            ):
+                                self.allowed = p.get("allow") is True
+                                if (
+                                    self.allowed
+                                    and self.pending_edit
+                                    and p.get("edits") is True
+                                ):
+                                    self.auto_edits = True
+                                self.pending[1].set()
+                    elif p["action"] == "stop":
+                        self.interrupt()
+                    else:
+                        self.loop.call_soon_threadsafe(queue.put_nowait, p)
+            finally:
+                self.closed = True
+                reads.shutdown(wait=False, cancel_futures=True)
+                self.interrupt()
+                self.loop.call_soon_threadsafe(queue.put_nowait, None)
+
+        threading.Thread(target=read, daemon=True).start()
+        while (packet := await queue.get()) is not None:
+            if self.closed:
+                return
+            self.cancelled = False
+            self.auto_edits = False
+            self.running = asyncio.create_task(self.handle(packet))
+            try:
+                await self.running
+            except asyncio.CancelledError:
+                send("error", request=packet.get("request"), message="Stopped")
+            self.running = None
+            self.auto_edits = False
+
+
+async def main() -> None:
+    await Bridge().serve()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

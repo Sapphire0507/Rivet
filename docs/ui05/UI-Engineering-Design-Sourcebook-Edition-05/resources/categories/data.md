@@ -1,0 +1,31 @@
+# Data
+
+- [@glideapps/glide-data-grid](../notes/npm-glideapps--glide-data-grid.md) · 6.0.3 · candidate · React data grid for beautifully displaying and editing large amounts of data with amazing performance.
+- [@nivo/bar](../notes/npm-nivo--bar.md) · 0.99.0 · candidate · Bar chart layouts and renderers for React.
+- [@observablehq/plot](../notes/npm-observablehq--plot.md) · 0.6.19 · candidate · A JavaScript library for exploratory data visualization.
+- [@tanstack/react-table](../notes/npm-tanstack--react-table.md) · 9.3.1 · candidate · Headless UI for building powerful tables & datagrids for React.
+- [@tanstack/react-virtual](../notes/npm-tanstack--react-virtual.md) · 3.15.3 · candidate · Headless UI for virtualizing scrollable elements in React
+- [@visx/xychart](../notes/npm-visx--xychart.md) · 4.0.0 · candidate · Composable cartesian coordinate chart built with visx primitives
+- [@xyflow/react](../notes/npm-xyflow--react.md) · 13.1.0 · candidate · React Flow - A highly customizable React library for building node-based editors and interactive flow cha
+- [ag-grid-community](../notes/npm-ag-grid-community.md) · 37.0.0 · review · Advanced Data Grid / Data Table supporting Javascript / Typescript / React / Angular / Vue
+- [chart.js](../notes/npm-chart-js.md) · 4.6.3 · candidate · Simple HTML5 charts using the canvas element.
+- [d3](../notes/npm-d3.md) · 7.9.2 · candidate · Data-Driven Documents
+- [d3-array](../notes/npm-d3-array.md) · 3.2.5 · candidate · Array manipulation, ordering, searching, summarizing, etc.
+- [d3-format](../notes/npm-d3-format.md) · 3.1.3 · candidate · Format numbers for human consumption.
+- [d3-geo](../notes/npm-d3-geo.md) · 3.1.2 · review · Shapes and calculators for spherical coordinates.
+- [d3-hierarchy](../notes/npm-d3-hierarchy.md) · 3.1.3 · candidate · Layout algorithms for visualizing hierarchical data.
+- [d3-scale](../notes/npm-d3-scale.md) · 4.0.3 · candidate · Encodings that map abstract data to visual representation.
+- [d3-shape](../notes/npm-d3-shape.md) · 3.2.1 · candidate · Graphical primitives for visualization, such as lines and areas.
+- [d3-time-format](../notes/npm-d3-time-format.md) · 4.1.1 · candidate · A JavaScript time formatter and parser inspired by strftime and strptime.
+- [echarts](../notes/npm-echarts.md) · 6.1.0 · candidate · Apache ECharts is a powerful, interactive charting and data visualization library for browser
+- [gridjs](../notes/npm-gridjs.md) · 6.2.0 · candidate · Advanced table plugin
+- [mermaid](../notes/npm-mermaid.md) · 13.0.0 · candidate · Markdown-ish syntax for generating flowcharts and other diagrams.
+- [papaparse](../notes/npm-papaparse.md) · 5.7.2 · candidate · Fast and powerful CSV parser for the browser that supports web workers and streaming large files. Convert
+- [react-chartjs-2](../notes/npm-react-chartjs-2.md) · 6.0.0 · candidate · React components for Chart.js.
+- [react-virtualized](../notes/npm-react-virtualized.md) · 10.0.2 · candidate · React components for efficiently rendering large, scrollable lists and tabular data
+- [react-virtuoso](../notes/npm-react-virtuoso.md) · 4.18.27 · review · A virtual scroll React component for efficiently rendering large scrollable lists, grids, tables, and fee
+- [react-window](../notes/npm-react-window.md) · 2.5.6 · candidate · Windowed rendering for long lists and grids.
+- [recharts](../notes/npm-recharts.md) · 3.11.3 · candidate · React charts
+- [uplot](../notes/npm-uplot.md) · 1.6.32 · candidate · A small, fast chart for time series, lines, areas, ohlc & bars
+- [vega-lite](../notes/npm-vega-lite.md) · 6.5.0 · review · Vega-Lite is a concise high-level language for interactive visualization.
+- [victory](../notes/npm-victory.md) · 38.2.0 · candidate · Data viz for React

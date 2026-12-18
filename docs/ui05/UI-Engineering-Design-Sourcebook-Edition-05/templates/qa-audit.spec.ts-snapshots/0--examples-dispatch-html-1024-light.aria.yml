@@ -1,0 +1,17 @@
+- main:
+  - text: Field notes / examples
+  - heading "Morning dispatch" [level=1]
+  - paragraph: /Survey \d+ · Western ranges · \d+:\d+/
+  - article:
+    - heading "Follow the waterline" [level=2]
+    - paragraph: Start at the east gate before the tide turns. Record fresh tracks along the lower path.
+    - button "Read entry"
+  - complementary: /\d+ \/ Lake trail 4\.2 km/
+  - heading "Field kit" [level=2]
+  - status: 0 of 3 ready
+  - checkbox "Weatherproof log"
+  - text: Weatherproof log
+  - checkbox "Compass"
+  - text: Compass
+  - checkbox "Sample bags"
+  - text: Sample bags

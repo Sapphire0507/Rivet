@@ -1,0 +1,56 @@
+/.agents/
+/.serena/
+.env*
+/config/local.toml
+
+.venv/
+__pycache__/
+.*_cache/
+dist/
+build/
+*.egg-info/
+*.sqlite*
+
+# Local tooling and credentials
+/.aws/
+/.codex/
+!.env.example
+!.env.template
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Python, tests and coverage
+*.py[cod]
+/venv/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Rivet runtime state
+/.rivet/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.log
+
+# Desktop build products and local toolchains
+/desktop/node_modules/
+/desktop/.native/
+/desktop/dist-linux/
+/desktop/src-tauri/target/
+/desktop/src-tauri/gen/
+*.tsbuildinfo
+
+# Editor and OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

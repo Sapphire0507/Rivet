@@ -1,0 +1,17 @@
+# Evidence and reuse policy
+
+The registry is a package-level snapshot assembled 17 December 2026 UTC from npm latest manifests. Every ID identifies a distinct published package. Several packages can share one upstream project. The short descriptions include publisher metadata. The notes add integration guidance, peer constraints, alternatives and evidence. Use the lockfile of the target project as the starting point.
+
+## How to read the fields
+
+- The manifest supplies the exact version, declared license, dependencies, peer ranges, engine ranges, repository address where recognized, distribution URL and integrity string. Only GitHub addresses reported by the manifest were normalized into repository links. Null means no recognized source was recorded. The project page doubles as the documentation entry when a deep guide was unavailable.
+- For bounded tarballs the audit compared SHA-512 to the manifest and read a root LICENSE or LICENCE file in memory. No dependency source was copied into this archive. The repository check used public repository metadata or page markup to locate a default branch and a root license. The evidence stores its URL and a SHA-256 digest. A branch can change. This does not bind a repository file to a release tag.
+- “Permissive candidate with notices” requires the same MIT, ISC or Apache-2.0 identifier in the manifest and matching textual markers in both license files. The classifier checked standard wording, including grant and warranty phrases for MIT. This is screening evidence. It cannot rule out extra terms, mixed notices, exceptions or third-party files. Never label an individual component cleared on these markers alone.
+- “Reference only” blocks default copying and installation. This bucket includes custom terms, unresolved files, copyleft, font licenses and other licenses outside the narrow classifier. It does not imply a package is paid. A public distribution establishes access only. Pricing of services, hosted APIs, private upgrades, usage limits and reseller rights remains unverified unless checked in the target project.
+- Last verified is the metadata retrieval date. Missing activity, archive flags and engine ranges mean unknown. A successful repository response does not prove ongoing maintenance. See excluded.json for removals and endpoint-checks.json for page probes. Failures can be temporary or access-specific.
+
+## Before adopting a package
+
+Prefer an existing accessible implementation. Compare the selected package version with the lockfile, inspect exports, resolve peer dependencies and review install scripts before running anything. Compare the release license and upstream revision directly. Check NOTICE, attribution, third-party code, font embedding, model, texture, icon, trademark and distribution terms separately. Record URL, digest, chosen revision, intended distribution, modifications and retained notices. If unclear, link only and implement an original alternative. A paid or restricted addition must never silently enter a free workflow.
+
+The [historical register](historical-sources.md) preserves Edition 04 claims for migration only. Recheck GSAP custom terms, premium calendars, component marketplaces, AI Elements origin and registry payloads. Treat [standards and inspiration](standards.md) as reading references. Do not import screenshots, branding or commercial templates. The sourcebook combines user-provided material and original teaching examples. It grants no new rights over third-party work or the supplied editions.

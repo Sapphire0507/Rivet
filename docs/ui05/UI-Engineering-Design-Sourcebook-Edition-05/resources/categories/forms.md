@@ -1,0 +1,24 @@
+# Forms
+
+- [@fullcalendar/daygrid](../notes/npm-fullcalendar--daygrid.md) · 6.1.22 · candidate · FullCalendar v6 only (in v7, this plugin is built into each framework package, e.g. @fullcalendar/react/d
+- [@fullcalendar/react](../notes/npm-fullcalendar--react.md) · 7.2.0 · candidate · FullCalendar React package for rendering a calendar
+- [@hookform/resolvers](../notes/npm-hookform--resolvers.md) · 7.0.22 · candidate · React Hook Form validation resolvers: Yup, Joi, Superstruct, Zod, Vest, Class Validator, io-ts, Nope, com
+- [@internationalized/date](../notes/npm-internationalized--date.md) · 3.12.4 · candidate · Internationalized calendar, date, and time manipulation utilities
+- [@tanstack/react-form](../notes/npm-tanstack--react-form.md) · 1.33.6 · candidate · Powerful, type-safe forms for React.
+- [ajv](../notes/npm-ajv.md) · 8.20.0 · candidate · Another JSON Schema Validator
+- [date-fns](../notes/npm-date-fns.md) · 4.4.0 · review · Modern JavaScript date utility library
+- [dayjs](../notes/npm-dayjs.md) · 1.11.23 · candidate · 2KB immutable date time library alternative to Moment.js with the same modern API
+- [downshift](../notes/npm-downshift.md) · 9.6.0 · candidate · 🏎 A set of primitives to build simple, flexible, WAI-ARIA compliant React autocomplete, combobox or selec
+- [final-form](../notes/npm-final-form.md) · 5.0.1 · candidate · 🏁 Framework agnostic, high performance, subscription-based form state management
+- [formik](../notes/npm-formik.md) · 2.4.9 · review · Build forms in React, without the tears
+- [input-otp](../notes/npm-input-otp.md) · 1.5.0 · candidate · One-time password input component for React.
+- [libphonenumber-js](../notes/npm-libphonenumber-js.md) · 1.13.19 · review · A simpler (and smaller) rewrite of Google Android's libphonenumber library in javascript
+- [luxon](../notes/npm-luxon.md) · 3.7.2 · candidate · Immutable date wrapper
+- [react-big-calendar](../notes/npm-react-big-calendar.md) · 1.20.0 · candidate · Calendar! with events
+- [react-day-picker](../notes/npm-react-day-picker.md) · 10.0.3 · candidate · Customizable Date Picker for React
+- [react-hook-form](../notes/npm-react-hook-form.md) · 7.93.0 · candidate · Performant, flexible and extensible forms library for React Hooks
+- [react-number-format](../notes/npm-react-number-format.md) · 5.4.5 · candidate · React component to format number in an input or as a text.
+- [react-select](../notes/npm-react-select.md) · 5.10.2 · candidate · A Select control built with and for ReactJS
+- [valibot](../notes/npm-valibot.md) · 1.6.0 · candidate · The modular and type safe schema library for validating structural data
+- [yup](../notes/npm-yup.md) · 1.7.1 · candidate · Dead simple Object schema validation
+- [zod](../notes/npm-zod.md) · 4.6.7 · candidate · TypeScript-first schema declaration and validation library with static type inference

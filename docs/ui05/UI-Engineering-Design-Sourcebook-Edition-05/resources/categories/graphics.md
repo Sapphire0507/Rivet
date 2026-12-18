@@ -1,0 +1,28 @@
+# Graphics
+
+- [@babylonjs/core](../notes/npm-babylonjs--core.md) · 9.40.0 · review · Scene graph, cameras, materials and rendering for interactive 3D.
+- [@gltf-transform/core](../notes/npm-gltf-transform--core.md) · 4.5.1 · review · glTF 2.0 SDK for JavaScript and TypeScript, on Web and Node.js.
+- [@google/model-viewer](../notes/npm-google--model-viewer.md) · 4.4.0 · candidate · Easily display interactive 3D models on the web and in AR!
+- [@react-three/a11y](../notes/npm-react-three--a11y.md) · 3.0.0 · candidate · 👩‍🦯 Provide accessibility support to R3F such as focus indication, keyboard tab index, and screen reader 
+- [@react-three/drei](../notes/npm-react-three--drei.md) · 10.7.9 · candidate · useful add-ons for react-three-fiber
+- [@react-three/fiber](../notes/npm-react-three--fiber.md) · 9.8.2 · review · A React renderer for Threejs
+- [@react-three/postprocessing](../notes/npm-react-three--postprocessing.md) · 3.2.2 · candidate · postprocessing wrapper for React and @react-three/fiber
+- [@react-three/rapier](../notes/npm-react-three--rapier.md) · 2.2.0 · review · Rigid-body physics bindings for React Three Fiber.
+- [@webgpu/types](../notes/npm-webgpu--types.md) · 0.1.74 · review · TypeScript declarations for WebGPU. Test runtime support separately.
+- [cannon-es](../notes/npm-cannon-es.md) · 0.20.0 · review · A lightweight 3D physics engine written in JavaScript.
+- [fabric](../notes/npm-fabric.md) · 7.4.0 · candidate · Object model for HTML5 canvas, and SVG-to-canvas parser. Backed by jsdom and node-canvas.
+- [gl-matrix](../notes/npm-gl-matrix.md) · 3.4.4 · candidate · Javascript Matrix and Vector library for High Performance WebGL apps
+- [konva](../notes/npm-konva.md) · 10.14.0 · candidate · HTML5 2d canvas library for interactive graphics, design editors, whiteboards, and diagrams.
+- [matter-js](../notes/npm-matter-js.md) · 0.20.0 · candidate · a 2D rigid body physics engine for the web
+- [ogl](../notes/npm-ogl.md) · 1.0.11 · review · WebGL Library
+- [p5](../notes/npm-p5.md) · 2.4.0 · review · Creative coding with canvas, drawing and interaction primitives.
+- [paper](../notes/npm-paper.md) · 0.17.0 · candidate · The Swiss Army Knife of Vector Graphics Scripting
+- [pixi.js](../notes/npm-pixi-js.md) · 8.23.0 · candidate · Accelerated 2D sprites, graphics and scene management.
+- [postprocessing](../notes/npm-postprocessing.md) · 6.39.6 · review · A post processing library for three.js.
+- [react-konva](../notes/npm-react-konva.md) · 19.3.2 · candidate · React components for the Konva 2d canvas library. Build interactive graphics, design editors, and whitebo
+- [regl](../notes/npm-regl.md) · 2.1.1 · candidate · regl is a fast functional WebGL framework.
+- [simplex-noise](../notes/npm-simplex-noise.md) · 4.0.3 · candidate · simplex-noise is a fast simplex noise implementation in Javascript. Works in node and in the browser.
+- [stats.js](../notes/npm-stats-js.md) · 0.17.0 · candidate · JavaScript Performance Monitor
+- [three](../notes/npm-three.md) · 0.187.0 · candidate · JavaScript 3D library
+- [troika-three-text](../notes/npm-troika-three-text.md) · 0.54.0 · candidate · SDF-based text rendering for Three.js
+- [twgl.js](../notes/npm-twgl-js.md) · 7.0.5 · candidate · A Tiny WebGL helper library

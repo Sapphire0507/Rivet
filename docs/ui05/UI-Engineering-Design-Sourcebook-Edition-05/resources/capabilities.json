@@ -1,0 +1,1032 @@
+[
+  {
+    "id": "shadcn-button",
+    "name": "Button",
+    "library": "shadcn/ui",
+    "category": "action",
+    "installHint": "Inspect Button in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add button.",
+    "a11yNotes": "Use button for actions, link for navigation; named icon buttons and focus.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-alert",
+    "name": "Alert",
+    "library": "shadcn/ui",
+    "category": "feedback",
+    "installHint": "Inspect Alert in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add alert.",
+    "a11yNotes": "Meaningful status text; use alert role only for urgent updates.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-alert-dialog",
+    "name": "Alert Dialog",
+    "library": "shadcn/ui",
+    "category": "overlay",
+    "installHint": "Inspect Alert Dialog in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add alert-dialog.",
+    "a11yNotes": "Name destructive action; cancel default where appropriate; restore focus.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-accordion",
+    "name": "Accordion",
+    "library": "shadcn/ui",
+    "category": "disclosure",
+    "installHint": "Inspect Accordion in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add accordion.",
+    "a11yNotes": "Use heading and trigger semantics; preserve keyboard access.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-badge",
+    "name": "Badge",
+    "library": "shadcn/ui",
+    "category": "status",
+    "installHint": "Inspect Badge in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add badge.",
+    "a11yNotes": "Text must communicate status; avoid decorative overload.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-breadcrumb",
+    "name": "Breadcrumb",
+    "library": "shadcn/ui",
+    "category": "navigation",
+    "installHint": "Inspect Breadcrumb in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add breadcrumb.",
+    "a11yNotes": "Expose current page; meaningful link labels.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-calendar",
+    "name": "Calendar",
+    "library": "shadcn/ui",
+    "category": "date",
+    "installHint": "Inspect Calendar in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add calendar.",
+    "a11yNotes": "Check locale, disabled dates and keyboard selection.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-carousel",
+    "name": "Carousel",
+    "library": "shadcn/ui",
+    "category": "media",
+    "installHint": "Inspect Carousel in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add carousel.",
+    "a11yNotes": "Controls, keyboard, pause autoplay; no forced movement.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-checkbox",
+    "name": "Checkbox",
+    "library": "shadcn/ui",
+    "category": "form",
+    "installHint": "Inspect Checkbox in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add checkbox.",
+    "a11yNotes": "Label and indeterminate state; real submitted value.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-command",
+    "name": "Command",
+    "library": "shadcn/ui",
+    "category": "navigation",
+    "installHint": "Inspect Command in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add command.",
+    "a11yNotes": "Name search; keyboard navigation; empty results and Escape.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-dialog",
+    "name": "Dialog",
+    "library": "shadcn/ui",
+    "category": "overlay",
+    "installHint": "Inspect Dialog in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add dialog.",
+    "a11yNotes": "Accessible name, focus trap, Escape and restoration.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-dropdown-menu",
+    "name": "Dropdown Menu",
+    "library": "shadcn/ui",
+    "category": "navigation",
+    "installHint": "Inspect Dropdown Menu in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add dropdown-menu.",
+    "a11yNotes": "Menu item roles and keyboard navigation; not a form select.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-empty",
+    "name": "Empty",
+    "library": "shadcn/ui",
+    "category": "feedback",
+    "installHint": "Inspect Empty in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add empty.",
+    "a11yNotes": "Explain missing data and provide actual recovery action.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-field",
+    "name": "Field",
+    "library": "shadcn/ui",
+    "category": "form",
+    "installHint": "Inspect Field in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add field.",
+    "a11yNotes": "Associate errors and description with native field.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-input",
+    "name": "Input",
+    "library": "shadcn/ui",
+    "category": "form",
+    "installHint": "Inspect Input in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add input.",
+    "a11yNotes": "Visible label, input type, autocomplete and error association.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-item",
+    "name": "Item",
+    "library": "shadcn/ui",
+    "category": "list",
+    "installHint": "Inspect Item in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add item.",
+    "a11yNotes": "Use correct list semantics; don't nest interactive controls.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-popover",
+    "name": "Popover",
+    "library": "shadcn/ui",
+    "category": "overlay",
+    "installHint": "Inspect Popover in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add popover.",
+    "a11yNotes": "Clear trigger name; appropriate focus behavior for popup type.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-progress",
+    "name": "Progress",
+    "library": "shadcn/ui",
+    "category": "feedback",
+    "installHint": "Inspect Progress in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add progress.",
+    "a11yNotes": "Actual value or indeterminate; accessible label and range.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-radio-group",
+    "name": "Radio Group",
+    "library": "shadcn/ui",
+    "category": "form",
+    "installHint": "Inspect Radio Group in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add radio-group.",
+    "a11yNotes": "Label group; arrow navigation, correct checked state.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-resizable",
+    "name": "Resizable",
+    "library": "shadcn/ui",
+    "category": "layout",
+    "installHint": "Inspect Resizable in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add resizable.",
+    "a11yNotes": "Keyboard-resize alternative and sensible min widths.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-scroll-area",
+    "name": "Scroll Area",
+    "library": "shadcn/ui",
+    "category": "layout",
+    "installHint": "Inspect Scroll Area in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add scroll-area.",
+    "a11yNotes": "Keyboard access and visible scroll affordance.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-select",
+    "name": "Select",
+    "library": "shadcn/ui",
+    "category": "form",
+    "installHint": "Inspect Select in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add select.",
+    "a11yNotes": "Accessible label, selected value and keyboard operation.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-sheet",
+    "name": "Sheet",
+    "library": "shadcn/ui",
+    "category": "overlay",
+    "installHint": "Inspect Sheet in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add sheet.",
+    "a11yNotes": "Named modal; focus contained and restored; visible close.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-sidebar",
+    "name": "Sidebar",
+    "library": "shadcn/ui",
+    "category": "navigation",
+    "installHint": "Inspect Sidebar in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add sidebar.",
+    "a11yNotes": "Named navigation, active link, mobile drawer alternative.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-skeleton",
+    "name": "Skeleton",
+    "library": "shadcn/ui",
+    "category": "feedback",
+    "installHint": "Inspect Skeleton in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add skeleton.",
+    "a11yNotes": "Hide decorative skeleton from AT; communicate loading once.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-switch",
+    "name": "Switch",
+    "library": "shadcn/ui",
+    "category": "form",
+    "installHint": "Inspect Switch in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add switch.",
+    "a11yNotes": "Name with stable label, actual on/off state.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-table",
+    "name": "Table",
+    "library": "shadcn/ui",
+    "category": "data",
+    "installHint": "Inspect Table in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add table.",
+    "a11yNotes": "Native headers and caption; local scroll for wide rows.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-tabs",
+    "name": "Tabs",
+    "library": "shadcn/ui",
+    "category": "navigation",
+    "installHint": "Inspect Tabs in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add tabs.",
+    "a11yNotes": "Selected tab and panel relation; correct activation behavior.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-textarea",
+    "name": "Textarea",
+    "library": "shadcn/ui",
+    "category": "form",
+    "installHint": "Inspect Textarea in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add textarea.",
+    "a11yNotes": "Label, error and resize/reflow behavior.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-toast",
+    "name": "Toast",
+    "library": "shadcn/ui",
+    "category": "feedback",
+    "installHint": "Inspect Toast in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add toast.",
+    "a11yNotes": "Transient feedback not only evidence; persistent error recovery.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "shadcn-tooltip",
+    "name": "Tooltip",
+    "library": "shadcn/ui",
+    "category": "feedback",
+    "installHint": "Inspect Tooltip in the official components catalogue and registry payload; use the existing base variant and pinned shadcn CLI, add tooltip.",
+    "a11yNotes": "No essential instructions exclusively in tooltip; keyboard trigger.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "radix-dialog",
+    "name": "Dialog",
+    "library": "Radix Primitives",
+    "category": "overlay",
+    "installHint": "Use the installed radix-ui or scoped @radix-ui/react-* package for Dialog; verify exact export and version in official docs.",
+    "a11yNotes": "Modal focus management, title, description and return focus.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "radix-alert-dialog",
+    "name": "AlertDialog",
+    "library": "Radix Primitives",
+    "category": "overlay",
+    "installHint": "Use the installed radix-ui or scoped @radix-ui/react-* package for AlertDialog; verify exact export and version in official docs.",
+    "a11yNotes": "Intentional confirm/cancel and named consequence.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "radix-popover",
+    "name": "Popover",
+    "library": "Radix Primitives",
+    "category": "overlay",
+    "installHint": "Use the installed radix-ui or scoped @radix-ui/react-* package for Popover; verify exact export and version in official docs.",
+    "a11yNotes": "Match modal/nonmodal semantics and focus behavior.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "radix-dropdown-menu",
+    "name": "DropdownMenu",
+    "library": "Radix Primitives",
+    "category": "navigation",
+    "installHint": "Use the installed radix-ui or scoped @radix-ui/react-* package for DropdownMenu; verify exact export and version in official docs.",
+    "a11yNotes": "Roving keyboard navigation and labeled trigger.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "radix-tabs",
+    "name": "Tabs",
+    "library": "Radix Primitives",
+    "category": "navigation",
+    "installHint": "Use the installed radix-ui or scoped @radix-ui/react-* package for Tabs; verify exact export and version in official docs.",
+    "a11yNotes": "Activation, selection and panel ID relationships.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "radix-select",
+    "name": "Select",
+    "library": "Radix Primitives",
+    "category": "form",
+    "installHint": "Use the installed radix-ui or scoped @radix-ui/react-* package for Select; verify exact export and version in official docs.",
+    "a11yNotes": "Label, keyboard and typeahead; test touch.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "radix-checkbox",
+    "name": "Checkbox",
+    "library": "Radix Primitives",
+    "category": "form",
+    "installHint": "Use the installed radix-ui or scoped @radix-ui/react-* package for Checkbox; verify exact export and version in official docs.",
+    "a11yNotes": "Tri-state must map to domain intent and label.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "radix-slider",
+    "name": "Slider",
+    "library": "Radix Primitives",
+    "category": "form",
+    "installHint": "Use the installed radix-ui or scoped @radix-ui/react-* package for Slider; verify exact export and version in official docs.",
+    "a11yNotes": "Label values and steps; keyboard increments.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "radix-toolbar",
+    "name": "Toolbar",
+    "library": "Radix Primitives",
+    "category": "navigation",
+    "installHint": "Use the installed radix-ui or scoped @radix-ui/react-* package for Toolbar; verify exact export and version in official docs.",
+    "a11yNotes": "Roving focus; combine trigger parts carefully.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "radix-collapsible",
+    "name": "Collapsible",
+    "library": "Radix Primitives",
+    "category": "disclosure",
+    "installHint": "Use the installed radix-ui or scoped @radix-ui/react-* package for Collapsible; verify exact export and version in official docs.",
+    "a11yNotes": "Expanded state and content association.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "base-dialog",
+    "name": "Dialog",
+    "library": "Base UI",
+    "category": "overlay",
+    "installHint": "Use @base-ui/react; import the Dialog part from its documented subpath at the installed version; inspect render composition.",
+    "a11yNotes": "Popup title, keyboard dismissal and focus restoration.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "base-combobox",
+    "name": "Combobox",
+    "library": "Base UI",
+    "category": "form",
+    "installHint": "Use @base-ui/react; import the Combobox part from its documented subpath at the installed version; inspect render composition.",
+    "a11yNotes": "Label, selected value, input/list relationship; no results recovery.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "base-number-field",
+    "name": "Number Field",
+    "library": "Base UI",
+    "category": "form",
+    "installHint": "Use @base-ui/react; import the Number Field part from its documented subpath at the installed version; inspect render composition.",
+    "a11yNotes": "Label, locale, min/max/step and invalid entry.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "base-menu",
+    "name": "Menu",
+    "library": "Base UI",
+    "category": "navigation",
+    "installHint": "Use @base-ui/react; import the Menu part from its documented subpath at the installed version; inspect render composition.",
+    "a11yNotes": "Keyboard activation, nested items and Escape.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "base-field",
+    "name": "Field",
+    "library": "Base UI",
+    "category": "form",
+    "installHint": "Use @base-ui/react; import the Field part from its documented subpath at the installed version; inspect render composition.",
+    "a11yNotes": "Associate description and error; keep real form semantics.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "base-select",
+    "name": "Select",
+    "library": "Base UI",
+    "category": "form",
+    "installHint": "Use @base-ui/react; import the Select part from its documented subpath at the installed version; inspect render composition.",
+    "a11yNotes": "Label, options and keyboard/typeahead.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "base-slider",
+    "name": "Slider",
+    "library": "Base UI",
+    "category": "form",
+    "installHint": "Use @base-ui/react; import the Slider part from its documented subpath at the installed version; inspect render composition.",
+    "a11yNotes": "Accessible value label and keyboard steps.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "base-drawer",
+    "name": "Drawer",
+    "library": "Base UI",
+    "category": "overlay",
+    "installHint": "Use @base-ui/react; import the Drawer part from its documented subpath at the installed version; inspect render composition.",
+    "a11yNotes": "Visible close and modal focus; no swipe-only dismissal.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "aria-table",
+    "name": "Table",
+    "library": "React Aria",
+    "category": "data",
+    "installHint": "Use react-aria-components; confirm Table export and related required children in current React Aria docs.",
+    "a11yNotes": "Row and column semantics, accessible sort and selection.",
+    "historicalLicenseClaim": "Apache-2.0",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "aria-gridlist",
+    "name": "GridList",
+    "library": "React Aria",
+    "category": "data",
+    "installHint": "Use react-aria-components; confirm GridList export and related required children in current React Aria docs.",
+    "a11yNotes": "Keyboard navigation, selection and row actions.",
+    "historicalLicenseClaim": "Apache-2.0",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "aria-listbox",
+    "name": "ListBox",
+    "library": "React Aria",
+    "category": "form",
+    "installHint": "Use react-aria-components; confirm ListBox export and related required children in current React Aria docs.",
+    "a11yNotes": "Selection model and option accessible names.",
+    "historicalLicenseClaim": "Apache-2.0",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "aria-combobox",
+    "name": "ComboBox",
+    "library": "React Aria",
+    "category": "form",
+    "installHint": "Use react-aria-components; confirm ComboBox export and related required children in current React Aria docs.",
+    "a11yNotes": "Input, list and label with keyboard selection.",
+    "historicalLicenseClaim": "Apache-2.0",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "aria-datefield",
+    "name": "DateField",
+    "library": "React Aria",
+    "category": "date",
+    "installHint": "Use react-aria-components; confirm DateField export and related required children in current React Aria docs.",
+    "a11yNotes": "Locale-aware segments and accessible date label.",
+    "historicalLicenseClaim": "Apache-2.0",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "aria-datepicker",
+    "name": "DatePicker",
+    "library": "React Aria",
+    "category": "date",
+    "installHint": "Use react-aria-components; confirm DatePicker export and related required children in current React Aria docs.",
+    "a11yNotes": "Keyboard date editing and calendar fallback.",
+    "historicalLicenseClaim": "Apache-2.0",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "aria-daterangepicker",
+    "name": "DateRangePicker",
+    "library": "React Aria",
+    "category": "date",
+    "installHint": "Use react-aria-components; confirm DateRangePicker export and related required children in current React Aria docs.",
+    "a11yNotes": "Validate range; communicate errors and timezone.",
+    "historicalLicenseClaim": "Apache-2.0",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "aria-numberfield",
+    "name": "NumberField",
+    "library": "React Aria",
+    "category": "form",
+    "installHint": "Use react-aria-components; confirm NumberField export and related required children in current React Aria docs.",
+    "a11yNotes": "Localized value and error; keyboard step controls.",
+    "historicalLicenseClaim": "Apache-2.0",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "aria-select",
+    "name": "Select",
+    "library": "React Aria",
+    "category": "form",
+    "installHint": "Use react-aria-components; confirm Select export and related required children in current React Aria docs.",
+    "a11yNotes": "Selection, label, focus and disabled options.",
+    "historicalLicenseClaim": "Apache-2.0",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "aria-tabs",
+    "name": "Tabs",
+    "library": "React Aria",
+    "category": "navigation",
+    "installHint": "Use react-aria-components; confirm Tabs export and related required children in current React Aria docs.",
+    "a11yNotes": "Labeled tabs, panel links and keyboard activation.",
+    "historicalLicenseClaim": "Apache-2.0",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "aria-button",
+    "name": "Button",
+    "library": "React Aria",
+    "category": "action",
+    "installHint": "Use react-aria-components; confirm Button export and related required children in current React Aria docs.",
+    "a11yNotes": "Press keyboard/touch handling and disabled state.",
+    "historicalLicenseClaim": "Apache-2.0",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "aria-searchfield",
+    "name": "SearchField",
+    "library": "React Aria",
+    "category": "form",
+    "installHint": "Use react-aria-components; confirm SearchField export and related required children in current React Aria docs.",
+    "a11yNotes": "Search label, clear action and no-results message.",
+    "historicalLicenseClaim": "Apache-2.0",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "tanstack-sorting",
+    "name": "Sorting",
+    "library": "TanStack Table",
+    "category": "data",
+    "installHint": "Use @tanstack/react-table matching installed major; read Sorting guide (v8 and current APIs differ); no copy of unrelated table UI.",
+    "a11yNotes": "Use accessible sort controls and aria-sort; stable ordering.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "tanstack-filtering",
+    "name": "Column / Global Filtering",
+    "library": "TanStack Table",
+    "category": "data",
+    "installHint": "Use @tanstack/react-table matching installed major; read Column / Global Filtering guide (v8 and current APIs differ); no copy of unrelated table UI.",
+    "a11yNotes": "Label filter controls, preserve no-match state.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "tanstack-pagination",
+    "name": "Pagination",
+    "library": "TanStack Table",
+    "category": "data",
+    "installHint": "Use @tanstack/react-table matching installed major; read Pagination guide (v8 and current APIs differ); no copy of unrelated table UI.",
+    "a11yNotes": "Named controls, page count and bounded navigation.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "tanstack-row-selection",
+    "name": "Row Selection",
+    "library": "TanStack Table",
+    "category": "data",
+    "installHint": "Use @tanstack/react-table matching installed major; read Row Selection guide (v8 and current APIs differ); no copy of unrelated table UI.",
+    "a11yNotes": "Stable IDs, explicit hidden selection and select-all scope.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "tanstack-column-visibility",
+    "name": "Column Visibility",
+    "library": "TanStack Table",
+    "category": "data",
+    "installHint": "Use @tanstack/react-table matching installed major; read Column Visibility guide (v8 and current APIs differ); no copy of unrelated table UI.",
+    "a11yNotes": "Accessible controls; keep essential columns discoverable.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "recharts-linechart",
+    "name": "LineChart",
+    "library": "Recharts",
+    "category": "chart",
+    "installHint": "Use recharts version compatible with React; import LineChart from the documented package exports.",
+    "a11yNotes": "Label units/axes, missing values gaps, accessible summary.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "recharts-barchart",
+    "name": "BarChart",
+    "library": "Recharts",
+    "category": "chart",
+    "installHint": "Use recharts version compatible with React; import BarChart from the documented package exports.",
+    "a11yNotes": "Zero baseline normally; readable labels and table equivalent.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "recharts-areachart",
+    "name": "AreaChart",
+    "library": "Recharts",
+    "category": "chart",
+    "installHint": "Use recharts version compatible with React; import AreaChart from the documented package exports.",
+    "a11yNotes": "Explain stacked totals, baseline and missing periods.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "recharts-scatterchart",
+    "name": "ScatterChart",
+    "library": "Recharts",
+    "category": "chart",
+    "installHint": "Use recharts version compatible with React; import ScatterChart from the documented package exports.",
+    "a11yNotes": "Label axes and units; summary of relationship, not causal claim.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "recharts-tooltip",
+    "name": "Tooltip",
+    "library": "Recharts",
+    "category": "chart",
+    "installHint": "Use recharts version compatible with React; import Tooltip from the documented package exports.",
+    "a11yNotes": "Provide keyboard/touch or static equivalent for data details.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "recharts-responsivecontainer",
+    "name": "ResponsiveContainer",
+    "library": "Recharts",
+    "category": "chart",
+    "installHint": "Use recharts version compatible with React; import ResponsiveContainer from the documented package exports.",
+    "a11yNotes": "Give container defined dimensions and check narrow reflow.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "dnd-sortable",
+    "name": "useSortable",
+    "library": "dnd-kit",
+    "category": "drag-drop",
+    "installHint": "Current React packages: @dnd-kit/react and @dnd-kit/dom as needed; verify useSortable in migration guide. Do not mix legacy @dnd-kit/core/sortable API.",
+    "a11yNotes": "Keyboard and move-menu alternative; announce actual reorder.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "dnd-keyboard",
+    "name": "KeyboardSensor",
+    "library": "dnd-kit",
+    "category": "drag-drop",
+    "installHint": "Current React packages: @dnd-kit/react and @dnd-kit/dom as needed; verify KeyboardSensor in migration guide. Do not mix legacy @dnd-kit/core/sortable API.",
+    "a11yNotes": "Accessible keyboard drag, cancellation and explicit instructions.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "dnd-provider",
+    "name": "DragDropProvider",
+    "library": "dnd-kit",
+    "category": "drag-drop",
+    "installHint": "Current React packages: @dnd-kit/react and @dnd-kit/dom as needed; verify DragDropProvider in migration guide. Do not mix legacy @dnd-kit/core/sortable API.",
+    "a11yNotes": "Pointer and keyboard sensors; confirm rollback and focus.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "fullcalendar-timegrid",
+    "name": "TimeGrid",
+    "library": "FullCalendar Standard",
+    "category": "calendar",
+    "installHint": "Use standard @fullcalendar/react; select documented timegrid plugin import matching v7 or installed v6; do not use Premium by default.",
+    "a11yNotes": "Keyboard event editor; accessible agenda fallback.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "fullcalendar-daygrid",
+    "name": "DayGrid",
+    "library": "FullCalendar Standard",
+    "category": "calendar",
+    "installHint": "Use standard @fullcalendar/react; select documented daygrid plugin import matching v7 or installed v6; do not use Premium by default.",
+    "a11yNotes": "Readable event labels and full date access.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "fullcalendar-list",
+    "name": "List",
+    "library": "FullCalendar Standard",
+    "category": "calendar",
+    "installHint": "Use standard @fullcalendar/react; select documented list plugin import matching v7 or installed v6; do not use Premium by default.",
+    "a11yNotes": "Accessible linear agenda and meaningful event action.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "fullcalendar-interaction",
+    "name": "Interaction plugin",
+    "library": "FullCalendar Standard",
+    "category": "calendar",
+    "installHint": "Use standard @fullcalendar/react; select documented interaction plugin import matching v7 or installed v6; do not use Premium by default.",
+    "a11yNotes": "Explicit edit alternative to drag/resize; confirm conflicts.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "motion-motion",
+    "name": "motion",
+    "library": "Motion",
+    "category": "motion",
+    "installHint": "Use installed motion package (motion/react) and current motion docs; avoid paid Motion+ examples unless licensed.",
+    "a11yNotes": "Do not animate semantics away; respect reduced motion.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "motion-presence",
+    "name": "AnimatePresence",
+    "library": "Motion",
+    "category": "motion",
+    "installHint": "Use installed motion package (motion/react) and current AnimatePresence docs; avoid paid Motion+ examples unless licensed.",
+    "a11yNotes": "Manage focus before exit; no inaccessible exiting controls.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "motion-layout",
+    "name": "Layout animation",
+    "library": "Motion",
+    "category": "motion",
+    "installHint": "Use installed motion package (motion/react) and current Layout animation docs; avoid paid Motion+ examples unless licensed.",
+    "a11yNotes": "Stable keys and visual continuity; avoid layout shift of hit targets.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "motion-config",
+    "name": "MotionConfig",
+    "library": "Motion",
+    "category": "motion",
+    "installHint": "Use installed motion package (motion/react) and current MotionConfig docs; avoid paid Motion+ examples unless licensed.",
+    "a11yNotes": "Use reducedMotion=\"user\"; handle opacity/looping separately.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "motion-scroll",
+    "name": "useScroll",
+    "library": "Motion",
+    "category": "motion",
+    "installHint": "Use installed motion package (motion/react) and current useScroll docs; avoid paid Motion+ examples unless licensed.",
+    "a11yNotes": "Do not require scroll animation to read content; static fallback.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "gsap-scrolltrigger",
+    "name": "ScrollTrigger",
+    "library": "GSAP",
+    "category": "scroll",
+    "installHint": "Inspect Standard License and permitted use first; install gsap pinned version; use ScrollTrigger docs and scoped cleanup.",
+    "a11yNotes": "No scroll hijack; normal DOM flow and reduced-motion fallback.",
+    "historicalLicenseClaim": "GSAP Standard License (custom)",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "gsap-flip",
+    "name": "Flip",
+    "library": "GSAP",
+    "category": "motion",
+    "installHint": "Inspect Standard License and permitted use first; install gsap pinned version; use Flip docs and scoped cleanup.",
+    "a11yNotes": "Keep focus and stable DOM identity through layout change.",
+    "historicalLicenseClaim": "GSAP Standard License (custom)",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "gsap-matchmedia",
+    "name": "gsap.matchMedia",
+    "library": "GSAP",
+    "category": "motion",
+    "installHint": "Inspect Standard License and permitted use first; install gsap pinned version; use gsap.matchMedia docs and scoped cleanup.",
+    "a11yNotes": "Set responsive and reduced-motion conditions; revert on teardown.",
+    "historicalLicenseClaim": "GSAP Standard License (custom)",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "magic-hero-video-dialog",
+    "name": "Hero Video Dialog",
+    "library": "Magic UI",
+    "category": "media",
+    "installHint": "Use only free public component Hero Video Dialog from official Magic UI docs/source; inspect registry before using pinned shadcn CLI.",
+    "a11yNotes": "Named dialog, focus restore, video controls and no forced autoplay.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "magic-animated-list",
+    "name": "Animated List",
+    "library": "Magic UI",
+    "category": "motion",
+    "installHint": "Use only free public component Animated List from official Magic UI docs/source; inspect registry before using pinned shadcn CLI.",
+    "a11yNotes": "Actual items, stable keys; no indefinite decorative announcements.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "magic-animated-beam",
+    "name": "Animated Beam",
+    "library": "Magic UI",
+    "category": "decoration",
+    "installHint": "Use only free public component Animated Beam from official Magic UI docs/source; inspect registry before using pinned shadcn CLI.",
+    "a11yNotes": "Decorative aria-hidden; static alternative; no fake flow.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "magic-border-beam",
+    "name": "Border Beam",
+    "library": "Magic UI",
+    "category": "decoration",
+    "installHint": "Use only free public component Border Beam from official Magic UI docs/source; inspect registry before using pinned shadcn CLI.",
+    "a11yNotes": "Decorative only, never sole focus or state signal.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "mp-morphing-dialog",
+    "name": "Morphing Dialog",
+    "library": "Motion Primitives (ibelick)",
+    "category": "overlay",
+    "installHint": "Public beta library; inspect exact Morphing Dialog source and its dependencies before copying or using documented CLI.",
+    "a11yNotes": "Check focus containment and restoration; static dialog fallback.",
+    "historicalLicenseClaim": "MIT",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "ai-chat",
+    "name": "Chat",
+    "library": "shadcn AI Elements",
+    "category": "ai",
+    "installHint": "Use current shadcn AI Elements docs for Chat; inspect exact registry item and deps. Legacy Vercel AI Elements is Apache-2.0, not the same registry.",
+    "a11yNotes": "Keep message history and composer navigation; no jump during streaming.",
+    "historicalLicenseClaim": "MIT (shadcn/ui repository; check imported notices)",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "ai-message",
+    "name": "Message",
+    "library": "shadcn AI Elements",
+    "category": "ai",
+    "installHint": "Use current shadcn AI Elements docs for Message; inspect exact registry item and deps. Legacy Vercel AI Elements is Apache-2.0, not the same registry.",
+    "a11yNotes": "Readable roles and content; do not expose private reasoning or fake citations.",
+    "historicalLicenseClaim": "MIT (shadcn/ui repository; check imported notices)",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "ai-prompt-input",
+    "name": "Prompt Input",
+    "library": "shadcn AI Elements",
+    "category": "ai",
+    "installHint": "Use current shadcn AI Elements docs for Prompt Input; inspect exact registry item and deps. Legacy Vercel AI Elements is Apache-2.0, not the same registry.",
+    "a11yNotes": "Label, send/stop keyboard behavior and preserve drafts.",
+    "historicalLicenseClaim": "MIT (shadcn/ui repository; check imported notices)",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "ai-confirmation",
+    "name": "Confirmation",
+    "library": "shadcn AI Elements",
+    "category": "ai",
+    "installHint": "Use current shadcn AI Elements docs for Confirmation; inspect exact registry item and deps. Legacy Vercel AI Elements is Apache-2.0, not the same registry.",
+    "a11yNotes": "Explicit action approval, scope, cancel and actual result.",
+    "historicalLicenseClaim": "MIT (shadcn/ui repository; check imported notices)",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "ai-tool",
+    "name": "Tool",
+    "library": "shadcn AI Elements",
+    "category": "ai",
+    "installHint": "Use current shadcn AI Elements docs for Tool; inspect exact registry item and deps. Legacy Vercel AI Elements is Apache-2.0, not the same registry.",
+    "a11yNotes": "Real tool state only; label failures and permission requests.",
+    "historicalLicenseClaim": "MIT (shadcn/ui repository; check imported notices)",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "ai-sources",
+    "name": "Sources",
+    "library": "shadcn AI Elements",
+    "category": "ai",
+    "installHint": "Use current shadcn AI Elements docs for Sources; inspect exact registry item and deps. Legacy Vercel AI Elements is Apache-2.0, not the same registry.",
+    "a11yNotes": "Verified source labels and links; never fabricate citations.",
+    "historicalLicenseClaim": "MIT (shadcn/ui repository; check imported notices)",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "ai-model-selector",
+    "name": "Model Selector",
+    "library": "shadcn AI Elements",
+    "category": "ai",
+    "installHint": "Use current shadcn AI Elements docs for Model Selector; inspect exact registry item and deps. Legacy Vercel AI Elements is Apache-2.0, not the same registry.",
+    "a11yNotes": "Label selected model; disabled unavailable options and keyboard selection.",
+    "historicalLicenseClaim": "MIT (shadcn/ui repository; check imported notices)",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "ai-inline-citation",
+    "name": "Inline Citation",
+    "library": "shadcn AI Elements",
+    "category": "ai",
+    "installHint": "Use current shadcn AI Elements docs for Inline Citation; inspect exact registry item and deps. Legacy Vercel AI Elements is Apache-2.0, not the same registry.",
+    "a11yNotes": "Accessible citation link and real source provenance.",
+    "historicalLicenseClaim": "MIT (shadcn/ui repository; check imported notices)",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "kokonut-ai-composer",
+    "name": "AI Composer",
+    "library": "Kokonut UI",
+    "category": "ai",
+    "installHint": "Find free AI Composer in official Kokonut docs; inspect exact @kokonutui registry payload and license before copying; exclude Pro.",
+    "a11yNotes": "Labeled input, keyboard send/stop and accessible attachments.",
+    "historicalLicenseClaim": "MIT (public repository only)",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "kokonut-ai-tool-approval",
+    "name": "AI Tool Approval",
+    "library": "Kokonut UI",
+    "category": "ai",
+    "installHint": "Find free AI Tool Approval in official Kokonut docs; inspect exact @kokonutui registry payload and license before copying; exclude Pro.",
+    "a11yNotes": "Explain actual action and confirm or deny; no fake execution.",
+    "historicalLicenseClaim": "MIT (public repository only)",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  },
+  {
+    "id": "kokonut-ai-attachment",
+    "name": "AI Attachment",
+    "library": "Kokonut UI",
+    "category": "ai",
+    "installHint": "Find free AI Attachment in official Kokonut docs; inspect exact @kokonutui registry payload and license before copying; exclude Pro.",
+    "a11yNotes": "Name files; allow removal, retry and actual upload status.",
+    "historicalLicenseClaim": "MIT (public repository only)",
+    "status": "Edition 04 lead only. Recheck exact payload."
+  }
+]

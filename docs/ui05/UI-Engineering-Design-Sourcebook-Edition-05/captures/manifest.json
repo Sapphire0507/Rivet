@@ -1,0 +1,92 @@
+[
+  {
+    "url": "http://127.0.0.1:4317/examples/dispatch.html",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "label": "390-light",
+    "status": "CAPTURED"
+  },
+  {
+    "url": "http://127.0.0.1:4317/examples/dispatch.html",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "label": "390-dark",
+    "status": "CAPTURED"
+  },
+  {
+    "url": "http://127.0.0.1:4317/examples/dispatch.html",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "label": "768-light",
+    "status": "CAPTURED"
+  },
+  {
+    "url": "http://127.0.0.1:4317/examples/dispatch.html",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "label": "768-dark",
+    "status": "CAPTURED"
+  },
+  {
+    "url": "http://127.0.0.1:4317/examples/dispatch.html",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "label": "1024-light",
+    "status": "CAPTURED"
+  },
+  {
+    "url": "http://127.0.0.1:4317/examples/dispatch.html",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "label": "1024-dark",
+    "status": "CAPTURED"
+  },
+  {
+    "url": "http://127.0.0.1:4317/examples/dispatch.html",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "label": "1440-light",
+    "status": "CAPTURED"
+  },
+  {
+    "url": "http://127.0.0.1:4317/examples/dispatch.html",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "label": "1440-dark",
+    "status": "CAPTURED"
+  },
+  {
+    "url": "http://127.0.0.1:4317/examples/dispatch.html",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "label": "1920-light",
+    "status": "CAPTURED"
+  },
+  {
+    "url": "http://127.0.0.1:4317/examples/dispatch.html",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "label": "1920-dark",
+    "status": "CAPTURED"
+  }
+]

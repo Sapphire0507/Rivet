@@ -1,0 +1,3444 @@
+[
+  {
+    "url": "https://101arrowz.github.io/fflate",
+    "ok": true,
+    "bytes": 1251
+  },
+  {
+    "url": "https://ValentinH.github.io/react-easy-crop/",
+    "ok": true,
+    "bytes": 10437
+  },
+  {
+    "url": "https://agents.md/",
+    "ok": true,
+    "bytes": 81690
+  },
+  {
+    "url": "https://agentskills.io/specification",
+    "ok": true,
+    "bytes": 249314
+  },
+  {
+    "url": "https://ai-sdk.dev/docs",
+    "ok": true,
+    "bytes": 858505
+  },
+  {
+    "url": "https://ajv.js.org",
+    "ok": true,
+    "bytes": 132862
+  },
+  {
+    "url": "https://animejs.com",
+    "ok": true,
+    "bytes": 91446
+  },
+  {
+    "url": "https://ant.design",
+    "ok": true,
+    "bytes": 344961
+  },
+  {
+    "url": "https://ariakit.com",
+    "ok": true,
+    "bytes": 143334
+  },
+  {
+    "url": "https://ark-ui.com",
+    "ok": true,
+    "bytes": 208459
+  },
+  {
+    "url": "https://astro.build",
+    "ok": true,
+    "bytes": 318950
+  },
+  {
+    "url": "https://atlassian.design/components/pragmatic-drag-and-drop/",
+    "ok": true,
+    "bytes": 81
+  },
+  {
+    "url": "https://axios-http.com",
+    "ok": true,
+    "bytes": 109972
+  },
+  {
+    "url": "https://base-ui.com",
+    "ok": true,
+    "bytes": 69557
+  },
+  {
+    "url": "https://base-ui.com/react/handbook/composition",
+    "ok": true,
+    "bytes": 88531
+  },
+  {
+    "url": "https://biomejs.dev",
+    "ok": true,
+    "bytes": 199121
+  },
+  {
+    "url": "https://blurha.sh/",
+    "ok": true,
+    "bytes": 5599
+  },
+  {
+    "url": "https://chakra-ui.com/",
+    "ok": true,
+    "bytes": 757644
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+    "ok": true,
+    "bytes": 122022
+  },
+  {
+    "url": "https://colorjs.io",
+    "ok": true,
+    "bytes": 20589
+  },
+  {
+    "url": "https://commerce.nearform.com/open-source/victory",
+    "ok": true,
+    "bytes": 141890
+  },
+  {
+    "url": "https://cypress.io",
+    "ok": false
+  },
+  {
+    "url": "https://d3js.org",
+    "ok": true,
+    "bytes": 70968
+  },
+  {
+    "url": "https://d3js.org/d3-array/",
+    "ok": true,
+    "bytes": 76629
+  },
+  {
+    "url": "https://d3js.org/d3-format/",
+    "ok": true,
+    "bytes": 150640
+  },
+  {
+    "url": "https://d3js.org/d3-geo/",
+    "ok": true,
+    "bytes": 82496
+  },
+  {
+    "url": "https://d3js.org/d3-hierarchy/",
+    "ok": true,
+    "bytes": 78420
+  },
+  {
+    "url": "https://d3js.org/d3-scale/",
+    "ok": true,
+    "bytes": 77566
+  },
+  {
+    "url": "https://d3js.org/d3-shape/",
+    "ok": true,
+    "bytes": 80643
+  },
+  {
+    "url": "https://d3js.org/d3-time-format/",
+    "ok": true,
+    "bytes": 127534
+  },
+  {
+    "url": "https://daisyui.com",
+    "ok": true,
+    "bytes": 431739
+  },
+  {
+    "url": "https://day.js.org",
+    "ok": true,
+    "bytes": 12665
+  },
+  {
+    "url": "https://daypicker.dev",
+    "ok": true,
+    "bytes": 40763
+  },
+  {
+    "url": "https://deck.gl",
+    "ok": true,
+    "bytes": 15596
+  },
+  {
+    "url": "https://developer.chrome.com/docs/devtools/performance",
+    "ok": true,
+    "bytes": 218650
+  },
+  {
+    "url": "https://developer.mozilla.org/",
+    "ok": true,
+    "bytes": 117756
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+    "ok": true,
+    "bytes": 161545
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API",
+    "ok": true,
+    "bytes": 217149
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning",
+    "ok": true,
+    "bytes": 327149
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries",
+    "ok": true,
+    "bytes": 331311
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations",
+    "ok": true,
+    "bytes": 326589
+  },
+  {
+    "url": "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data",
+    "ok": true,
+    "bytes": 191492
+  },
+  {
+    "url": "https://dexie.org",
+    "ok": true,
+    "bytes": 389608
+  },
+  {
+    "url": "https://dndkit.com/react/guides/migration/",
+    "ok": true,
+    "bytes": 199914
+  },
+  {
+    "url": "https://docs.yjs.dev",
+    "ok": true,
+    "bytes": 499435
+  },
+  {
+    "url": "https://downshift-js.com",
+    "ok": true,
+    "bytes": 14647
+  },
+  {
+    "url": "https://echarts.apache.org",
+    "ok": true,
+    "bytes": 40304
+  },
+  {
+    "url": "https://elements.ai-sdk.dev/",
+    "ok": true,
+    "bytes": 1566028
+  },
+  {
+    "url": "https://eslint.org",
+    "ok": true,
+    "bytes": 81504
+  },
+  {
+    "url": "https://expressjs.com/",
+    "ok": true,
+    "bytes": 88896
+  },
+  {
+    "url": "https://fast-check.dev/",
+    "ok": true,
+    "bytes": 65540
+  },
+  {
+    "url": "https://flagicons.lipis.dev",
+    "ok": true,
+    "bytes": 47811
+  },
+  {
+    "url": "https://floating-ui.com/docs/react",
+    "ok": true,
+    "bytes": 119927
+  },
+  {
+    "url": "https://fontawesome.com",
+    "ok": true,
+    "bytes": 28189
+  },
+  {
+    "url": "https://fontfaceobserver.com/",
+    "ok": true,
+    "bytes": 7870
+  },
+  {
+    "url": "https://fonts.google.com/knowledge",
+    "ok": true,
+    "bytes": 194252
+  },
+  {
+    "url": "https://fontsource.org/fonts/ibm-plex-sans",
+    "ok": true,
+    "bytes": 425969
+  },
+  {
+    "url": "https://fontsource.org/fonts/inter",
+    "ok": true,
+    "bytes": 470850
+  },
+  {
+    "url": "https://fontsource.org/fonts/jetbrains-mono",
+    "ok": true,
+    "bytes": 420982
+  },
+  {
+    "url": "https://fontsource.org/fonts/noto-sans-devanagari",
+    "ok": true,
+    "bytes": 207333
+  },
+  {
+    "url": "https://fontsource.org/fonts/roboto-flex",
+    "ok": true,
+    "bytes": 243706
+  },
+  {
+    "url": "https://fontsource.org/fonts/source-serif-4",
+    "ok": true,
+    "bytes": 429050
+  },
+  {
+    "url": "https://formatjs.github.io/docs/react-intl",
+    "ok": true,
+    "bytes": 104965
+  },
+  {
+    "url": "https://formik.org",
+    "ok": true,
+    "bytes": 55034
+  },
+  {
+    "url": "https://fullcalendar.io",
+    "ok": true,
+    "bytes": 256298
+  },
+  {
+    "url": "https://fullcalendar.io/docs/month-view",
+    "ok": true,
+    "bytes": 74943
+  },
+  {
+    "url": "https://fullcalendar.io/docs/plugin-index",
+    "ok": true,
+    "bytes": 79333
+  },
+  {
+    "url": "https://fullcalendar.io/docs/react",
+    "ok": true,
+    "bytes": 96308
+  },
+  {
+    "url": "https://getquick.link/",
+    "ok": true,
+    "bytes": 30461
+  },
+  {
+    "url": "https://github.com/101arrowz/fflate",
+    "ok": true,
+    "bytes": 473430
+  },
+  {
+    "url": "https://github.com/A11yance/aria-query",
+    "ok": true,
+    "bytes": 367275
+  },
+  {
+    "url": "https://github.com/A11yance/aria-query#readme",
+    "ok": true,
+    "bytes": 367270
+  },
+  {
+    "url": "https://github.com/BabylonJS/Babylon.js",
+    "ok": true,
+    "bytes": 367948
+  },
+  {
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "ok": true,
+    "bytes": 372865
+  },
+  {
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp#readme",
+    "ok": true,
+    "bytes": 372865
+  },
+  {
+    "url": "https://github.com/Dash-Industry-Forum/dash.js",
+    "ok": true,
+    "bytes": 298285
+  },
+  {
+    "url": "https://github.com/Dash-Industry-Forum/dash.js#readme",
+    "ok": true,
+    "bytes": 298285
+  },
+  {
+    "url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md",
+    "ok": true,
+    "bytes": 181590
+  },
+  {
+    "url": "https://github.com/Evercoder/culori",
+    "ok": true,
+    "bytes": 238959
+  },
+  {
+    "url": "https://github.com/Evercoder/culori#readme",
+    "ok": true,
+    "bytes": 238998
+  },
+  {
+    "url": "https://github.com/FormidableLabs/victory",
+    "ok": true,
+    "bytes": 301417
+  },
+  {
+    "url": "https://github.com/FortAwesome/Font-Awesome",
+    "ok": true,
+    "bytes": 283457
+  },
+  {
+    "url": "https://github.com/Gamote/lottie-react",
+    "ok": true,
+    "bytes": 280208
+  },
+  {
+    "url": "https://github.com/GoogleChrome/lighthouse",
+    "ok": true,
+    "bytes": 480067
+  },
+  {
+    "url": "https://github.com/GoogleChrome/lighthouse#readme",
+    "ok": true,
+    "bytes": 480067
+  },
+  {
+    "url": "https://github.com/GoogleChrome/lighthouse-ci",
+    "ok": true,
+    "bytes": 271280
+  },
+  {
+    "url": "https://github.com/GoogleChrome/lighthouse-ci#readme",
+    "ok": true,
+    "bytes": 271280
+  },
+  {
+    "url": "https://github.com/GoogleChrome/web-vitals",
+    "ok": true,
+    "bytes": 722965
+  },
+  {
+    "url": "https://github.com/GoogleChrome/web-vitals#readme",
+    "ok": true,
+    "bytes": 722965
+  },
+  {
+    "url": "https://github.com/GoogleChrome/workbox",
+    "ok": true,
+    "bytes": 276684
+  },
+  {
+    "url": "https://github.com/GoogleChromeLabs/critters#readme",
+    "ok": true,
+    "bytes": 317061
+  },
+  {
+    "url": "https://github.com/GoogleChromeLabs/quicklink",
+    "ok": true,
+    "bytes": 469092
+  },
+  {
+    "url": "https://github.com/JedWatson/react-select",
+    "ok": true,
+    "bytes": 306778
+  },
+  {
+    "url": "https://github.com/JedWatson/react-select/tree/master#readme",
+    "ok": true,
+    "bytes": 309391
+  },
+  {
+    "url": "https://github.com/Leaflet/Leaflet",
+    "ok": true,
+    "bytes": 273134
+  },
+  {
+    "url": "https://github.com/NickColley/jest-axe",
+    "ok": true,
+    "bytes": 353678
+  },
+  {
+    "url": "https://github.com/NickColley/jest-axe#readme",
+    "ok": true,
+    "bytes": 353678
+  },
+  {
+    "url": "https://github.com/PaulLeCam/react-leaflet",
+    "ok": true,
+    "bytes": 245700
+  },
+  {
+    "url": "https://github.com/Popmotion/popmotion",
+    "ok": true,
+    "bytes": 605518
+  },
+  {
+    "url": "https://github.com/PrismJS/prism",
+    "ok": true,
+    "bytes": 277771
+  },
+  {
+    "url": "https://github.com/PrismJS/prism#readme",
+    "ok": true,
+    "bytes": 277766
+  },
+  {
+    "url": "https://github.com/Stuk/jszip",
+    "ok": true,
+    "bytes": 260388
+  },
+  {
+    "url": "https://github.com/Stuk/jszip#readme",
+    "ok": true,
+    "bytes": 260388
+  },
+  {
+    "url": "https://github.com/TanStack/form",
+    "ok": true,
+    "bytes": 296318
+  },
+  {
+    "url": "https://github.com/TanStack/query",
+    "ok": true,
+    "bytes": 302941
+  },
+  {
+    "url": "https://github.com/TanStack/router",
+    "ok": true,
+    "bytes": 338151
+  },
+  {
+    "url": "https://github.com/TanStack/table",
+    "ok": true,
+    "bytes": 336584
+  },
+  {
+    "url": "https://github.com/TanStack/table/blob/main/LICENSE",
+    "ok": true,
+    "bytes": 179862
+  },
+  {
+    "url": "https://github.com/TanStack/virtual",
+    "ok": true,
+    "bytes": 286574
+  },
+  {
+    "url": "https://github.com/Turfjs/turf",
+    "ok": true,
+    "bytes": 290896
+  },
+  {
+    "url": "https://github.com/TypeCellOS/BlockNote",
+    "ok": true,
+    "bytes": 321000
+  },
+  {
+    "url": "https://github.com/ValentinH/react-easy-crop",
+    "ok": true,
+    "bytes": 434505
+  },
+  {
+    "url": "https://github.com/WICG/inert",
+    "ok": true,
+    "bytes": 295247
+  },
+  {
+    "url": "https://github.com/WICG/inert#readme",
+    "ok": true,
+    "bytes": 295246
+  },
+  {
+    "url": "https://github.com/aFarkas/lazysizes",
+    "ok": true,
+    "bytes": 575346
+  },
+  {
+    "url": "https://github.com/aFarkas/lazysizes#readme",
+    "ok": true,
+    "bytes": 575341
+  },
+  {
+    "url": "https://github.com/adobe/react-spectrum",
+    "ok": true,
+    "bytes": 370400
+  },
+  {
+    "url": "https://github.com/adobe/react-spectrum#readme",
+    "ok": true,
+    "bytes": 370400
+  },
+  {
+    "url": "https://github.com/adobe/react-spectrum/blob/main/LICENSE",
+    "ok": true,
+    "bytes": 264543
+  },
+  {
+    "url": "https://github.com/adobe/spectrum-web-components",
+    "ok": true,
+    "bytes": 308341
+  },
+  {
+    "url": "https://github.com/ag-grid/ag-grid",
+    "ok": true,
+    "bytes": 566885
+  },
+  {
+    "url": "https://github.com/ai/size-limit",
+    "ok": true,
+    "bytes": 367211
+  },
+  {
+    "url": "https://github.com/ai/size-limit#readme",
+    "ok": true,
+    "bytes": 367211
+  },
+  {
+    "url": "https://github.com/airbnb/lottie-web",
+    "ok": true,
+    "bytes": 416230
+  },
+  {
+    "url": "https://github.com/airbnb/lottie-web#readme",
+    "ok": true,
+    "bytes": 416230
+  },
+  {
+    "url": "https://github.com/airbnb/visx",
+    "ok": true,
+    "bytes": 341741
+  },
+  {
+    "url": "https://github.com/airbnb/visx#readme",
+    "ok": true,
+    "bytes": 341741
+  },
+  {
+    "url": "https://github.com/ajv-validator/ajv",
+    "ok": true,
+    "bytes": 362610
+  },
+  {
+    "url": "https://github.com/algolia/algoliasearch-client-javascript",
+    "ok": true,
+    "bytes": 279599
+  },
+  {
+    "url": "https://github.com/algolia/algoliasearch-client-javascript/tree/main/packages/algoliasearch#readme",
+    "ok": true,
+    "bytes": 237563
+  },
+  {
+    "url": "https://github.com/algolia/instantsearch",
+    "ok": true,
+    "bytes": 312172
+  },
+  {
+    "url": "https://github.com/ant-design/ant-design",
+    "ok": true,
+    "bytes": 435616
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code",
+    "ok": true,
+    "bytes": 269008
+  },
+  {
+    "url": "https://github.com/apache/echarts",
+    "ok": true,
+    "bytes": 329044
+  },
+  {
+    "url": "https://github.com/apostrophecms/apostrophe",
+    "ok": true,
+    "bytes": 293160
+  },
+  {
+    "url": "https://github.com/apostrophecms/apostrophe/tree/main/packages/sanitize-html#readme",
+    "ok": true,
+    "bytes": 572462
+  },
+  {
+    "url": "https://github.com/argyleink/open-props",
+    "ok": true,
+    "bytes": 258609
+  },
+  {
+    "url": "https://github.com/argyleink/open-props#readme",
+    "ok": true,
+    "bytes": 258609
+  },
+  {
+    "url": "https://github.com/ariakit/ariakit",
+    "ok": true,
+    "bytes": 341585
+  },
+  {
+    "url": "https://github.com/ascorbic/unpic-img",
+    "ok": true,
+    "bytes": 287218
+  },
+  {
+    "url": "https://github.com/atlassian/pragmatic-drag-and-drop",
+    "ok": true,
+    "bytes": 269455
+  },
+  {
+    "url": "https://github.com/axios/axios",
+    "ok": true,
+    "bytes": 1326046
+  },
+  {
+    "url": "https://github.com/barvian/number-flow",
+    "ok": true,
+    "bytes": 250814
+  },
+  {
+    "url": "https://github.com/bgrins/TinyColor",
+    "ok": true,
+    "bytes": 545514
+  },
+  {
+    "url": "https://github.com/bgrins/TinyColor#readme",
+    "ok": true,
+    "bytes": 545475
+  },
+  {
+    "url": "https://github.com/bigcalendar/react-big-calendar",
+    "ok": true,
+    "bytes": 341366
+  },
+  {
+    "url": "https://github.com/bigcalendar/react-big-calendar#readme",
+    "ok": true,
+    "bytes": 341361
+  },
+  {
+    "url": "https://github.com/biomejs/biome",
+    "ok": true,
+    "bytes": 363884
+  },
+  {
+    "url": "https://github.com/btd/rollup-plugin-visualizer",
+    "ok": true,
+    "bytes": 371206
+  },
+  {
+    "url": "https://github.com/bvaughn/react-resizable-panels",
+    "ok": true,
+    "bytes": 626049
+  },
+  {
+    "url": "https://github.com/bvaughn/react-virtualized",
+    "ok": true,
+    "bytes": 692779
+  },
+  {
+    "url": "https://github.com/bvaughn/react-window",
+    "ok": true,
+    "bytes": 442800
+  },
+  {
+    "url": "https://github.com/capricorn86/happy-dom",
+    "ok": true,
+    "bytes": 284741
+  },
+  {
+    "url": "https://github.com/carbon-design-system/carbon",
+    "ok": true,
+    "bytes": 346905
+  },
+  {
+    "url": "https://github.com/carbon-design-system/carbon#readme",
+    "ok": true,
+    "bytes": 346900
+  },
+  {
+    "url": "https://github.com/catdad/canvas-confetti",
+    "ok": true,
+    "bytes": 335058
+  },
+  {
+    "url": "https://github.com/catdad/canvas-confetti#readme",
+    "ok": true,
+    "bytes": 335058
+  },
+  {
+    "url": "https://github.com/chakra-ui/ark",
+    "ok": true,
+    "bytes": 382790
+  },
+  {
+    "url": "https://github.com/chakra-ui/chakra-ui",
+    "ok": true,
+    "bytes": 352496
+  },
+  {
+    "url": "https://github.com/chakra-ui/panda",
+    "ok": true,
+    "bytes": 359702
+  },
+  {
+    "url": "https://github.com/chakra-ui/zag",
+    "ok": true,
+    "bytes": 322817
+  },
+  {
+    "url": "https://github.com/chakra-ui/zag#readme",
+    "ok": true,
+    "bytes": 322817
+  },
+  {
+    "url": "https://github.com/chartjs/Chart.js",
+    "ok": true,
+    "bytes": 280044
+  },
+  {
+    "url": "https://github.com/clauderic/dnd-kit",
+    "ok": true,
+    "bytes": 281114
+  },
+  {
+    "url": "https://github.com/clauderic/dnd-kit#readme",
+    "ok": true,
+    "bytes": 281114
+  },
+  {
+    "url": "https://github.com/clauderic/dnd-kit/blob/main/LICENSE",
+    "ok": true,
+    "bytes": 179585
+  },
+  {
+    "url": "https://github.com/codemirror/basic-setup#readme",
+    "ok": true,
+    "bytes": 216476
+  },
+  {
+    "url": "https://github.com/colinhacks/zod",
+    "ok": true,
+    "bytes": 374386
+  },
+  {
+    "url": "https://github.com/color-js/color.js",
+    "ok": true,
+    "bytes": 408491
+  },
+  {
+    "url": "https://github.com/cookpete/react-player",
+    "ok": true,
+    "bytes": 372615
+  },
+  {
+    "url": "https://github.com/cssnano/cssnano",
+    "ok": true,
+    "bytes": 300996
+  },
+  {
+    "url": "https://github.com/csstools/postcss-plugins",
+    "ok": true,
+    "bytes": 316794
+  },
+  {
+    "url": "https://github.com/csstools/postcss-plugins/tree/main/packages/css-parser-algorithms#readme",
+    "ok": true,
+    "bytes": 247134
+  },
+  {
+    "url": "https://github.com/csstools/postcss-plugins/tree/main/plugin-packs/postcss-preset-env#readme",
+    "ok": true,
+    "bytes": 366735
+  },
+  {
+    "url": "https://github.com/cure53/DOMPurify",
+    "ok": true,
+    "bytes": 619848
+  },
+  {
+    "url": "https://github.com/cypress-io/cypress",
+    "ok": true,
+    "bytes": 383179
+  },
+  {
+    "url": "https://github.com/d3/d3",
+    "ok": true,
+    "bytes": 238765
+  },
+  {
+    "url": "https://github.com/d3/d3-array",
+    "ok": true,
+    "bytes": 219240
+  },
+  {
+    "url": "https://github.com/d3/d3-format",
+    "ok": true,
+    "bytes": 221496
+  },
+  {
+    "url": "https://github.com/d3/d3-geo",
+    "ok": true,
+    "bytes": 221841
+  },
+  {
+    "url": "https://github.com/d3/d3-hierarchy",
+    "ok": true,
+    "bytes": 222048
+  },
+  {
+    "url": "https://github.com/d3/d3-scale",
+    "ok": true,
+    "bytes": 222041
+  },
+  {
+    "url": "https://github.com/d3/d3-shape",
+    "ok": true,
+    "bytes": 221724
+  },
+  {
+    "url": "https://github.com/d3/d3-time-format",
+    "ok": true,
+    "bytes": 222234
+  },
+  {
+    "url": "https://github.com/danvk/source-map-explorer",
+    "ok": true,
+    "bytes": 416151
+  },
+  {
+    "url": "https://github.com/danvk/source-map-explorer#readme",
+    "ok": true,
+    "bytes": 416107
+  },
+  {
+    "url": "https://github.com/darkroomengineering/lenis",
+    "ok": true,
+    "bytes": 407694
+  },
+  {
+    "url": "https://github.com/date-fns/date-fns",
+    "ok": true,
+    "bytes": 269489
+  },
+  {
+    "url": "https://github.com/davidjerleke/embla-carousel",
+    "ok": true,
+    "bytes": 315257
+  },
+  {
+    "url": "https://github.com/dcastil/tailwind-merge",
+    "ok": true,
+    "bytes": 262036
+  },
+  {
+    "url": "https://github.com/dequelabs/axe-core",
+    "ok": true,
+    "bytes": 369300
+  },
+  {
+    "url": "https://github.com/dequelabs/axe-core-npm",
+    "ok": true,
+    "bytes": 262117
+  },
+  {
+    "url": "https://github.com/dequelabs/axe-core-npm#readme",
+    "ok": true,
+    "bytes": 262112
+  },
+  {
+    "url": "https://github.com/dexie/Dexie.js",
+    "ok": true,
+    "bytes": 439338
+  },
+  {
+    "url": "https://github.com/dicebear/dicebear",
+    "ok": true,
+    "bytes": 290434
+  },
+  {
+    "url": "https://github.com/dimsemenov/Photoswipe",
+    "ok": true,
+    "bytes": 243544
+  },
+  {
+    "url": "https://github.com/downshift-js/downshift",
+    "ok": true,
+    "bytes": 829857
+  },
+  {
+    "url": "https://github.com/dubzzz/fast-check",
+    "ok": true,
+    "bytes": 431532
+  },
+  {
+    "url": "https://github.com/eligrey/FileSaver.js",
+    "ok": true,
+    "bytes": 279208
+  },
+  {
+    "url": "https://github.com/eligrey/FileSaver.js#readme",
+    "ok": true,
+    "bytes": 279203
+  },
+  {
+    "url": "https://github.com/emilkowalski/sonner",
+    "ok": true,
+    "bytes": 241951
+  },
+  {
+    "url": "https://github.com/emilkowalski/vaul",
+    "ok": true,
+    "bytes": 228245
+  },
+  {
+    "url": "https://github.com/emotion-js/emotion",
+    "ok": true,
+    "bytes": 365258
+  },
+  {
+    "url": "https://github.com/emotion-js/emotion/tree/main#readme",
+    "ok": true,
+    "bytes": 368566
+  },
+  {
+    "url": "https://github.com/eps1lon/dom-accessibility-api",
+    "ok": true,
+    "bytes": 302868
+  },
+  {
+    "url": "https://github.com/eps1lon/dom-accessibility-api#readme",
+    "ok": true,
+    "bytes": 302907
+  },
+  {
+    "url": "https://github.com/eslint/eslint",
+    "ok": true,
+    "bytes": 426557
+  },
+  {
+    "url": "https://github.com/evanw/esbuild",
+    "ok": true,
+    "bytes": 265958
+  },
+  {
+    "url": "https://github.com/evanw/esbuild#readme",
+    "ok": true,
+    "bytes": 265962
+  },
+  {
+    "url": "https://github.com/expressjs/express",
+    "ok": true,
+    "bytes": 318804
+  },
+  {
+    "url": "https://github.com/fabricjs/fabric.js",
+    "ok": true,
+    "bytes": 446151
+  },
+  {
+    "url": "https://github.com/fengyuanchen/cropperjs",
+    "ok": true,
+    "bytes": 280193
+  },
+  {
+    "url": "https://github.com/fengyuanchen/cropperjs/tree/main/packages/cropperjs/#readme",
+    "ok": true,
+    "bytes": 201240
+  },
+  {
+    "url": "https://github.com/final-form/final-form",
+    "ok": true,
+    "bytes": 284337
+  },
+  {
+    "url": "https://github.com/final-form/final-form#readme",
+    "ok": true,
+    "bytes": 284336
+  },
+  {
+    "url": "https://github.com/floating-ui/floating-ui",
+    "ok": true,
+    "bytes": 292220
+  },
+  {
+    "url": "https://github.com/focus-trap/focus-trap",
+    "ok": true,
+    "bytes": 583799
+  },
+  {
+    "url": "https://github.com/focus-trap/focus-trap#readme",
+    "ok": true,
+    "bytes": 583794
+  },
+  {
+    "url": "https://github.com/focus-trap/focus-trap-react",
+    "ok": true,
+    "bytes": 430615
+  },
+  {
+    "url": "https://github.com/focus-trap/focus-trap-react#readme",
+    "ok": true,
+    "bytes": 430615
+  },
+  {
+    "url": "https://github.com/focus-trap/tabbable",
+    "ok": true,
+    "bytes": 393291
+  },
+  {
+    "url": "https://github.com/focus-trap/tabbable#readme",
+    "ok": true,
+    "bytes": 393286
+  },
+  {
+    "url": "https://github.com/foliojs/fontkit",
+    "ok": true,
+    "bytes": 401256
+  },
+  {
+    "url": "https://github.com/foliojs/fontkit#readme",
+    "ok": true,
+    "bytes": 401256
+  },
+  {
+    "url": "https://github.com/fontsource/font-files",
+    "ok": true,
+    "bytes": 245237
+  },
+  {
+    "url": "https://github.com/formatjs/formatjs",
+    "ok": true,
+    "bytes": 378804
+  },
+  {
+    "url": "https://github.com/formkit/auto-animate",
+    "ok": true,
+    "bytes": 269874
+  },
+  {
+    "url": "https://github.com/formkit/auto-animate#readme",
+    "ok": true,
+    "bytes": 269874
+  },
+  {
+    "url": "https://github.com/fullcalendar/fullcalendar",
+    "ok": true,
+    "bytes": 261635
+  },
+  {
+    "url": "https://github.com/fullcalendar/fullcalendar-workspace/blob/main/premium/LICENSE.md",
+    "ok": true,
+    "bytes": 172335
+  },
+  {
+    "url": "https://github.com/fullcalendar/fullcalendar/blob/main/LICENSE.md",
+    "ok": true,
+    "bytes": 173562
+  },
+  {
+    "url": "https://github.com/garmeeh/next-seo",
+    "ok": true,
+    "bytes": 294831
+  },
+  {
+    "url": "https://github.com/garmeeh/next-seo#readme",
+    "ok": true,
+    "bytes": 294826
+  },
+  {
+    "url": "https://github.com/garris/BackstopJS#readme",
+    "ok": true,
+    "bytes": 729678
+  },
+  {
+    "url": "https://github.com/garris/backstopjs",
+    "ok": true,
+    "bytes": 729678
+  },
+  {
+    "url": "https://github.com/gemini-testing/looks-same",
+    "ok": true,
+    "bytes": 297782
+  },
+  {
+    "url": "https://github.com/gka/chroma.js",
+    "ok": true,
+    "bytes": 293204
+  },
+  {
+    "url": "https://github.com/glennreyes/react-countup",
+    "ok": true,
+    "bytes": 465463
+  },
+  {
+    "url": "https://github.com/glideapps/glide-data-grid",
+    "ok": true,
+    "bytes": 318345
+  },
+  {
+    "url": "https://github.com/goldfire/howler.js",
+    "ok": true,
+    "bytes": 562458
+  },
+  {
+    "url": "https://github.com/google/model-viewer",
+    "ok": true,
+    "bytes": 280833
+  },
+  {
+    "url": "https://github.com/google/model-viewer#readme",
+    "ok": true,
+    "bytes": 280828
+  },
+  {
+    "url": "https://github.com/google/schema-dts",
+    "ok": true,
+    "bytes": 381252
+  },
+  {
+    "url": "https://github.com/googlechrome/workbox",
+    "ok": true,
+    "bytes": 276650
+  },
+  {
+    "url": "https://github.com/gpbl/react-day-picker",
+    "ok": true,
+    "bytes": 325709
+  },
+  {
+    "url": "https://github.com/gpuweb/gpuweb/wiki/Implementation-Status",
+    "ok": true,
+    "bytes": 1617721
+  },
+  {
+    "url": "https://github.com/gpuweb/types",
+    "ok": true,
+    "bytes": 277630
+  },
+  {
+    "url": "https://github.com/greensock/GSAP",
+    "ok": true,
+    "bytes": 259493
+  },
+  {
+    "url": "https://github.com/gregberge/svgr",
+    "ok": true,
+    "bytes": 317967
+  },
+  {
+    "url": "https://github.com/greggman/twgl.js",
+    "ok": true,
+    "bytes": 684137
+  },
+  {
+    "url": "https://github.com/grid-js/gridjs",
+    "ok": true,
+    "bytes": 286862
+  },
+  {
+    "url": "https://github.com/guilhermerodz/input-otp",
+    "ok": true,
+    "bytes": 324504
+  },
+  {
+    "url": "https://github.com/hello-pangea/dnd",
+    "ok": true,
+    "bytes": 385325
+  },
+  {
+    "url": "https://github.com/hello-pangea/dnd#readme",
+    "ok": true,
+    "bytes": 385325
+  },
+  {
+    "url": "https://github.com/helmetjs/helmet",
+    "ok": true,
+    "bytes": 408374
+  },
+  {
+    "url": "https://github.com/heroui-inc/heroui",
+    "ok": true,
+    "bytes": 314322
+  },
+  {
+    "url": "https://github.com/highlightjs/highlight.js",
+    "ok": true,
+    "bytes": 495835
+  },
+  {
+    "url": "https://github.com/i18next/i18next",
+    "ok": true,
+    "bytes": 297665
+  },
+  {
+    "url": "https://github.com/i18next/react-i18next",
+    "ok": true,
+    "bytes": 317305
+  },
+  {
+    "url": "https://github.com/iamkun/dayjs",
+    "ok": true,
+    "bytes": 307296
+  },
+  {
+    "url": "https://github.com/ianstormtaylor/slate",
+    "ok": true,
+    "bytes": 316959
+  },
+  {
+    "url": "https://github.com/ianstormtaylor/slate#readme",
+    "ok": true,
+    "bytes": 316954
+  },
+  {
+    "url": "https://github.com/ibelick/motion-primitives",
+    "ok": true,
+    "bytes": 258814
+  },
+  {
+    "url": "https://github.com/ibelick/motion-primitives/blob/main/LICENCE.md",
+    "ok": true,
+    "bytes": 174003
+  },
+  {
+    "url": "https://github.com/iconify/iconify",
+    "ok": true,
+    "bytes": 324599
+  },
+  {
+    "url": "https://github.com/igordanchenko/yet-another-react-lightbox",
+    "ok": true,
+    "bytes": 349823
+  },
+  {
+    "url": "https://github.com/immerjs/immer",
+    "ok": true,
+    "bytes": 272346
+  },
+  {
+    "url": "https://github.com/immerjs/immer#readme",
+    "ok": true,
+    "bytes": 272341
+  },
+  {
+    "url": "https://github.com/imskyleen/animate-ui/blob/main/LICENSE.md",
+    "ok": true,
+    "bytes": 180863
+  },
+  {
+    "url": "https://github.com/jakearchibald/idb",
+    "ok": true,
+    "bytes": 440338
+  },
+  {
+    "url": "https://github.com/jaredpalmer/formik",
+    "ok": true,
+    "bytes": 306129
+  },
+  {
+    "url": "https://github.com/jestjs/jest",
+    "ok": true,
+    "bytes": 430258
+  },
+  {
+    "url": "https://github.com/joe-bell/cva",
+    "ok": true,
+    "bytes": 287420
+  },
+  {
+    "url": "https://github.com/joe-bell/cva#readme",
+    "ok": true,
+    "bytes": 287420
+  },
+  {
+    "url": "https://github.com/joe-bell/plaiceholder#readme",
+    "ok": true,
+    "bytes": 270170
+  },
+  {
+    "url": "https://github.com/jquense/yup",
+    "ok": true,
+    "bytes": 1009915
+  },
+  {
+    "url": "https://github.com/jsdom/jsdom",
+    "ok": true,
+    "bytes": 524378
+  },
+  {
+    "url": "https://github.com/jsdom/jsdom#readme",
+    "ok": true,
+    "bytes": 524378
+  },
+  {
+    "url": "https://github.com/jsx-eslint/eslint-plugin-jsx-a11y",
+    "ok": true,
+    "bytes": 413303
+  },
+  {
+    "url": "https://github.com/jsx-eslint/eslint-plugin-jsx-a11y#readme",
+    "ok": true,
+    "bytes": 413303
+  },
+  {
+    "url": "https://github.com/juliangarnier/anime",
+    "ok": true,
+    "bytes": 280722
+  },
+  {
+    "url": "https://github.com/justin-chu/react-fast-marquee",
+    "ok": true,
+    "bytes": 268002
+  },
+  {
+    "url": "https://github.com/justin-chu/react-fast-marquee#readme",
+    "ok": true,
+    "bytes": 267997
+  },
+  {
+    "url": "https://github.com/jwagner/simplex-noise.js",
+    "ok": true,
+    "bytes": 351454
+  },
+  {
+    "url": "https://github.com/katspaugh/wavesurfer.js",
+    "ok": true,
+    "bytes": 336884
+  },
+  {
+    "url": "https://github.com/kokonut-labs/kokonutui/blob/main/LICENSE",
+    "ok": true,
+    "bytes": 179412
+  },
+  {
+    "url": "https://github.com/konvajs/konva",
+    "ok": true,
+    "bytes": 338167
+  },
+  {
+    "url": "https://github.com/konvajs/react-konva",
+    "ok": true,
+    "bytes": 298616
+  },
+  {
+    "url": "https://github.com/krisk/Fuse",
+    "ok": true,
+    "bytes": 375523
+  },
+  {
+    "url": "https://github.com/leeoniya/uPlot",
+    "ok": true,
+    "bytes": 296811
+  },
+  {
+    "url": "https://github.com/leeoniya/uPlot#readme",
+    "ok": true,
+    "bytes": 296806
+  },
+  {
+    "url": "https://github.com/less/less.js",
+    "ok": true,
+    "bytes": 278273
+  },
+  {
+    "url": "https://github.com/liabru/matter-js",
+    "ok": true,
+    "bytes": 296539
+  },
+  {
+    "url": "https://github.com/lipis/flag-icons",
+    "ok": true,
+    "bytes": 293935
+  },
+  {
+    "url": "https://github.com/lipis/flag-icons#readme",
+    "ok": true,
+    "bytes": 293935
+  },
+  {
+    "url": "https://github.com/localForage/localForage",
+    "ok": true,
+    "bytes": 347864
+  },
+  {
+    "url": "https://github.com/lovell/sharp",
+    "ok": true,
+    "bytes": 269969
+  },
+  {
+    "url": "https://github.com/lucaong/minisearch",
+    "ok": true,
+    "bytes": 375626
+  },
+  {
+    "url": "https://github.com/lucide-icons/lucide",
+    "ok": true,
+    "bytes": 380725
+  },
+  {
+    "url": "https://github.com/lukeapage/pngjs",
+    "ok": true,
+    "bytes": 344681
+  },
+  {
+    "url": "https://github.com/lukeed/clsx",
+    "ok": true,
+    "bytes": 277300
+  },
+  {
+    "url": "https://github.com/lukeed/clsx#readme",
+    "ok": true,
+    "bytes": 277295
+  },
+  {
+    "url": "https://github.com/magicuidesign/magicui/blob/main/LICENSE.md",
+    "ok": true,
+    "bytes": 173589
+  },
+  {
+    "url": "https://github.com/mantinedev/mantine",
+    "ok": true,
+    "bytes": 325547
+  },
+  {
+    "url": "https://github.com/mapbox/geojson-vt",
+    "ok": true,
+    "bytes": 282648
+  },
+  {
+    "url": "https://github.com/mapbox/pixelmatch",
+    "ok": true,
+    "bytes": 305545
+  },
+  {
+    "url": "https://github.com/mapbox/pixelmatch#readme",
+    "ok": true,
+    "bytes": 305545
+  },
+  {
+    "url": "https://github.com/mapbox/supercluster",
+    "ok": true,
+    "bytes": 298378
+  },
+  {
+    "url": "https://github.com/mapbox/supercluster#readme",
+    "ok": true,
+    "bytes": 298373
+  },
+  {
+    "url": "https://github.com/maplibre/maplibre-gl-js",
+    "ok": true,
+    "bytes": 392884
+  },
+  {
+    "url": "https://github.com/markdown-it/markdown-it",
+    "ok": true,
+    "bytes": 262685
+  },
+  {
+    "url": "https://github.com/markdown-it/markdown-it#readme",
+    "ok": true,
+    "bytes": 262681
+  },
+  {
+    "url": "https://github.com/markedjs/marked",
+    "ok": true,
+    "bytes": 310191
+  },
+  {
+    "url": "https://github.com/mermaid-js/mermaid",
+    "ok": true,
+    "bytes": 504155
+  },
+  {
+    "url": "https://github.com/meta/lexical",
+    "ok": true,
+    "bytes": 351842
+  },
+  {
+    "url": "https://github.com/mholt/PapaParse",
+    "ok": true,
+    "bytes": 253675
+  },
+  {
+    "url": "https://github.com/michalsnik/aos",
+    "ok": true,
+    "bytes": 364803
+  },
+  {
+    "url": "https://github.com/microsoft/TypeScript",
+    "ok": true,
+    "bytes": 290400
+  },
+  {
+    "url": "https://github.com/microsoft/fluentui",
+    "ok": true,
+    "bytes": 390929
+  },
+  {
+    "url": "https://github.com/microsoft/fluentui#readme",
+    "ok": true,
+    "bytes": 390929
+  },
+  {
+    "url": "https://github.com/microsoft/monaco-editor",
+    "ok": true,
+    "bytes": 337164
+  },
+  {
+    "url": "https://github.com/microsoft/playwright",
+    "ok": true,
+    "bytes": 396245
+  },
+  {
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "ok": true,
+    "bytes": 621789
+  },
+  {
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "ok": true,
+    "bytes": 335793
+  },
+  {
+    "url": "https://github.com/modelcontextprotocol/typescript-sdk",
+    "ok": true,
+    "bytes": 353545
+  },
+  {
+    "url": "https://github.com/moment/luxon",
+    "ok": true,
+    "bytes": 277561
+  },
+  {
+    "url": "https://github.com/moment/luxon#readme",
+    "ok": true,
+    "bytes": 277561
+  },
+  {
+    "url": "https://github.com/motiondivision/motion",
+    "ok": true,
+    "bytes": 359892
+  },
+  {
+    "url": "https://github.com/motiondivision/motion#readme",
+    "ok": true,
+    "bytes": 359887
+  },
+  {
+    "url": "https://github.com/motiondivision/motion/blob/main/LICENSE.md",
+    "ok": true,
+    "bytes": 173713
+  },
+  {
+    "url": "https://github.com/mozilla/pdf.js",
+    "ok": true,
+    "bytes": 372132
+  },
+  {
+    "url": "https://github.com/mrdoob/stats.js",
+    "ok": true,
+    "bytes": 244509
+  },
+  {
+    "url": "https://github.com/mrdoob/three.js",
+    "ok": true,
+    "bytes": 294998
+  },
+  {
+    "url": "https://github.com/mswjs/msw",
+    "ok": true,
+    "bytes": 357008
+  },
+  {
+    "url": "https://github.com/mui/base-ui",
+    "ok": true,
+    "bytes": 338552
+  },
+  {
+    "url": "https://github.com/mui/base-ui/blob/master/LICENSE",
+    "ok": true,
+    "bytes": 181628
+  },
+  {
+    "url": "https://github.com/mui/material-ui",
+    "ok": true,
+    "bytes": 391726
+  },
+  {
+    "url": "https://github.com/mui/mui-x",
+    "ok": true,
+    "bytes": 360863
+  },
+  {
+    "url": "https://github.com/necolas/normalize.css",
+    "ok": true,
+    "bytes": 256298
+  },
+  {
+    "url": "https://github.com/nextapps-de/flexsearch",
+    "ok": true,
+    "bytes": 643879
+  },
+  {
+    "url": "https://github.com/nextapps-de/flexsearch/",
+    "ok": true,
+    "bytes": 643897
+  },
+  {
+    "url": "https://github.com/nolimits4web/Swiper",
+    "ok": true,
+    "bytes": 514208
+  },
+  {
+    "url": "https://github.com/observablehq/plot",
+    "ok": true,
+    "bytes": 283094
+  },
+  {
+    "url": "https://github.com/observablehq/plot#readme",
+    "ok": true,
+    "bytes": 283094
+  },
+  {
+    "url": "https://github.com/oframe/ogl",
+    "ok": true,
+    "bytes": 281474
+  },
+  {
+    "url": "https://github.com/oframe/ogl#readme",
+    "ok": true,
+    "bytes": 281469
+  },
+  {
+    "url": "https://github.com/olivernn/lunr.js",
+    "ok": true,
+    "bytes": 267189
+  },
+  {
+    "url": "https://github.com/open-circle/valibot",
+    "ok": true,
+    "bytes": 311808
+  },
+  {
+    "url": "https://github.com/openai/codex",
+    "ok": true,
+    "bytes": 323227
+  },
+  {
+    "url": "https://github.com/openai/codex#readme",
+    "ok": true,
+    "bytes": 323188
+  },
+  {
+    "url": "https://github.com/openlayers/openlayers",
+    "ok": true,
+    "bytes": 292623
+  },
+  {
+    "url": "https://github.com/opentypejs/opentype.js",
+    "ok": true,
+    "bytes": 536752
+  },
+  {
+    "url": "https://github.com/opentypejs/opentype.js#readme",
+    "ok": true,
+    "bytes": 536747
+  },
+  {
+    "url": "https://github.com/pa11y/pa11y",
+    "ok": true,
+    "bytes": 565919
+  },
+  {
+    "url": "https://github.com/pacocoursey/cmdk",
+    "ok": true,
+    "bytes": 444843
+  },
+  {
+    "url": "https://github.com/pacocoursey/cmdk#readme",
+    "ok": true,
+    "bytes": 444843
+  },
+  {
+    "url": "https://github.com/palantir/blueprint",
+    "ok": true,
+    "bytes": 353562
+  },
+  {
+    "url": "https://github.com/paperjs/paper.js",
+    "ok": true,
+    "bytes": 380709
+  },
+  {
+    "url": "https://github.com/parcel-bundler/lightningcss",
+    "ok": true,
+    "bytes": 300374
+  },
+  {
+    "url": "https://github.com/parcel-bundler/lightningcss#readme",
+    "ok": true,
+    "bytes": 300374
+  },
+  {
+    "url": "https://github.com/petyosi/react-virtuoso",
+    "ok": true,
+    "bytes": 316298
+  },
+  {
+    "url": "https://github.com/phosphor-icons/react",
+    "ok": true,
+    "bytes": 369682
+  },
+  {
+    "url": "https://github.com/pixijs/pixijs",
+    "ok": true,
+    "bytes": 314145
+  },
+  {
+    "url": "https://github.com/plouc/nivo",
+    "ok": true,
+    "bytes": 311346
+  },
+  {
+    "url": "https://github.com/pmndrs/cannon-es",
+    "ok": true,
+    "bytes": 276705
+  },
+  {
+    "url": "https://github.com/pmndrs/drei",
+    "ok": true,
+    "bytes": 633403
+  },
+  {
+    "url": "https://github.com/pmndrs/jotai",
+    "ok": true,
+    "bytes": 333073
+  },
+  {
+    "url": "https://github.com/pmndrs/postprocessing",
+    "ok": true,
+    "bytes": 298223
+  },
+  {
+    "url": "https://github.com/pmndrs/react-postprocessing",
+    "ok": true,
+    "bytes": 281705
+  },
+  {
+    "url": "https://github.com/pmndrs/react-postprocessing#readme",
+    "ok": true,
+    "bytes": 281739
+  },
+  {
+    "url": "https://github.com/pmndrs/react-spring",
+    "ok": true,
+    "bytes": 321993
+  },
+  {
+    "url": "https://github.com/pmndrs/react-spring#readme",
+    "ok": true,
+    "bytes": 321988
+  },
+  {
+    "url": "https://github.com/pmndrs/react-three-a11y",
+    "ok": true,
+    "bytes": 313733
+  },
+  {
+    "url": "https://github.com/pmndrs/react-three-a11y#readme",
+    "ok": true,
+    "bytes": 313729
+  },
+  {
+    "url": "https://github.com/pmndrs/react-three-fiber",
+    "ok": true,
+    "bytes": 401878
+  },
+  {
+    "url": "https://github.com/pmndrs/react-three-fiber#readme",
+    "ok": true,
+    "bytes": 401882
+  },
+  {
+    "url": "https://github.com/pmndrs/react-three-rapier",
+    "ok": true,
+    "bytes": 676426
+  },
+  {
+    "url": "https://github.com/pmndrs/react-three-rapier/tree/master#readme",
+    "ok": true,
+    "bytes": 678465
+  },
+  {
+    "url": "https://github.com/pmndrs/use-gesture",
+    "ok": true,
+    "bytes": 302433
+  },
+  {
+    "url": "https://github.com/pmndrs/zustand",
+    "ok": true,
+    "bytes": 488171
+  },
+  {
+    "url": "https://github.com/pngjs/pngjs",
+    "ok": true,
+    "bytes": 344681
+  },
+  {
+    "url": "https://github.com/postcss/autoprefixer",
+    "ok": true,
+    "bytes": 542716
+  },
+  {
+    "url": "https://github.com/postcss/autoprefixer#readme",
+    "ok": true,
+    "bytes": 542716
+  },
+  {
+    "url": "https://github.com/postcss/postcss",
+    "ok": true,
+    "bytes": 397647
+  },
+  {
+    "url": "https://github.com/postcss/postcss-selector-parser",
+    "ok": true,
+    "bytes": 264377
+  },
+  {
+    "url": "https://github.com/prettier/prettier",
+    "ok": true,
+    "bytes": 333945
+  },
+  {
+    "url": "https://github.com/primer/react",
+    "ok": true,
+    "bytes": 305241
+  },
+  {
+    "url": "https://github.com/primer/react#readme",
+    "ok": true,
+    "bytes": 305236
+  },
+  {
+    "url": "https://github.com/processing/p5.js",
+    "ok": true,
+    "bytes": 342175
+  },
+  {
+    "url": "https://github.com/prosemirror/prosemirror-state#readme",
+    "ok": true,
+    "bytes": 224595
+  },
+  {
+    "url": "https://github.com/protectwise/troika",
+    "ok": true,
+    "bytes": 246602
+  },
+  {
+    "url": "https://github.com/protectwise/troika#readme",
+    "ok": true,
+    "bytes": 246602
+  },
+  {
+    "url": "https://github.com/protomaps/pmtiles",
+    "ok": true,
+    "bytes": 253652
+  },
+  {
+    "url": "https://github.com/pshihn/rough",
+    "ok": true,
+    "bytes": 317630
+  },
+  {
+    "url": "https://github.com/puppeteer/puppeteer",
+    "ok": true,
+    "bytes": 311954
+  },
+  {
+    "url": "https://github.com/puppeteer/puppeteer/tree/main#readme",
+    "ok": true,
+    "bytes": 315046
+  },
+  {
+    "url": "https://github.com/radix-ui/primitives",
+    "ok": true,
+    "bytes": 288899
+  },
+  {
+    "url": "https://github.com/radix-ui/primitives/blob/main/LICENSE",
+    "ok": true,
+    "bytes": 179483
+  },
+  {
+    "url": "https://github.com/rcbyr/keen-slider",
+    "ok": true,
+    "bytes": 265542
+  },
+  {
+    "url": "https://github.com/reach/reach-ui",
+    "ok": true,
+    "bytes": 304461
+  },
+  {
+    "url": "https://github.com/reach/reach-ui#readme",
+    "ok": true,
+    "bytes": 304499
+  },
+  {
+    "url": "https://github.com/react-dropzone/react-dropzone",
+    "ok": true,
+    "bytes": 595414
+  },
+  {
+    "url": "https://github.com/react-grid-layout/react-grid-layout",
+    "ok": true,
+    "bytes": 876825
+  },
+  {
+    "url": "https://github.com/react-hook-form/react-hook-form",
+    "ok": true,
+    "bytes": 331187
+  },
+  {
+    "url": "https://github.com/react-hook-form/resolvers",
+    "ok": true,
+    "bytes": 813709
+  },
+  {
+    "url": "https://github.com/react-icons/react-icons",
+    "ok": true,
+    "bytes": 341373
+  },
+  {
+    "url": "https://github.com/react-icons/react-icons#readme",
+    "ok": true,
+    "bytes": 341368
+  },
+  {
+    "url": "https://github.com/react/react",
+    "ok": true,
+    "bytes": 324866
+  },
+  {
+    "url": "https://github.com/reactchartjs/react-chartjs-2",
+    "ok": true,
+    "bytes": 286912
+  },
+  {
+    "url": "https://github.com/reactjs/react-transition-group",
+    "ok": true,
+    "bytes": 251418
+  },
+  {
+    "url": "https://github.com/reactjs/react-transition-group#readme",
+    "ok": true,
+    "bytes": 251417
+  },
+  {
+    "url": "https://github.com/recharts/recharts",
+    "ok": true,
+    "bytes": 341286
+  },
+  {
+    "url": "https://github.com/recharts/recharts/blob/main/LICENSE",
+    "ok": true,
+    "bytes": 182819
+  },
+  {
+    "url": "https://github.com/reduxjs/redux-toolkit",
+    "ok": true,
+    "bytes": 298170
+  },
+  {
+    "url": "https://github.com/regl-project/regl",
+    "ok": true,
+    "bytes": 336845
+  },
+  {
+    "url": "https://github.com/rehypejs/rehype-sanitize",
+    "ok": true,
+    "bytes": 412701
+  },
+  {
+    "url": "https://github.com/rehypejs/rehype-sanitize#readme",
+    "ok": true,
+    "bytes": 412701
+  },
+  {
+    "url": "https://github.com/remarkjs/react-markdown",
+    "ok": true,
+    "bytes": 515926
+  },
+  {
+    "url": "https://github.com/remarkjs/react-markdown#readme",
+    "ok": true,
+    "bytes": 515926
+  },
+  {
+    "url": "https://github.com/remarkjs/remark-gfm",
+    "ok": true,
+    "bytes": 391776
+  },
+  {
+    "url": "https://github.com/remarkjs/remark-gfm#readme",
+    "ok": true,
+    "bytes": 391771
+  },
+  {
+    "url": "https://github.com/remix-run/react-router",
+    "ok": true,
+    "bytes": 310154
+  },
+  {
+    "url": "https://github.com/rive-app/rive-react",
+    "ok": true,
+    "bytes": 282795
+  },
+  {
+    "url": "https://github.com/rive-app/rive-react#readme",
+    "ok": true,
+    "bytes": 282790
+  },
+  {
+    "url": "https://github.com/rollup/rollup",
+    "ok": true,
+    "bytes": 416190
+  },
+  {
+    "url": "https://github.com/s-yadav/react-number-format",
+    "ok": true,
+    "bytes": 286157
+  },
+  {
+    "url": "https://github.com/saadeghi/daisyui",
+    "ok": true,
+    "bytes": 263394
+  },
+  {
+    "url": "https://github.com/sass/dart-sass",
+    "ok": true,
+    "bytes": 380525
+  },
+  {
+    "url": "https://github.com/schteppe/cannon.js",
+    "ok": true,
+    "bytes": 284297
+  },
+  {
+    "url": "https://github.com/seek-oss/capsize",
+    "ok": true,
+    "bytes": 377933
+  },
+  {
+    "url": "https://github.com/seek-oss/capsize#readme",
+    "ok": true,
+    "bytes": 377933
+  },
+  {
+    "url": "https://github.com/shadcn-ui/ui",
+    "ok": true,
+    "bytes": 289201
+  },
+  {
+    "url": "https://github.com/shadcn-ui/ui/blob/main/LICENSE.md",
+    "ok": true,
+    "bytes": 172672
+  },
+  {
+    "url": "https://github.com/shikijs/shiki",
+    "ok": true,
+    "bytes": 268534
+  },
+  {
+    "url": "https://github.com/shikijs/shiki#readme",
+    "ok": true,
+    "bytes": 268534
+  },
+  {
+    "url": "https://github.com/shoelace-style/shoelace",
+    "ok": true,
+    "bytes": 300267
+  },
+  {
+    "url": "https://github.com/siddharthkp/bundlesize",
+    "ok": true,
+    "bytes": 314111
+  },
+  {
+    "url": "https://github.com/siddharthkp/bundlesize#readme",
+    "ok": true,
+    "bytes": 314106
+  },
+  {
+    "url": "https://github.com/simple-icons/simple-icons",
+    "ok": true,
+    "bytes": 513842
+  },
+  {
+    "url": "https://github.com/sindresorhus/ky",
+    "ok": true,
+    "bytes": 1051676
+  },
+  {
+    "url": "https://github.com/sindresorhus/ky#readme",
+    "ok": true,
+    "bytes": 1051671
+  },
+  {
+    "url": "https://github.com/sindresorhus/modern-normalize",
+    "ok": true,
+    "bytes": 255570
+  },
+  {
+    "url": "https://github.com/sindresorhus/modern-normalize#readme",
+    "ok": true,
+    "bytes": 255574
+  },
+  {
+    "url": "https://github.com/sinonjs/fake-timers",
+    "ok": true,
+    "bytes": 427082
+  },
+  {
+    "url": "https://github.com/sinonjs/sinon",
+    "ok": true,
+    "bytes": 318027
+  },
+  {
+    "url": "https://github.com/slab/quill",
+    "ok": true,
+    "bytes": 266562
+  },
+  {
+    "url": "https://github.com/statelyai/xstate",
+    "ok": true,
+    "bytes": 471459
+  },
+  {
+    "url": "https://github.com/statelyai/xstate/tree/main/packages/core#readme",
+    "ok": true,
+    "bytes": 360952
+  },
+  {
+    "url": "https://github.com/staylor/react-helmet-async",
+    "ok": true,
+    "bytes": 400159
+  },
+  {
+    "url": "https://github.com/staylor/react-helmet-async#readme",
+    "ok": true,
+    "bytes": 400115
+  },
+  {
+    "url": "https://github.com/steveruizok/perfect-freehand",
+    "ok": true,
+    "bytes": 427212
+  },
+  {
+    "url": "https://github.com/steveruizok/perfect-freehand#readme",
+    "ok": true,
+    "bytes": 427203
+  },
+  {
+    "url": "https://github.com/storybookjs/storybook",
+    "ok": true,
+    "bytes": 515795
+  },
+  {
+    "url": "https://github.com/storybookjs/storybook/tree/next/code/addons/a11y",
+    "ok": true,
+    "bytes": 207115
+  },
+  {
+    "url": "https://github.com/storybookjs/storybook/tree/next/code/renderers/react",
+    "ok": true,
+    "bytes": 205299
+  },
+  {
+    "url": "https://github.com/style-dictionary/style-dictionary",
+    "ok": true,
+    "bytes": 392320
+  },
+  {
+    "url": "https://github.com/styled-components/polished",
+    "ok": true,
+    "bytes": 334362
+  },
+  {
+    "url": "https://github.com/styled-components/styled-components",
+    "ok": true,
+    "bytes": 414088
+  },
+  {
+    "url": "https://github.com/stylelint/stylelint",
+    "ok": true,
+    "bytes": 312934
+  },
+  {
+    "url": "https://github.com/stylus/stylus",
+    "ok": true,
+    "bytes": 286683
+  },
+  {
+    "url": "https://github.com/svg/svgo",
+    "ok": true,
+    "bytes": 312988
+  },
+  {
+    "url": "https://github.com/swc-project/swc",
+    "ok": true,
+    "bytes": 372699
+  },
+  {
+    "url": "https://github.com/tabler/tabler-icons",
+    "ok": true,
+    "bytes": 427614
+  },
+  {
+    "url": "https://github.com/tailwindlabs/headlessui",
+    "ok": true,
+    "bytes": 259499
+  },
+  {
+    "url": "https://github.com/tailwindlabs/headlessui#readme",
+    "ok": true,
+    "bytes": 259494
+  },
+  {
+    "url": "https://github.com/tailwindlabs/heroicons",
+    "ok": true,
+    "bytes": 265912
+  },
+  {
+    "url": "https://github.com/tailwindlabs/heroicons#readme",
+    "ok": true,
+    "bytes": 265907
+  },
+  {
+    "url": "https://github.com/tailwindlabs/tailwindcss",
+    "ok": true,
+    "bytes": 259417
+  },
+  {
+    "url": "https://github.com/tailwindlabs/tailwindcss-forms",
+    "ok": true,
+    "bytes": 259136
+  },
+  {
+    "url": "https://github.com/tailwindlabs/tailwindcss-forms#readme",
+    "ok": true,
+    "bytes": 259131
+  },
+  {
+    "url": "https://github.com/tailwindlabs/tailwindcss-typography",
+    "ok": true,
+    "bytes": 367114
+  },
+  {
+    "url": "https://github.com/tailwindlabs/tailwindcss-typography#readme",
+    "ok": true,
+    "bytes": 367109
+  },
+  {
+    "url": "https://github.com/testing-library/dom-testing-library",
+    "ok": true,
+    "bytes": 492995
+  },
+  {
+    "url": "https://github.com/testing-library/dom-testing-library#readme",
+    "ok": true,
+    "bytes": 493034
+  },
+  {
+    "url": "https://github.com/testing-library/jest-dom",
+    "ok": true,
+    "bytes": 1158100
+  },
+  {
+    "url": "https://github.com/testing-library/jest-dom#readme",
+    "ok": true,
+    "bytes": 1158100
+  },
+  {
+    "url": "https://github.com/testing-library/react-testing-library",
+    "ok": true,
+    "bytes": 612315
+  },
+  {
+    "url": "https://github.com/testing-library/react-testing-library#readme",
+    "ok": true,
+    "bytes": 612310
+  },
+  {
+    "url": "https://github.com/testing-library/user-event",
+    "ok": true,
+    "bytes": 300701
+  },
+  {
+    "url": "https://github.com/testing-library/user-event#readme",
+    "ok": true,
+    "bytes": 300740
+  },
+  {
+    "url": "https://github.com/theKashey/aria-hidden",
+    "ok": true,
+    "bytes": 267270
+  },
+  {
+    "url": "https://github.com/theKashey/aria-hidden#readme",
+    "ok": true,
+    "bytes": 267226
+  },
+  {
+    "url": "https://github.com/theKashey/react-focus-lock",
+    "ok": true,
+    "bytes": 420241
+  },
+  {
+    "url": "https://github.com/theKashey/react-focus-lock#readme",
+    "ok": true,
+    "bytes": 420240
+  },
+  {
+    "url": "https://github.com/theKashey/react-remove-scroll",
+    "ok": true,
+    "bytes": 299572
+  },
+  {
+    "url": "https://github.com/theKashey/react-remove-scroll#readme",
+    "ok": true,
+    "bytes": 299567
+  },
+  {
+    "url": "https://github.com/thebuilder/react-intersection-observer",
+    "ok": true,
+    "bytes": 467440
+  },
+  {
+    "url": "https://github.com/thebuilder/react-intersection-observer#readme",
+    "ok": true,
+    "bytes": 467435
+  },
+  {
+    "url": "https://github.com/timolins/react-hot-toast",
+    "ok": true,
+    "bytes": 248380
+  },
+  {
+    "url": "https://github.com/timolins/react-hot-toast#readme",
+    "ok": true,
+    "bytes": 248380
+  },
+  {
+    "url": "https://github.com/toji/gl-matrix",
+    "ok": true,
+    "bytes": 259057
+  },
+  {
+    "url": "https://github.com/transloadit/uppy",
+    "ok": true,
+    "bytes": 387640
+  },
+  {
+    "url": "https://github.com/tsparticles/tsparticles",
+    "ok": true,
+    "bytes": 853703
+  },
+  {
+    "url": "https://github.com/tsparticles/tsparticles#readme",
+    "ok": true,
+    "bytes": 853698
+  },
+  {
+    "url": "https://github.com/tus/tus-js-client",
+    "ok": true,
+    "bytes": 278166
+  },
+  {
+    "url": "https://github.com/tweenjs/tween.js",
+    "ok": true,
+    "bytes": 391520
+  },
+  {
+    "url": "https://github.com/typekit/webfontloader",
+    "ok": true,
+    "bytes": 370531
+  },
+  {
+    "url": "https://github.com/ueberdosis/tiptap",
+    "ok": true,
+    "bytes": 350604
+  },
+  {
+    "url": "https://github.com/unocss/unocss",
+    "ok": true,
+    "bytes": 291151
+  },
+  {
+    "url": "https://github.com/upstash/context7",
+    "ok": true,
+    "bytes": 361887
+  },
+  {
+    "url": "https://github.com/upstash/context7#readme",
+    "ok": true,
+    "bytes": 361887
+  },
+  {
+    "url": "https://github.com/vanilla-extract-css/vanilla-extract",
+    "ok": true,
+    "bytes": 284261
+  },
+  {
+    "url": "https://github.com/vega/vega-lite",
+    "ok": true,
+    "bytes": 289179
+  },
+  {
+    "url": "https://github.com/vercel/ai",
+    "ok": true,
+    "bytes": 406898
+  },
+  {
+    "url": "https://github.com/vercel/ai-elements/blob/main/LICENSE",
+    "ok": true,
+    "bytes": 173696
+  },
+  {
+    "url": "https://github.com/vercel/swr",
+    "ok": true,
+    "bytes": 292606
+  },
+  {
+    "url": "https://github.com/video-dev/hls.js",
+    "ok": true,
+    "bytes": 514832
+  },
+  {
+    "url": "https://github.com/videojs/video.js",
+    "ok": true,
+    "bytes": 315657
+  },
+  {
+    "url": "https://github.com/visgl/deck.gl",
+    "ok": true,
+    "bytes": 324703
+  },
+  {
+    "url": "https://github.com/vite-pwa/vite-plugin-pwa",
+    "ok": true,
+    "bytes": 298107
+  },
+  {
+    "url": "https://github.com/vite-pwa/vite-plugin-pwa#readme",
+    "ok": true,
+    "bytes": 298106
+  },
+  {
+    "url": "https://github.com/vitejs/vite",
+    "ok": true,
+    "bytes": 280954
+  },
+  {
+    "url": "https://github.com/vitejs/vite-plugin-react",
+    "ok": true,
+    "bytes": 267398
+  },
+  {
+    "url": "https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#readme",
+    "ok": true,
+    "bytes": 275260
+  },
+  {
+    "url": "https://github.com/vitejs/vite-plugin-vue",
+    "ok": true,
+    "bytes": 260211
+  },
+  {
+    "url": "https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue#readme",
+    "ok": true,
+    "bytes": 271220
+  },
+  {
+    "url": "https://github.com/vitest-dev/vitest",
+    "ok": true,
+    "bytes": 324246
+  },
+  {
+    "url": "https://github.com/webdriverio/webdriverio",
+    "ok": true,
+    "bytes": 418410
+  },
+  {
+    "url": "https://github.com/webpack/webpack",
+    "ok": true,
+    "bytes": 822180
+  },
+  {
+    "url": "https://github.com/webpack/webpack-bundle-analyzer",
+    "ok": true,
+    "bytes": 380031
+  },
+  {
+    "url": "https://github.com/withastro/astro",
+    "ok": true,
+    "bytes": 342504
+  },
+  {
+    "url": "https://github.com/wojtekmaj/react-pdf",
+    "ok": true,
+    "bytes": 574170
+  },
+  {
+    "url": "https://github.com/woltapp/blurhash",
+    "ok": true,
+    "bytes": 295339
+  },
+  {
+    "url": "https://github.com/xyflow/xyflow",
+    "ok": true,
+    "bytes": 340616
+  },
+  {
+    "url": "https://github.com/yamadashy/repomix",
+    "ok": true,
+    "bytes": 945994
+  },
+  {
+    "url": "https://github.com/yjs/y-prosemirror",
+    "ok": true,
+    "bytes": 375789
+  },
+  {
+    "url": "https://github.com/yjs/y-prosemirror#readme",
+    "ok": true,
+    "bytes": 375789
+  },
+  {
+    "url": "https://github.com/yjs/yjs",
+    "ok": true,
+    "bytes": 624307
+  },
+  {
+    "url": "https://gitlab.com/catamphetamine/country-flag-icons#readme",
+    "ok": true,
+    "bytes": 52458
+  },
+  {
+    "url": "https://gitlab.com/catamphetamine/libphonenumber-js#readme",
+    "ok": true,
+    "bytes": 53089
+  },
+  {
+    "url": "https://gltf-transform.dev/",
+    "ok": true,
+    "bytes": 43471
+  },
+  {
+    "url": "https://grid.glideapps.com",
+    "ok": true,
+    "bytes": 32149
+  },
+  {
+    "url": "https://gridjs.io",
+    "ok": true,
+    "bytes": 24474
+  },
+  {
+    "url": "https://gsap.com",
+    "ok": true,
+    "bytes": 337966
+  },
+  {
+    "url": "https://gsap.com/community/standard-license/",
+    "ok": true,
+    "bytes": 76095
+  },
+  {
+    "url": "https://gsap.com/docs/v3/Plugins/",
+    "ok": true,
+    "bytes": 71127
+  },
+  {
+    "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
+    "ok": true,
+    "bytes": 214961
+  },
+  {
+    "url": "https://gsap.com/standard-license/",
+    "ok": true,
+    "bytes": 76095
+  },
+  {
+    "url": "https://handsontable.com/",
+    "ok": true,
+    "bytes": 252987
+  },
+  {
+    "url": "https://helmet.js.org/",
+    "ok": true,
+    "bytes": 59867
+  },
+  {
+    "url": "https://heroui.com",
+    "ok": true,
+    "bytes": 626760
+  },
+  {
+    "url": "https://highlightjs.org/",
+    "ok": true,
+    "bytes": 27995
+  },
+  {
+    "url": "https://howlerjs.com",
+    "ok": true,
+    "bytes": 10329
+  },
+  {
+    "url": "https://html-validate.org",
+    "ok": true,
+    "bytes": 13019
+  },
+  {
+    "url": "https://iconify.design/",
+    "ok": true,
+    "bytes": 83787
+  },
+  {
+    "url": "https://infotact.in/",
+    "ok": true,
+    "bytes": 367560
+  },
+  {
+    "url": "https://input-otp.rodz.dev/",
+    "ok": true,
+    "bytes": 98556
+  },
+  {
+    "url": "https://jestjs.io/",
+    "ok": true,
+    "bytes": 41971
+  },
+  {
+    "url": "https://keen-slider.io",
+    "ok": true,
+    "bytes": 9976
+  },
+  {
+    "url": "https://kokonutui.com/docs",
+    "ok": true,
+    "bytes": 328651
+  },
+  {
+    "url": "https://konvajs.org/",
+    "ok": true,
+    "bytes": 33307
+  },
+  {
+    "url": "https://konvajs.org/docs/react/index.html",
+    "ok": true,
+    "bytes": 61121
+  },
+  {
+    "url": "https://leafletjs.com/",
+    "ok": true,
+    "bytes": 15199
+  },
+  {
+    "url": "https://llmstxt.org/",
+    "ok": true,
+    "bytes": 36846
+  },
+  {
+    "url": "https://lottiereact.com",
+    "ok": true,
+    "bytes": 14520
+  },
+  {
+    "url": "https://lucaong.github.io/minisearch/",
+    "ok": true,
+    "bytes": 39993
+  },
+  {
+    "url": "https://lucide.dev",
+    "ok": true,
+    "bytes": 33148
+  },
+  {
+    "url": "https://lunrjs.com",
+    "ok": true,
+    "bytes": 2583
+  },
+  {
+    "url": "https://magicui.design/docs/components",
+    "ok": true,
+    "bytes": 886953
+  },
+  {
+    "url": "https://mantine.dev",
+    "ok": true,
+    "bytes": 271705
+  },
+  {
+    "url": "https://mantine.dev/",
+    "ok": true,
+    "bytes": 271705
+  },
+  {
+    "url": "https://maplibre.org/",
+    "ok": true,
+    "bytes": 41971
+  },
+  {
+    "url": "https://marked.js.org",
+    "ok": true,
+    "bytes": 37704
+  },
+  {
+    "url": "https://michalsnik.github.io/aos/",
+    "ok": true,
+    "bytes": 10724
+  },
+  {
+    "url": "https://mobbin.com/",
+    "ok": true,
+    "bytes": 1070550
+  },
+  {
+    "url": "https://modelcontextprotocol.io",
+    "ok": true,
+    "bytes": 166320
+  },
+  {
+    "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+    "ok": true,
+    "bytes": 166320
+  },
+  {
+    "url": "https://motion-primitives.com/docs/morphing-dialog",
+    "ok": true,
+    "bytes": 373276
+  },
+  {
+    "url": "https://motion.dev/docs/react-accessibility",
+    "ok": true,
+    "bytes": 107323
+  },
+  {
+    "url": "https://mozilla.github.io/pdf.js/",
+    "ok": true,
+    "bytes": 2739
+  },
+  {
+    "url": "https://mswjs.io",
+    "ok": true,
+    "bytes": 267025
+  },
+  {
+    "url": "https://mui.com/material-ui/",
+    "ok": true,
+    "bytes": 478057
+  },
+  {
+    "url": "https://mui.com/x/react-data-grid/",
+    "ok": true,
+    "bytes": 304659
+  },
+  {
+    "url": "https://necolas.github.io/normalize.css",
+    "ok": true,
+    "bytes": 3943
+  },
+  {
+    "url": "https://nextjs.org",
+    "ok": true,
+    "bytes": 268905
+  },
+  {
+    "url": "https://number-flow.barvian.me",
+    "ok": true,
+    "bytes": 119938
+  },
+  {
+    "url": "https://openlayers.org/",
+    "ok": true,
+    "bytes": 13742
+  },
+  {
+    "url": "https://opensource.adobe.com/spectrum-web-components/components/button",
+    "ok": true,
+    "bytes": 327963
+  },
+  {
+    "url": "https://opensource.google/projects/schema-dts",
+    "ok": true,
+    "bytes": 381247
+  },
+  {
+    "url": "https://p5js.org",
+    "ok": true,
+    "bytes": 50836
+  },
+  {
+    "url": "https://panda-css.com",
+    "ok": true,
+    "bytes": 408732
+  },
+  {
+    "url": "https://phosphoricons.com",
+    "ok": true,
+    "bytes": 3926
+  },
+  {
+    "url": "https://photoswipe.com",
+    "ok": true,
+    "bytes": 45161
+  },
+  {
+    "url": "https://playwright.dev",
+    "ok": false
+  },
+  {
+    "url": "https://playwright.dev/docs/accessibility-testing",
+    "ok": false
+  },
+  {
+    "url": "https://playwright.dev/docs/aria-snapshots",
+    "ok": false
+  },
+  {
+    "url": "https://plyr.io",
+    "ok": true,
+    "bytes": 21951
+  },
+  {
+    "url": "https://polaris.shopify.com/components",
+    "ok": true,
+    "bytes": 340982
+  },
+  {
+    "url": "https://polished.js.org",
+    "ok": true,
+    "bytes": 3601
+  },
+  {
+    "url": "https://polyhaven.com/license",
+    "ok": true,
+    "bytes": 65673
+  },
+  {
+    "url": "https://popmotion.io/",
+    "ok": false
+  },
+  {
+    "url": "https://postcss.org/",
+    "ok": true,
+    "bytes": 9563
+  },
+  {
+    "url": "https://prettier.io",
+    "ok": true,
+    "bytes": 29395
+  },
+  {
+    "url": "https://quilljs.com",
+    "ok": true,
+    "bytes": 48098
+  },
+  {
+    "url": "https://r3f.docs.pmnd.rs/advanced/scaling-performance",
+    "ok": true,
+    "bytes": 1974502
+  },
+  {
+    "url": "https://radix-ui.com/primitives",
+    "ok": true,
+    "bytes": 438330
+  },
+  {
+    "url": "https://react-aria.adobe.com/",
+    "ok": true,
+    "bytes": 957569
+  },
+  {
+    "url": "https://react-chartjs-2.js.org",
+    "ok": true,
+    "bytes": 57311
+  },
+  {
+    "url": "https://react-countup.now.sh/",
+    "ok": true,
+    "bytes": 148776
+  },
+  {
+    "url": "https://react-hook-form.com",
+    "ok": true,
+    "bytes": 76764
+  },
+  {
+    "url": "https://react-leaflet.js.org",
+    "ok": true,
+    "bytes": 18947
+  },
+  {
+    "url": "https://react-resizable-panels.vercel.app/",
+    "ok": true,
+    "bytes": 1537
+  },
+  {
+    "url": "https://react-svgr.com",
+    "ok": true,
+    "bytes": 57246
+  },
+  {
+    "url": "https://react-virtualized-docs.vercel.app/",
+    "ok": true,
+    "bytes": 1279
+  },
+  {
+    "url": "https://react-window.vercel.app/",
+    "ok": true,
+    "bytes": 1231
+  },
+  {
+    "url": "https://react.dev/",
+    "ok": true,
+    "bytes": 252513
+  },
+  {
+    "url": "https://react.dev/reference/react/lazy",
+    "ok": true,
+    "bytes": 182807
+  },
+  {
+    "url": "https://reactflow.dev",
+    "ok": true,
+    "bytes": 516952
+  },
+  {
+    "url": "https://redux-toolkit.js.org",
+    "ok": true,
+    "bytes": 12957
+  },
+  {
+    "url": "https://regl-project.github.io/regl",
+    "ok": true,
+    "bytes": 23696
+  },
+  {
+    "url": "https://rollupjs.org/",
+    "ok": true,
+    "bytes": 17776
+  },
+  {
+    "url": "https://roughjs.com",
+    "ok": true,
+    "bytes": 26215
+  },
+  {
+    "url": "https://s-yadav.github.io/react-number-format/docs/intro",
+    "ok": true,
+    "bytes": 16766
+  },
+  {
+    "url": "https://sharp.pixelplumbing.com",
+    "ok": true,
+    "bytes": 53258
+  },
+  {
+    "url": "https://simpleicons.org",
+    "ok": true,
+    "bytes": 5861
+  },
+  {
+    "url": "https://sinonjs.org/",
+    "ok": true,
+    "bytes": 50305
+  },
+  {
+    "url": "https://sonner.emilkowal.ski/",
+    "ok": true,
+    "bytes": 30826
+  },
+  {
+    "url": "https://styled-components.com",
+    "ok": true,
+    "bytes": 489609
+  },
+  {
+    "url": "https://styledictionary.com",
+    "ok": true,
+    "bytes": 28594
+  },
+  {
+    "url": "https://stylelint.io",
+    "ok": true,
+    "bytes": 40371
+  },
+  {
+    "url": "https://svgo.dev",
+    "ok": true,
+    "bytes": 186924
+  },
+  {
+    "url": "https://swc.rs",
+    "ok": true,
+    "bytes": 34100
+  },
+  {
+    "url": "https://swiperjs.com",
+    "ok": true,
+    "bytes": 123007
+  },
+  {
+    "url": "https://swr.vercel.app",
+    "ok": true,
+    "bytes": 820153
+  },
+  {
+    "url": "https://tabler.io/icons",
+    "ok": true,
+    "bytes": 361539
+  },
+  {
+    "url": "https://tailwindcss.com",
+    "ok": true,
+    "bytes": 877958
+  },
+  {
+    "url": "https://tanstack.com/form",
+    "ok": true,
+    "bytes": 216621
+  },
+  {
+    "url": "https://tanstack.com/query",
+    "ok": true,
+    "bytes": 398332
+  },
+  {
+    "url": "https://tanstack.com/router",
+    "ok": true,
+    "bytes": 219716
+  },
+  {
+    "url": "https://tanstack.com/table",
+    "ok": true,
+    "bytes": 308706
+  },
+  {
+    "url": "https://tanstack.com/table/latest/docs/overview",
+    "ok": true,
+    "bytes": 316395
+  },
+  {
+    "url": "https://tanstack.com/virtual",
+    "ok": true,
+    "bytes": 216136
+  },
+  {
+    "url": "https://threejs.org/",
+    "ok": true,
+    "bytes": 69512
+  },
+  {
+    "url": "https://threejs.org/manual/en/cleanup.html",
+    "ok": false
+  },
+  {
+    "url": "https://tiptap.dev",
+    "ok": true,
+    "bytes": 528739
+  },
+  {
+    "url": "https://ui.aceternity.com/licence",
+    "ok": true,
+    "bytes": 73775
+  },
+  {
+    "url": "https://ui.shadcn.com",
+    "ok": true,
+    "bytes": 720438
+  },
+  {
+    "url": "https://ui.shadcn.com/docs/ai-elements",
+    "ok": true,
+    "bytes": 592288
+  },
+  {
+    "url": "https://ui.shadcn.com/docs/components",
+    "ok": true,
+    "bytes": 533538
+  },
+  {
+    "url": "https://unocss.dev",
+    "ok": true,
+    "bytes": 50023
+  },
+  {
+    "url": "https://unpic.pics/img/react",
+    "ok": true,
+    "bytes": 85518
+  },
+  {
+    "url": "https://unsplash.com/license",
+    "ok": true,
+    "bytes": 159499
+  },
+  {
+    "url": "https://uppy.io",
+    "ok": true,
+    "bytes": 38805
+  },
+  {
+    "url": "https://use-gesture.netlify.app",
+    "ok": true,
+    "bytes": 100208
+  },
+  {
+    "url": "https://valibot.dev",
+    "ok": true,
+    "bytes": 53701
+  },
+  {
+    "url": "https://vaul.emilkowal.ski/",
+    "ok": true,
+    "bytes": 12567
+  },
+  {
+    "url": "https://vega.github.io/vega-lite/",
+    "ok": true,
+    "bytes": 16855
+  },
+  {
+    "url": "https://videojs.org",
+    "ok": true,
+    "bytes": 163911
+  },
+  {
+    "url": "https://virtuoso.dev/",
+    "ok": true,
+    "bytes": 72745
+  },
+  {
+    "url": "https://vite.dev",
+    "ok": true,
+    "bytes": 62436
+  },
+  {
+    "url": "https://vite.dev/",
+    "ok": true,
+    "bytes": 62436
+  },
+  {
+    "url": "https://vitest.dev",
+    "ok": true,
+    "bytes": 36665
+  },
+  {
+    "url": "https://wavesurfer.xyz",
+    "ok": true,
+    "bytes": 11773
+  },
+  {
+    "url": "https://web.dev/articles/optimize-lcp",
+    "ok": true,
+    "bytes": 182351
+  },
+  {
+    "url": "https://web.dev/articles/vitals",
+    "ok": true,
+    "bytes": 145236
+  },
+  {
+    "url": "https://webdriver.io",
+    "ok": true,
+    "bytes": 79310
+  },
+  {
+    "url": "https://www.ag-grid.com/",
+    "ok": true,
+    "bytes": 218603
+  },
+  {
+    "url": "https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/js/",
+    "ok": true,
+    "bytes": 329872
+  },
+  {
+    "url": "https://www.apple.com/",
+    "ok": true,
+    "bytes": 252630
+  },
+  {
+    "url": "https://www.awwwards.com/",
+    "ok": true,
+    "bytes": 331195
+  },
+  {
+    "url": "https://www.babylonjs.com",
+    "ok": true,
+    "bytes": 79012
+  },
+  {
+    "url": "https://www.chartjs.org",
+    "ok": true,
+    "bytes": 17412
+  },
+  {
+    "url": "https://www.codrops.com/",
+    "ok": false
+  },
+  {
+    "url": "https://www.deque.com/axe/",
+    "ok": true,
+    "bytes": 421143
+  },
+  {
+    "url": "https://www.dicebear.com",
+    "ok": true,
+    "bytes": 54698
+  },
+  {
+    "url": "https://www.embla-carousel.com",
+    "ok": true,
+    "bytes": 194733
+  },
+  {
+    "url": "https://www.gov.uk/",
+    "ok": true,
+    "bytes": 85544
+  },
+  {
+    "url": "https://www.i18next.com",
+    "ok": true,
+    "bytes": 20178
+  },
+  {
+    "url": "https://www.mozilla.org/",
+    "ok": true,
+    "bytes": 48533
+  },
+  {
+    "url": "https://www.nasa.gov/",
+    "ok": true,
+    "bytes": 353835
+  },
+  {
+    "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+    "ok": true,
+    "bytes": 219831
+  },
+  {
+    "url": "https://www.nngroup.com/articles/visual-design-principles/",
+    "ok": false
+  },
+  {
+    "url": "https://www.notion.com/",
+    "ok": true,
+    "bytes": 309617
+  },
+  {
+    "url": "https://www.npmjs.com/package/@codemirror/view",
+    "ok": false
+  },
+  {
+    "url": "https://www.npmjs.com/package/@playwright/mcp",
+    "ok": false
+  },
+  {
+    "url": "https://www.npmjs.com/package/@radix-ui/react-icons",
+    "ok": false
+  },
+  {
+    "url": "https://www.papaparse.com/",
+    "ok": true,
+    "bytes": 18369
+  },
+  {
+    "url": "https://www.pexels.com/license/",
+    "ok": false
+  },
+  {
+    "url": "https://www.radix-ui.com/primitives/docs/guides/composition",
+    "ok": true,
+    "bytes": 152128
+  },
+  {
+    "url": "https://www.siteinspire.com/",
+    "ok": false
+  },
+  {
+    "url": "https://www.theguardian.com/",
+    "ok": true,
+    "bytes": 1539341
+  },
+  {
+    "url": "https://www.typescriptlang.org/",
+    "ok": true,
+    "bytes": 261925
+  },
+  {
+    "url": "https://www.w3.org/",
+    "ok": true,
+    "bytes": 50678
+  },
+  {
+    "url": "https://www.w3.org/TR/WCAG22/",
+    "ok": true,
+    "bytes": 512457
+  },
+  {
+    "url": "https://www.w3.org/WAI/ARIA/apg/",
+    "ok": true,
+    "bytes": 39383
+  },
+  {
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/",
+    "ok": true,
+    "bytes": 49240
+  },
+  {
+    "url": "https://www.w3.org/WAI/tutorials/forms/",
+    "ok": true,
+    "bytes": 43237
+  },
+  {
+    "url": "https://www.w3.org/WAI/tutorials/images/",
+    "ok": true,
+    "bytes": 43537
+  },
+  {
+    "url": "https://www.wikipedia.org/",
+    "ok": true,
+    "bytes": 122176
+  },
+  {
+    "url": "https://yet-another-react-lightbox.com",
+    "ok": true,
+    "bytes": 99885
+  },
+  {
+    "url": "https://zod.dev",
+    "ok": true,
+    "bytes": 166314
+  }
+]
