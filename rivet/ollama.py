@@ -171,7 +171,15 @@ async def chat(
     start = time.monotonic()
     data = await client.request("chat", payload, emit)
     if data.get("done_reason") == "length":
-        raise Failure("incomplete generation")
+        exc = Failure("incomplete generation")
+        prompt, output = data.get("prompt_eval_count"), data.get("eval_count")
+        if type(prompt) is int and type(output) is int:
+            exc.usage = dict(
+                prompt_tokens=prompt,
+                completion_tokens=output,
+                total_tokens=prompt + output,
+            )
+        raise exc
     msg = data.get("message")
     if (
         data.get("done") is not True

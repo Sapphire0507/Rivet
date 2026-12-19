@@ -2,6 +2,8 @@ import asyncio
 import inspect
 import itertools
 import json
+import re
+import shutil
 import time
 from collections.abc import Callable
 from typing import Any
@@ -10,10 +12,24 @@ import regex
 from pydantic import Field, ValidationError, field_validator
 
 from .config import Strict
+from .contracts import validate_project
 from .gateway import Data
-from .process import Command, normalize_args, resolve_program, run
+from .privacy import redact
+from .process import Command, command_environment, normalize_args, resolve_program, run
 from .web_search import WebSearch, web_search
 from .workspace import Denied, Root
+
+
+def validate_source(path: str, content: str) -> None:
+    if path.endswith(".py"):
+        try:
+            compile(content, path, "exec", dont_inherit=True)
+        except SyntaxError as exc:
+            raise Denied(
+                f"Python syntax error in {path} at line {exc.lineno}, column {exc.offset}: {exc.msg}. Regenerate valid Python."
+            ) from None
+        except (RecursionError, ValueError, OverflowError):
+            raise Denied("Invalid Python source") from None
 
 
 class File(Strict):
@@ -71,11 +87,14 @@ class Registry:
     def __init__(
         self, root: Root, approve: Approval, stream: Callable[[str], None] | None = None
     ):
+        self.scope = ""
+        self.objective = ""
         self.root = root
         self.approve = approve
         self.stream = stream
         self.preview_bytes: int | None = None
         self.seen: dict[str, str] = {}
+        self.masked: set[str] = set()
         self.changed: set[str] = set()
         self.checks: list[Data] = []
         self._schemas: dict[str, Data] = {}
@@ -179,11 +198,17 @@ class Registry:
 
     def read(self, path: str) -> str:
         text = self.root.read(path)
+        if redact(text, self.root.cfg) != text:
+            self.masked.add(path)
+        else:
+            self.masked.discard(path)
         if len(text.encode()) <= self.root.cfg.tools.output:
             self.seen[path] = text
         return text
 
     def write(self, path: str, content: str) -> str:
+        if path in self.masked:
+            raise Denied("Cannot replace a masked file")
         if (
             self.preview_bytes
             and len(self.seen.get(path, "").encode()) > self.preview_bytes
@@ -192,6 +217,7 @@ class Registry:
         return self._save(path, content)
 
     def _save(self, path: str, content: str) -> str:
+        validate_project(self.root, self.objective, {path: content})
         result = self.root.write(path, content, self.seen.get(path))
         self.seen[path] = content
         self.changed.add(path)
@@ -201,7 +227,9 @@ class Registry:
         text = self.seen.get(path, "")
         if text.count(old) != 1:
             raise Denied("read file first and supply unique match")
-        return self._save(path, text.replace(old, new))
+        updated = text.replace(old, new)
+        validate_source(path, updated)
+        return self._save(path, updated)
 
     def batch(self, edits: list[dict[str, str]]) -> str:
         staged: dict[str, str] = {}
@@ -223,6 +251,8 @@ class Registry:
             ):
                 raise Denied("Invalid batch content")
             staged[path] = updated
+        for path, content in staged.items():
+            validate_source(path, content)
         return self._commit(staged)
 
     def batch_write(self, files: list[dict[str, str]]) -> str:
@@ -230,6 +260,8 @@ class Registry:
         for entry in files:
             path, content = entry["path"], entry["content"]
             self.root.parts(path)
+            if path in self.masked:
+                raise Denied("Cannot replace a masked file")
             if any(
                 path == other
                 or path.startswith(other + "/")
@@ -259,6 +291,7 @@ class Registry:
         return self._commit(staged)
 
     def _commit(self, staged: dict[str, str]) -> str:
+        validate_project(self.root, self.objective, staged)
         original = {path: self.seen.get(path) for path in staged}
         previous = self.changed.copy()
         saved: list[str] = []
@@ -306,7 +339,22 @@ class Registry:
         c = Command(**kwargs)
         if self.checks:
             self.checks[-1]["stale"] = True
-        result = await run(self.root, c, self.stream)
+        result = await run(
+            self.root,
+            c,
+            self.stream,
+            isolated=bool(self.scope)
+            or self.root.cfg.security.isolation == "bubblewrap",
+        )
+        if c.verify and (
+            re.search(r"Ran 0 tests?\b", str(result["stderr"]))
+            or (
+                result["status"] == 5
+                and ("pytest" in c.args or c.program.endswith("/pytest"))
+            )
+        ):
+            result["status"] = result["status"] or 1
+            result["stderr"] = str(result["stderr"]) + " No tests discovered."
         self.seen.clear()
         if c.verify:
             self.checks.append(
@@ -321,6 +369,7 @@ class Registry:
 
     async def dispatch(self, name: str, raw: str) -> Data:
         start = time.monotonic()
+        inspected: list[str] = []
         ok = False
         invalid = name not in self.entries
         try:
@@ -328,20 +377,94 @@ class Registry:
                 raise Denied("unknown tool")
             _, permission, schema, handler = self.entries[name]
             args = schema.model_validate_json(raw).model_dump()
+            if (
+                name == "web_search"
+                and redact(args["query"], self.root.cfg) != args["query"]
+            ):
+                raise Denied("Query contains credentials")
+            isolated = (
+                bool(self.scope) or self.root.cfg.security.isolation == "bubblewrap"
+            )
+            if self.scope and permission in {"modify", "destructive"}:
+                for entry in args.get("files", args.get("edits", [args])):
+                    for key in ("path", "destination"):
+                        if key in entry:
+                            self.root.parts(entry[key])
+                            if not entry[key].startswith(self.scope + "/"):
+                                raise Denied(
+                                    "Outside permitted directory " + self.scope + "/"
+                                )
+            if name == "mcp_request" and args["server"] in self.root.cfg.mcp:
+                config = self.root.cfg.mcp[args["server"]]
+                if not config.enabled:
+                    raise Denied("Disabled MCP server")
+            if self.scope and name == "git_inspect":
+                raise Denied("Git inspection unavailable in restricted mode")
+            if name == "mcp_request" and redact(raw, self.root.cfg) != raw:
+                raise Denied("Never send credentials to external tools")
+            if self.scope and name == "delegate":
+                raise Denied("Use read-only parallel_review for scoped tasks")
             if name == "run_command":
+                if self.scope:
+                    if args["cwd"] == ".":
+                        args["cwd"] = self.scope
+                    elif args["cwd"] != self.scope and not args["cwd"].startswith(
+                        self.scope + "/"
+                    ):
+                        raise Denied("Command must stay in " + self.scope)
+                if isolated and args["program"] in ("python", "python3"):
+                    args["program"] = "/usr/bin/python3"
                 try:
                     args["args"] = normalize_args(args["program"], args["args"])
                 except ValueError:
                     raise Denied(
                         'Invalid mkdir arguments. Use program=mkdir and args=["-p","dir"] without shell operators.'
                     ) from None
-                args["program"] = resolve_program(args["program"])
+                args["program"] = (
+                    resolve_program(args["program"])
+                    if not isolated
+                    else args["program"]
+                )
+                if "/" not in args["program"] and not shutil.which(
+                    args["program"],
+                    path="/usr/bin:/bin" if isolated else command_environment()["PATH"],
+                ):
+                    raise Denied(
+                        "Executable missing: "
+                        + args["program"]
+                        + ". Inspect available runtimes or choose another runner."
+                    )
+            if name in {"write_file", "batch_write"}:
+                for entry in args.get("files", [args]):
+                    self.root.parts(entry["path"])
+                    if len(entry["content"].encode()) > self.root.cfg.tools.file_bytes:
+                        raise Denied("file too large")
+                    validate_source(entry["path"], entry["content"])
+                validate_project(
+                    self.root,
+                    self.objective,
+                    {
+                        item["path"]: item["content"]
+                        for item in args.get("files", [args])
+                    },
+                )
             if permission != "read":
                 policy = getattr(self.root.cfg.security, permission)
-                if permission == "command" and self.root.cfg.security.network == "deny":
+                if (
+                    permission == "command"
+                    and self.root.cfg.security.network == "deny"
+                    and not isolated
+                ):
                     policy = "deny"
                 if policy == "deny" or (
-                    policy != "allow" and not self.approve(permission, name, args)
+                    policy != "allow"
+                    and not self.approve(
+                        permission,
+                        name,
+                        dict(args, isolation="bubblewrap" if isolated else "host")
+                        if name == "run_command"
+                        else args,
+                    )
                 ):
                     raise Denied("rejected")
             if inspect.iscoroutinefunction(handler):
@@ -353,6 +476,23 @@ class Registry:
                 except asyncio.CancelledError:
                     await task
                     raise
+            if self.objective and name in {
+                "write_file",
+                "edit_file",
+                "batch_write",
+                "batch_edit",
+            }:
+                paths = [
+                    item["path"]
+                    for item in args.get("files", args.get("edits", [args]))
+                ]
+                for path in paths:
+                    if self.root.read(path) != self.seen.get(path):
+                        raise Denied(
+                            "Concurrent change detected after write. Read current file: "
+                            + path
+                        )
+                    inspected.append(path)
             ok = name != "run_command" or (
                 value["status"] == 0 and not value["timeout"]
             )
@@ -371,9 +511,10 @@ class Registry:
         except (OSError, ValueError, regex.error, OverflowError) as e:
             result = type(e).__name__
         limit = self.root.cfg.tools.output
-        data = result.encode()
+        data = redact(result, self.root.cfg).encode()
         return dict(
             ok=ok,
+            inspected=inspected,
             invalid=invalid,
             output=data[:limit].decode(errors="ignore"),
             truncated=len(data) > limit,

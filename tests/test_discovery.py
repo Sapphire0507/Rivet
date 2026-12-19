@@ -267,3 +267,86 @@ async def test_gemini_key_with_local_models(
 def isolate_desktop(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("rivet.credentials.restore", lambda _: None)
     monkeypatch.setattr("rivet.credentials.persist", lambda *_: "test")
+
+
+async def test_freeai_catalog_and_completion(monkeypatch):
+    import json
+
+    from rivet.discovery import validate_key
+
+    cfg = load(Path(__file__).parents[1] / "rivet/default.toml")
+    monkeypatch.delenv("FREEAI_API_KEY", raising=False)
+    original = Gateway.client
+
+    def handler(req):
+        assert req.headers["Authorization"] == "Bearer fixture-freeai"
+        if str(req.url) == "https://www.freeai.com/api/v1/models":
+            return httpx.Response(
+                200,
+                json={
+                    "data": [
+                        dict(id="auto/coding:free", free=True, context_length=8192),
+                        dict(id="org/coder", free=True),
+                        dict(id="paid:free", free=False),
+                        dict(id="unknown"),
+                    ]
+                },
+            )
+        assert str(req.url) == "https://www.freeai.com/api/v1/chat/completions"
+        body = json.loads(req.content)
+        assert body["model"] == "auto/coding:free" and body["tools"]
+        return httpx.Response(
+            200,
+            json=dict(
+                model="actual/coder",
+                choices=[
+                    dict(
+                        finish_reason="tool_calls",
+                        message=dict(
+                            role="assistant",
+                            content=None,
+                            tool_calls=[
+                                dict(
+                                    id="1",
+                                    type="function",
+                                    function=dict(name="list_files", arguments="{}"),
+                                )
+                            ],
+                        ),
+                    )
+                ],
+            ),
+        )
+
+    def mock_client(self):
+        self.transport = httpx.MockTransport(handler)
+        return original(self)
+
+    monkeypatch.setattr(Gateway, "client", mock_client)
+
+    def provider(alias):
+        model = cfg.models[alias]
+        return Gateway(cfg.providers[model.provider], model)
+
+    rows = await validate_key(cfg, "freeai", provider, "fixture-freeai")
+    await availability(
+        cfg,
+        provider,
+        verified={name: rows if name == "freeai" else {} for name in cfg.providers},
+    )
+    assert set(cfg.visible()) == {"fa-coding", "coder"}
+    client = provider(cfg.resolve("fa-coding"))
+    assert client.model.context == 8192
+    reply = await client.chat(
+        [dict(role="user", content="List files")],
+        [
+            dict(
+                type="function",
+                function=dict(name="list_files", parameters={"type": "object"}),
+            )
+        ],
+    )
+    assert (
+        reply.metadata["model"] == "actual/coder"
+        and reply.calls[0]["function"]["name"] == "list_files"
+    )

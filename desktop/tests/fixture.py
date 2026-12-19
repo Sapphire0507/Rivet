@@ -44,6 +44,13 @@ class Ollama(BaseHTTPRequestHandler):
                     {"path": "sample/README.md", "action": "Write usage examples"},
                 ],
             }
+        elif "files" in props and "sample/main.py" in str(data):
+            result = {
+                "files": [
+                    {"path": "sample/main.py", "content": "print(42)"},
+                    {"path": "sample/README.md", "content": "hello"},
+                ]
+            }
         elif "files" in props:
             result = {
                 "files": [

@@ -1,6 +1,16 @@
 # Decisions and roadmap
 
-Target Python 3.12+ on Linux. Use asyncio, HTTPX for streaming transport, Pydantic for strict input boundaries, argparse for the CLI and SQLite for durable checkpoints. Keep provider data out of execution policy. The gateway shares transport and retry handling across OpenAI-compatible endpoints and native Ollama. Native Ollama constrains one action per generation with JSON Schema. The local creation helper narrows explicit file requests one path at a time. All proposed actions still pass through Registry validation and approval. Explicit profile selection avoids fallback surprises.
+See the [19 December runtime update](improvements/RUNTIME_UPDATE.md) for the latest scheduling, command isolation, local MCP, memory and verification behavior. Earlier release notes below describe the initial preview.
+
+Target Python 3.12+ on Linux. Use asyncio, HTTPX for streaming transport, Pydantic for strict input boundaries, argparse for the CLI and SQLite for durable checkpoints. Keep provider data out of execution policy. The gateway shares transport and retry handling across OpenAI-compatible endpoints and native Ollama. Native Ollama constrains one action per generation with JSON Schema. The local creation helper narrows explicit file requests in output-budgeted groups. All proposed actions still pass through Registry validation and approval. Explicit profile selection avoids fallback surprises.
+
+## Runtime control and evidence
+
+CLI and desktop agent mode enter Runtime through the same workspace policy. The Linux directory lease serializes cooperating runs. State contains a Work record per objective. The agent projects relevant schemas through Exposure, executes through Registry and records observed operation numbers, failure categories and next actions. A proposal may cite observations but cannot set verification status. The latest applicable command outcome and unresolved requirements govern assessment. Ask mode bypasses this action loop.
+
+Store saves the record with the transcript in SQLite. A pending operation is checkpointed before dispatch. Check the actual files after interruption. Questions suspend the objective until a user message arrives. Compaction retains prior user requirements or raises a budget error. Separate tables store workspace notes and comparison results. The desktop requests these on demand. See [trust boundaries](improvements/SECURITY.md) and [remaining work](improvements/IMPLEMENTATION_REPORT.md).
+
+## Original build sequence
 
 Build in dependency order. Gate changes with Ruff, mypy, pytest and mock HTTP, then test installed endpoints separately. Keep typed modules small, inject approval and provider interfaces, use temporary workspaces for tests and never log message bodies.
 

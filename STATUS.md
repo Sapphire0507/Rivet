@@ -1,6 +1,12 @@
 # Rivet development status · 18 December 2026
 
-Current phase 8, development preview 0.1.0.dev0. No Git repository was present. No commit or reset performed.
+See the [19 December runtime update](docs/improvements/RUNTIME_UPDATE.md) for the latest scheduling, command isolation, local MCP, memory and verification behavior. Earlier release notes below describe the initial preview.
+
+See the [harness implementation report](docs/improvements/IMPLEMENTATION_REPORT.md) for the current preview, measured results and remaining work.
+
+## Historical baseline
+
+Phase 8, development preview 0.1.0.dev0. No Git repository was present. No commit or reset performed.
 
 | Phase | Evidence |
 | --- | --- |

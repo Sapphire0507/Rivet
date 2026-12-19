@@ -33,6 +33,13 @@ class Creation:
             return cls()
         pattern = r"(?:^create\s+(?:(?:a |new |file |called |named )*)|\bthen\s+(?:create\s+)?|^\s*(?:[-*]|\d+[.)])\s+)[`'\"]?([\w-]+(?:/[\w-]+)*(?:\.[a-z0-9_-]+)+)(?=[\s`\x27\x22,;:]|\.$|$)"
         paths = re.findall(pattern, request, re.I | re.M)
+        # Restrict conjunction parsing to an explicit leading filename list.
+        listing = re.match(
+            r"(?i)^create (?:the )?(?:files? )?((?:[\w/-]+\.\w+)(?:(?:,\s*(?:and )?| and )[\w/-]+\.\w+)+)",
+            request,
+        )
+        if listing:
+            paths = list(dict.fromkeys(re.findall(r"[\w/-]+\.\w+", listing[1]) + paths))
         parent = re.match(
             r"create (?:a )?(?:folder|directory) (?:called |named )?[`'\"]?([\w-]+)\b",
             request,
@@ -114,6 +121,19 @@ class Creation:
         ):
             return "Expected nonempty content for " + path
         if path.endswith(".py"):
+            if data["content"].lstrip().startswith("```"):
+                return (
+                    "Expected a single complete Python module for "
+                    + path
+                    + ". Received incomplete or ambiguous Markdown. Return only the requested source."
+                )
+            header = re.fullmatch(
+                r"#\s*(?:file:\s*)?([\w./-]+\.py)",
+                data["content"].lstrip().splitlines()[0].strip(),
+                re.I,
+            )
+            if header and header[1] not in (path, PurePosixPath(path).name):
+                return f"Wrong module {header[1]}. Generate only {path}."
             try:
                 tree = ast.parse(data["content"], filename=path)
                 if module := self.test_module():
@@ -163,7 +183,7 @@ class Creation:
                             "Define test methods on unittest.TestCase, with assertions."
                         )
             except SyntaxError as e:
-                return f"Python syntax error at line {e.lineno}: {e.msg}. Regenerate valid Python."
+                return f"Python syntax error in {path} at line {e.lineno}, column {e.offset}: {e.msg}. Regenerate valid Python."
             except (RecursionError, ValueError):
                 return "Invalid Python source."
         return ""
@@ -213,11 +233,231 @@ class Creation:
             }
         ]
 
-    def observe(self, result: Data) -> None:
+    def observe(self, result: Data, repairs: int = 4) -> None:
         if result["ok"]:
             self.completed.append(self.paths.pop(0))
             self.attempts = 0
         else:
             self.attempts += 1
-            if result["output"] == "rejected" or self.attempts >= 2:
+            if result["output"] == "rejected" or self.attempts > repairs:
                 raise Failure("File creation stopped: " + result["output"][:100])
+
+
+def repair_python_draft(source: str) -> str:
+    """Fix only compiler-located JSON escaping artifacts. All edits succeed together."""
+    if len(source) > 100_000:
+        return source
+    candidate = source
+    # Only unwrap a single complete Python block, never prose or unfinished output.
+    lines = source.strip().splitlines(keepends=True)
+    if (
+        len(lines) >= 3
+        and lines[0].strip().lower() in {"```python", "```py", "```"}
+        and lines[-1].strip() == "```"
+        and not any(line.strip().startswith("```") for line in lines[1:-1])
+    ):
+        candidate = "".join(lines[1:-1])
+        if not candidate.strip():
+            return source
+    for _ in range(4):
+        try:
+            compile(candidate, "<draft>", "exec", dont_inherit=True)
+            return candidate
+        except SyntaxError as exc:
+            line = exc.lineno
+            if not line or line < 1:
+                return source
+            lines = candidate.splitlines(keepends=True)
+            if exc.msg == "unmatched '}'" and exc.offset and line <= len(lines):
+                index = sum(map(len, lines[: line - 1])) + exc.offset - 1
+                if candidate[index:].rstrip() != "}":
+                    return source
+                candidate = candidate[:index] + candidate[index + 1 :]
+            elif (
+                "unterminated" in exc.msg
+                and "string literal" in exc.msg
+                and line < len(lines)
+                and re.fullmatch(r"""['"]\s*[\])},]*\s*""", lines[line])
+            ):
+                before = lines[line - 1].rstrip("\r\n")
+                if before.endswith("\\"):
+                    return source
+                lines[line - 1] = before + "\\n"
+                candidate = "".join(lines)
+            else:
+                return source
+        except (ValueError, RecursionError, OverflowError):
+            return source
+    return source
+
+
+def labeled_module(source: str, path: str) -> str:
+    """Extract a unique, explicitly named block without accepting sibling paths."""
+    if not source.lstrip().startswith("```") or len(source) > 100_000:
+        return source
+    lines = source.strip().splitlines(keepends=True)
+    fences = [i for i, line in enumerate(lines) if line.strip().startswith("```")]
+    if (
+        len(fences) == 2
+        and fences[0] == 0
+        and lines[0].strip().lower() in {"```", "```py", "```python"}
+        and lines[fences[1]].strip() == "```"
+    ):
+        inner = "".join(lines[1 : fences[1]])
+        if inner.strip() and not re.fullmatch(
+            r"#\s*(?:file:\s*)?[\w./-]+\.py", lines[1].strip(), re.I
+        ):
+            return inner
+    blocks = []
+    current = None
+    label = re.compile(r"^#\s*(?:file:\s*)?([\w./-]+\.py)\s*$", re.I)
+    for line in source.splitlines(keepends=True):
+        if current is None:
+            if line.strip().startswith("```"):
+                current = [line]
+        elif line.strip() == "```":
+            if len(current) > 1 and current[0].strip().lower() in (
+                "```python",
+                "```py",
+                "```",
+            ):
+                found = label.fullmatch(current[1].strip())
+                if found and found[1] in (path, PurePosixPath(path).name):
+                    blocks.append("".join(current[1:]))
+            current = None
+        else:
+            current.append(line)
+    if current is None and len(blocks) == 1:
+        return blocks[0]
+    return source
+
+
+def bind_test_imports(source: str, path: str, completed: list[str]) -> str:
+    """Only bind missing module references to siblings created by this plan."""
+    target = PurePosixPath(path)
+    if not target.name.startswith("test_") or not completed:
+        return source
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError, RecursionError):
+        return source
+    siblings = {
+        p.stem
+        for p in map(PurePosixPath, completed)
+        if p.parent == target.parent and p.suffix == ".py" and p.stem.isidentifier()
+    }
+    used = set()
+    bound = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+            used.add(node.value.id)
+        elif isinstance(node, ast.alias):
+            bound.add(node.asname or node.name.split(".")[0])
+        elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+            bound.add(node.id)
+        elif isinstance(node, ast.arg):
+            bound.add(node.arg)
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            bound.add(node.name)
+    missing = sorted((used & siblings) - bound)
+    if not missing:
+        return source
+    # Retain the header, docstring and __future__ imports in their original positions.
+    index = tree.body[0].lineno - 1
+    for i, stmt in enumerate(tree.body):
+        if (isinstance(stmt, ast.ImportFrom) and stmt.module == "__future__") or (
+            not i
+            and isinstance(stmt, ast.Expr)
+            and isinstance(stmt.value, ast.Constant)
+            and isinstance(stmt.value.value, str)
+        ):
+            index = stmt.end_lineno or stmt.lineno
+        else:
+            break
+    lines = source.splitlines(keepends=True)
+    lines[index:index] = ["import " + name + "\n" for name in missing]
+    return "".join(lines)
+
+
+def prepare_draft(
+    function: Data,
+    expected: list[str],
+    allow_prefix: bool,
+    completed: list[str] | None = None,
+) -> tuple[int, list[str]]:
+    """Accept only an ordered prefix of implicit file groups. Keep all normal validation and consent."""
+    count = len(expected)
+    try:
+        args = json.loads(function["arguments"])
+    except (ValueError, RecursionError):
+        return count, []
+    if not isinstance(args, dict):
+        return count, []
+    files = args.get("files") if function["name"] == "batch_write" else [args]
+    if (
+        not isinstance(files, list)
+        or not 1 <= len(files) <= count
+        or (len(files) != count and not allow_prefix)
+    ):
+        return count, []
+    if not all(
+        isinstance(f, dict)
+        and f.get("path") == path
+        and isinstance(f.get("content"), str)
+        for f, path in zip(files, expected, strict=False)
+    ):
+        return count, []
+    repaired = []
+    for item in files:
+        path = item["path"]
+        if path.endswith(".py"):
+            fixed = repair_python_draft(labeled_module(item["content"], path))
+            fixed = bind_test_imports(fixed, path, completed or [])
+            if fixed != item["content"]:
+                repaired.append(path)
+                item["content"] = fixed
+    if repaired:
+        function["arguments"] = json.dumps(args, ensure_ascii=False)
+    return len(files), repaired
+
+
+def recover_fenced_test(
+    messages: list[Data], events: list[Data], objective: str, path: str
+) -> str | None:
+    """Find the first test draft rejected for its wrapper in this objective only."""
+    if not PurePosixPath(path).name.startswith("test_") or not path.endswith(".py"):
+        return None
+    operations = {
+        e["operation"]
+        for e in events
+        if e.get("objective_id") == objective
+        and e.get("tool") == "write_file"
+        and e.get("invalid")
+        and "operation" in e
+    }
+    for prior, msg in zip(messages, messages[1:], strict=False):
+        if msg.get("role") != "tool" or len(prior.get("tool_calls", [])) != 1:
+            continue
+        call = prior["tool_calls"][0]
+        if (
+            call.get("id") != msg.get("tool_call_id")
+            or call["function"]["name"] != "write_file"
+        ):
+            continue
+        try:
+            result = json.loads(msg["content"])
+            args = json.loads(call["function"]["arguments"])
+            if result.get("operation") not in operations or not result[
+                "output"
+            ].startswith("Expected a single complete Python module for "):
+                continue
+            if (
+                args.get("path") == path
+                and isinstance(args.get("content"), str)
+                and "[redacted]" not in args["content"]
+            ):
+                if labeled_module(args["content"], path) != args["content"]:
+                    return args["content"]
+        except (ValueError, KeyError, AttributeError, TypeError, RecursionError):
+            continue
+    return None

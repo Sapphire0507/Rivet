@@ -1,4 +1,5 @@
 import os
+import tempfile
 import tomllib
 from pathlib import Path
 from typing import Literal, Self
@@ -46,6 +47,7 @@ class Endpoint(Strict):
 class Profile(Strict):
     provider: str = "local"
     model_id: str
+    bytes_per_token: float = Field(default=3, ge=1, le=5)
     history_result_bytes: int = Field(default=2048, ge=64)
     tools: bool = True
     tool_exposure: Literal["adaptive", "full"] = "adaptive"
@@ -74,6 +76,10 @@ class Agent(Strict):
     iterations: PositiveInt = 30
     depth: int = Field(default=2, ge=0, le=5)
     calls: PositiveInt = 60
+    repair_attempts: int = Field(default=4, ge=1, le=10)
+    repeat_limit: int = Field(default=4, ge=2, le=12)
+    workers: int = Field(default=2, ge=1, le=4)
+    auto_batch: bool = True
 
 
 class Limits(Strict):
@@ -83,7 +89,18 @@ class Limits(Strict):
     results: PositiveInt = 100
 
 
+class Server(Strict):
+    script: str
+    enabled: bool = False
+    tools: list[str] = []
+    resources: list[str] = []
+    auth_env: str | None = Field(default=None, pattern=r"^RIVET_MCP_[A-Z0-9_]+$")
+
+
 class Policy(Strict):
+    isolation: Literal["host", "bubblewrap"] = "host"
+    external: Literal["ask", "deny"] = "ask"
+    memory: Literal["ask", "deny"] = "ask"
     modify: Literal["ask", "deny", "allow"] = "ask"
     command: Literal["ask", "deny"] = "ask"
     destructive: Literal["ask", "deny"] = "ask"
@@ -122,6 +139,7 @@ class Settings(Strict):
     workspace: Workspace = Workspace()
     session: Session = Session()
     logging: Logging = Logging()
+    mcp: dict[str, Server] = {}
     routing: dict[str, str] = {}
 
     @model_validator(mode="after")
@@ -136,8 +154,30 @@ class Settings(Strict):
 HOME = Path(os.getenv("XDG_CONFIG_HOME") or Path.home() / ".config") / "rivet"
 
 
+class Preferences(Strict):
+    servers: dict[str, Server] = {}
+    isolate: bool = False
+    workers: int = Field(default=2, ge=1, le=4)
+
+    def apply(self, cfg: Settings) -> None:
+        cfg.mcp.update(self.servers)
+        cfg.agent.workers = self.workers
+        if self.isolate:
+            cfg.security.isolation = "bubblewrap"
+
+    def save(self) -> None:
+        HOME.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=HOME, delete=False) as f:
+            f.write(self.model_dump_json().encode())
+        os.replace(f.name, HOME / "runtime.json")
+
+
 def load(path: Path | None = None) -> Settings:
+    preferences = path is None
     path = path or HOME / "config.toml"
     if path == HOME / "config.toml" and not path.exists():
         path = Path(__file__).with_name("default.toml")
-    return Settings.model_validate(tomllib.loads(path.read_text()))
+    cfg = Settings.model_validate(tomllib.loads(path.read_text()))
+    if preferences and (HOME / "runtime.json").exists():
+        Preferences.model_validate_json((HOME / "runtime.json").read_text()).apply(cfg)
+    return cfg

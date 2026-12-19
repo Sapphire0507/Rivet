@@ -1,5 +1,25 @@
 # Rivet
 
+See the [19 December runtime update](docs/improvements/RUNTIME_UPDATE.md) for the latest scheduling, command isolation, local MCP, memory and verification behavior. Earlier release notes below describe the initial preview.
+
+## Try the harness update
+
+Read the [implementation report](docs/improvements/IMPLEMENTATION_REPORT.md) and [host execution precautions](docs/improvements/SECURITY.md). After installing the Python package, start Ollama with qwen3:0.6b available and run `rivet --model smoke` in a disposable directory. Try “Create a.txt containing only alpha then b.txt containing only beta.” Inspect both files. Eligible adaptive local tasks use automatic batching. Set `auto_batch = false` in the existing `[agent]` section to compare single writes. The default `repair_attempts = 4` bounds corrections alongside call and iteration limits.
+
+Run `python -m rivet.ablation --profile smoke --repeat 2` for JSON lines. Desktop saves its own comparisons under **Usage → Harness comparison**. Use **Settings → Inspect runtime** to review notes, schemas, skills and the project map. Add guidance at `skills/debug/SKILL.md` inside your project and request the debug skill. It supplies text only. In agent mode, reply to a clarification in the same session.
+
+For a fresh Linux installation, extract `desktop/dist-linux/Rivet-linux-x86_64.tar.gz` and run `sh rivet/install.sh` from the extraction directory. The installer refuses an existing installation. For development use the checkout commands below.
+
+## Connect FreeAI
+
+Open **Settings → freeai → Connect**. Paste the token only in the password field. Saving to the desktop wallet is optional. In the CLI, use `/key freeai` for wallet storage or `/key-session freeai` for one session. The environment variable is `FREEAI_API_KEY`. When using your own configuration, copy the `[providers.freeai]` section from rivet/default.toml.
+
+Use `/models` to see the current catalog. If available, select `/model fa-coding` for the coding route. The picker accepts models marked free and IDs ending in `:free` when the flag is absent. Explicit negative flags are respected. FreeAI may route requests to another model. Agent events record the reported model when provided. This hosted provider receives the selected chat and tool context. See the [FreeAI API reference](https://www.freeai.com/docs).
+
+## Local Python drafting
+
+Newly detected Ollama coder profiles start with a 6,144 token context and 1,536 output tokens. Scoped retries may request plain source for a fixed Python path. A single complete Markdown wrapper can be removed when the resulting Python compiles. Approval, path, syntax and project checks still apply. Compiling successfully does not prove the application works.
+
 ## Open Rivet Desktop
 
 Run `.venv/bin/rivet desktop` from this checkout. Desktop shares the Python runtime and session database with the CLI. In Settings, **Use saved key** reads the selected provider’s credential. **Save in desktop wallet** is optional. Either action can open a system wallet prompt.

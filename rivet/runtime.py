@@ -1,9 +1,14 @@
 import asyncio
+import fcntl
 from collections.abc import Callable
 from typing import Literal
 
+from pydantic import Field
+
+from . import knowledge, mcp, scheduler
 from .agent import Agent, State
 from .config import Strict
+from .control import Decision, Finding, record_decision, record_hypothesis
 from .gateway import Data, Failure, Provider
 from .memory import Store
 from .project import install
@@ -13,6 +18,21 @@ from .tools import Approval, Registry
 class Delegation(Strict):
     role: Literal["planner", "coder", "reviewer", "tester", "debugger"]
     task: str
+
+
+class Note(Strict):
+    kind: Literal["project", "semantic", "episodic", "procedural"]
+    body: str = Field(max_length=1200)
+
+    confidence: float = Field(default=0.5, ge=0, le=1)
+    days: int = Field(default=0, ge=0, le=3650)
+
+
+class Revision(Strict):
+    note: int
+    revision: int
+    body: str = Field(max_length=1200)
+    valid: bool = True
 
 
 class Retrieval(Strict):
@@ -36,14 +56,65 @@ class Runtime:
         self.lock = asyncio.Lock()
 
     async def run(self, state: State) -> str:
+        if state.coordinator:
+            raise Failure(
+                "Read-only review finished. Continue in the coordinator session."
+            )
         async with self.lock:
-            return await self._run(state, "coder", 0, state)
+            with self.store.root.directory() as fd:
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    raise Failure(
+                        "Workspace already running another Rivet task"
+                    ) from None
+                try:
+                    return await self._run(state, "coder", 0, state)
+                finally:
+                    fcntl.flock(fd, fcntl.LOCK_UN)
 
-    async def _run(self, s: State, role: str, depth: int, parent: State) -> str:
+    def registry(self, s: State, depth: int, parent: State) -> Registry:
         root = self.store.root
         cfg = root.cfg
-        reg = Registry(root, self.approve, self.stream)
+
+        def consent(level: str, name: str, args: Data) -> bool:
+            allowed = self.approve(level, name, args)
+            s.work.decision = "allowed" if allowed else "denied"
+            return allowed
+
+        reg = Registry(root, consent, self.stream)
         install(reg)
+        knowledge.install(reg)
+        reg.add(
+            "record_hypothesis",
+            "Track a possible cause and next check. Cite operation numbers.",
+            "read",
+            Finding,
+            lambda **kw: record_hypothesis(s, **kw),
+        )
+        reg.add(
+            "record_decision",
+            "Record a proposal or assumption with observed operation numbers.",
+            "read",
+            Decision,
+            lambda **kw: record_decision(s, **kw),
+        )
+        reg.add(
+            "save_memory",
+            "Save an unverified workspace note. Never store credentials.",
+            "memory",
+            Note,
+            lambda kind, body, confidence, days: self.store.remember(
+                kind, body, "agent:" + s.id, confidence, days
+            ),
+        )
+        reg.add(
+            "search_memory",
+            "Search unverified workspace notes",
+            "read",
+            Retrieval,
+            self.store.notes,
+        )
         reg.add(
             "retrieve",
             "Rank relevant file paths by indexed words",
@@ -86,7 +157,16 @@ class Runtime:
                 reg.changed.update(child.changed)
                 reg.seen.clear()
 
+        reg.add(
+            "revise_memory",
+            "Correct or invalidate a note using its current revision",
+            "memory",
+            Revision,
+            lambda **kw: self.store.revise(source="agent:" + s.id, **kw),
+        )
+        mcp.install(reg)
         if depth < cfg.agent.depth:
+            scheduler.install(self, s, reg)
             reg.add(
                 "delegate",
                 "Assign a bounded subtask to a specialist",
@@ -94,8 +174,25 @@ class Runtime:
                 Delegation,
                 delegate,
             )
-        self.report({"session": s.id, "role": role, "model": s.model, "depth": depth})
+        return reg
+
+    async def _run(self, s: State, role: str, depth: int, parent: State) -> str:
+        reg = self.registry(s, depth, parent)
+        self.report(
+            {
+                "session": s.id,
+                "role": role,
+                "model": s.model,
+                "depth": depth,
+                "root_agent": parent.id,
+            }
+        )
         agent = Agent(
             s, self.provider(s.model), reg, self.store.save, self.report, role
         )
+        experience = self.store.experience(s.model)
+        if experience["prefer_single"]:
+            agent.cfg = reg.root.cfg.model_copy(deep=True)
+            agent.cfg.agent.auto_batch = False
+            agent.event(adaptation="prefer single writes", **experience)
         return await agent.run()

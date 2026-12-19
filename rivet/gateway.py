@@ -8,13 +8,14 @@ from typing import Any, Protocol
 
 import httpx
 
-from .config import Endpoint, Profile
+from .config import Endpoint, Profile, Settings
+from .privacy import clean_record
 
 type Data = dict[str, Any]
 
 
 class Failure(Exception):
-    pass
+    usage: Data | None = None
 
 
 class ServiceUnavailable(Failure):
@@ -71,6 +72,7 @@ class Gateway:
         self.endpoint = endpoint
         self.model = model
         self.transport = transport
+        self.settings: Settings | None = None
 
     @property
     def reasoning_control(self) -> str | None:
@@ -202,6 +204,8 @@ class Gateway:
         emit: Callable[[str], None] | None = None,
     ) -> Reply:
         m = self.model
+        if self.settings is not None:
+            messages = clean_record(messages, self.settings)
         if self.endpoint.type == "ollama":
             from .ollama import chat
 

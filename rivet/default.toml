@@ -12,6 +12,9 @@ base_url="https://generativelanguage.googleapis.com/v1beta/openai"
 api_key_env="GEMINI_API_KEY"
 rate_retries=3
 rate_wait_seconds=120
+[providers.freeai]
+base_url="https://www.freeai.com/api/v1"
+api_key_env="FREEAI_API_KEY"
 [providers.groq]
 base_url="https://api.groq.com/openai/v1"
 api_key_env="GROQ_API_KEY"

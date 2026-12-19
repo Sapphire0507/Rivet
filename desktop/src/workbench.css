@@ -1535,3 +1535,40 @@ button.send:active:not(:disabled) {
 .running {
   flex-wrap: wrap;
 }
+.resources {
+  overflow-wrap: anywhere;
+}
+.resources details {
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.resources summary {
+  font-family: var(--mono);
+  cursor: pointer;
+}
+.resources summary small {
+  color: var(--good);
+  float: right;
+}
+.resources pre,
+.budget pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12px/1.6 var(--mono);
+  max-height: 250px;
+  overflow: auto;
+}
+.resources input,
+.trace input {
+  width: 100%;
+  margin: 10px 0;
+}
+.trace .budget summary {
+  display: block;
+  color: var(--sky);
+  cursor: pointer;
+}
+.trace .budget p {
+  font: 12px/1.65 var(--mono);
+  overflow-wrap: anywhere;
+}

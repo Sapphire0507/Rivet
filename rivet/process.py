@@ -9,7 +9,7 @@ from pathlib import Path
 from pydantic import PositiveInt
 
 from .config import Strict
-from .workspace import Root
+from .workspace import Denied, Root
 
 
 class Command(Strict):
@@ -58,23 +58,80 @@ def command_environment() -> dict[str, str]:
 def resolve_program(program: str) -> str:
     if "/" in program:
         return program
-    return shutil.which(program, path=command_environment()["PATH"]) or program
+    path = command_environment()["PATH"]
+    return (
+        shutil.which(program, path=path)
+        or (shutil.which("python3", path=path) if program == "python" else None)
+        or program
+    )
+
+
+def sandbox() -> list[str]:
+    if not os.access("/usr/bin/bwrap", os.X_OK):
+        raise Denied("Bubblewrap unavailable. Refusing host fallback.")
+    return [
+        "/usr/bin/bwrap",
+        "--unshare-all",
+        "--die-with-parent",
+        "--new-session",
+        "--cap-drop",
+        "ALL",
+        "--ro-bind",
+        "/usr",
+        "/usr",
+        "--symlink",
+        "usr/bin",
+        "/bin",
+        "--symlink",
+        "usr/lib",
+        "/lib",
+        "--symlink",
+        "usr/lib64",
+        "/lib64",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--clearenv",
+        "--setenv",
+        "PATH",
+        "/usr/bin:/bin",
+        "--setenv",
+        "HOME",
+        "/tmp",
+        "--setenv",
+        "PYTHONDONTWRITEBYTECODE",
+        "1",
+    ]
 
 
 async def run(
-    root: Root, c: Command, stream: Callable[[str], None] | None = None
+    root: Root,
+    c: Command,
+    stream: Callable[[str], None] | None = None,
+    *,
+    isolated: bool = False,
 ) -> dict[str, object]:
+    isolated = isolated or root.cfg.security.isolation == "bubblewrap"
     limits = root.cfg.tools
     if set(c.env) - {"LANG", "TERM", "TZ"}:
         raise ValueError("restricted environment")
     env = command_environment()
     env.update({k: os.environ[k] for k in c.env if k in os.environ})
     with root.directory(c.cwd) as fd:
+        prefix = (
+            sandbox() + ["--bind", ".", "/work", "--chdir", "/work", "--"]
+            if isolated
+            else []
+        )
         proc = await asyncio.create_subprocess_exec(
+            *prefix,
             c.program,
             *c.args,
             cwd=f"/proc/self/fd/{fd}",
-            pass_fds=(fd,),
+            close_fds=True,
             env=env,
             stdin=asyncio.subprocess.DEVNULL,
             stdout=asyncio.subprocess.PIPE,

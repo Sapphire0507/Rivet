@@ -22,6 +22,9 @@ export type Summary = {
 };
 export type Model = {
   alias: string;
+  tools: boolean;
+  streaming: boolean;
+  structured: boolean;
   reasoning: "toggle" | "effort" | "gemma" | null;
   id: string;
   provider: string;
@@ -52,7 +55,7 @@ export type EventData = {
   todos?: Todo[];
   plan?: Todo[];
   iteration?: number;
-  usage?: { total_tokens?: number };
+  usage?: { total_tokens?: number; prompt_tokens?: number };
   tool?: string;
   request?: string;
   seconds?: number;
@@ -63,12 +66,24 @@ export type EventData = {
   missing_evidence?: string;
   error?: string;
   context_fraction?: number;
+  failure?: string;
+  next_action?: string;
+  role?: string;
+  agent_id?: string;
+  at?: number;
+  context_limit?: number;
+  estimated_input_tokens?: number;
+  output_reserve?: number;
+  available_tools?: string[];
 };
 export type Session = {
   id?: string;
   model: string;
   status: string;
   messages: Entry[];
+  assessment?: string;
+  question?: string;
+  summary?: string;
   events: EventData[];
   todos: Todo[];
   approach: string;

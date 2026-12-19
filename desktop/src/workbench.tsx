@@ -187,6 +187,7 @@ function Composer() {
   const id = task((s) => s.id),
     wait = feed((s) => s.wait),
     operation = feed((s) => s.operation);
+  const question = task((s) => s.question);
   const automatic = app((s) => s.automatic);
   const reasoning = app((s) => s.reasoning);
   const control = catalog?.models.find((m) => m.id === current)?.reasoning;
@@ -217,6 +218,11 @@ function Composer() {
               </button>
             )}
           </div>
+        )}
+        {question && !active && (
+          <p role="status">
+            Waiting for clarification. Reply here to resume this task.
+          </p>
         )}
         <textarea
           value={draft}
@@ -316,13 +322,63 @@ function Composer() {
   );
 }
 function Trace({ events }: { events: EventData[] }) {
-  const rows = events.filter(
-    (e) =>
-      e.tool || e.iteration || e.error || e.missing_evidence || e.remaining,
-  );
+  const [filter, change] = useState("");
+  const assessment = task((s) => s.assessment);
+  const summary = task((s) => s.summary);
+  const latest = [...events].reverse().find((e) => e.context_limit);
+  const rows = events
+    .filter(
+      (e) =>
+        !filter ||
+        [
+          e.role,
+          e.agent_id,
+          e.tool,
+          e.failure,
+          e.error,
+          e.ok === false ? "failed" : "",
+          e.at ? new Date(e.at * 1000).toLocaleTimeString() : "",
+        ]
+          .join(" ")
+          .toLowerCase()
+          .includes(filter.toLowerCase()),
+    )
+    .filter(
+      (e) =>
+        e.tool ||
+        e.iteration ||
+        e.error ||
+        e.failure ||
+        e.missing_evidence ||
+        e.remaining,
+    );
   const longest = Math.max(0.001, ...rows.map((e) => e.seconds || 0));
   return (
     <div className="trace">
+      {assessment && <p>Assessment · {assessment}</p>}
+      {latest && (
+        <details className="budget">
+          <summary>
+            Context ·{" "}
+            {latest.usage?.prompt_tokens ?? latest.estimated_input_tokens} /{" "}
+            {latest.context_limit}
+          </summary>
+          <p>
+            Estimated input {latest.estimated_input_tokens} · Reported input{" "}
+            {latest.usage?.prompt_tokens ?? "unavailable"} · Output reserve{" "}
+            {latest.output_reserve}
+          </p>
+          <p>Offered tools · {latest.available_tools?.join(", ") || "None"}</p>
+          {summary && <pre tabIndex={0}>{summary}</pre>}
+        </details>
+      )}
+      <input
+        aria-label="Filter activity"
+        type="search"
+        placeholder="Tool, agent, failure or time"
+        value={filter}
+        onChange={(e) => change(e.target.value)}
+      />
       {!rows.length ? (
         <p>Calls, retries and tool results will appear here.</p>
       ) : (
@@ -330,11 +386,13 @@ function Trace({ events }: { events: EventData[] }) {
           Run timeline <span>{rows.length} events</span>
         </h3>
       )}
-      {rows.map((e, i) => (
+      {rows.length > 80 && <p>Showing the last 80 matching events.</p>}
+      {rows.slice(-80).map((e, i) => (
         <details key={i} className={e.error || e.ok === false ? "bad" : ""}>
           <summary>
             <i />
-            {e.tool ||
+            {e.failure ||
+              e.tool ||
               e.error ||
               e.missing_evidence ||
               (e.remaining

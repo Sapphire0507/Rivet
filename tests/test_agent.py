@@ -170,6 +170,7 @@ async def test_plan_checklist_work_order(tmp_path: Path) -> None:
         Reply("done"),
     )
     a = agent(tmp_path, script)
+    a.cfg.agent.auto_batch = False
     a.state.task = "Build a Python application with a README."
     a.state.model = "smoke"
     store = Store(tmp_path / ".state.sqlite", a.tools.root)

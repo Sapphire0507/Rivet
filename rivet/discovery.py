@@ -105,18 +105,19 @@ async def validate_key(
 
 def detected(source: str, mid: str, row: Data, native: bool) -> Profile:
     if native:
+        coder = "coder" in mid.lower().split("/")[-1].split(":")[0]
         return Profile(
             provider=source,
             model_id=mid,
-            context=4096,
-            output=768,
+            context=6144 if coder else 4096,
+            output=1536 if coder else 768,
             history_result_bytes=768,
             structured=True,
             reasoning="none"
             if mid.lower().split("/")[-1].startswith("qwen3:")
             else None,
         )
-    window = row.get("context_window")
+    window = row.get("context_window", row.get("context_length"))
     context = min(window, 131072) if type(window) is int and window >= 2048 else 16384
     return Profile(
         provider=source, model_id=mid, context=context, output=min(2048, context // 4)
@@ -130,6 +131,8 @@ FREE_GEMMA = {"gemma-4-26b-a4b-it", "gemma-4-31b-it"}
 def free_profile(cfg: Settings, m: Profile, row: Data) -> bool:
     endpoint = cfg.providers[m.provider]
     url = urlsplit(endpoint.base_url)
+    if endpoint.base_url.rstrip("/") == "https://www.freeai.com/api/v1":
+        return row.get("free", m.model_id.endswith(":free")) is True
     if url.hostname == "generativelanguage.googleapis.com":
         return m.model_id.removeprefix("models/") in FREE_GEMMA
     if url.hostname not in {"localhost", "127.0.0.1", "::1"}:
@@ -144,6 +147,8 @@ def free_profile(cfg: Settings, m: Profile, row: Data) -> bool:
 
 
 def short_name(mid: str) -> str:
+    if mid in {"auto/coding:free", "auto/chat:free", "auto/reasoning:free"}:
+        return "fa-" + mid.split("/")[1].split(":")[0]
     leaf = mid.rsplit("/", 1)[-1].lower().removesuffix(":latest")
     if match := re.fullmatch(r"gemma-4-(\d+)b(?:-a\d+b)?-it", leaf):
         return "g4-" + match[1] + "b"
@@ -251,6 +256,17 @@ async def availability(
     build_picker(cfg, listings)
     cfg._discovery_notes.clear()
     for source, p in cfg.providers.items():
+        if p.base_url.rstrip("/") == "https://www.freeai.com/api/v1":
+            if source in listings:
+                count = sum(
+                    cfg.models[n].provider == source for n in cfg.visible().values()
+                )
+                cfg._discovery_notes[source] = (
+                    f"FreeAI · {count} free profiles. FreeAI can route requests to another model."
+                )
+            elif source in errors and errors[source] != "key required":
+                cfg._discovery_notes[source] = "FreeAI · " + errors[source]
+            continue
         if urlsplit(p.base_url).hostname != "generativelanguage.googleapis.com":
             continue
         if source in errors:

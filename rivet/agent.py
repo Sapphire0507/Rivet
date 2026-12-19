@@ -8,10 +8,12 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 from .config import Strict
+from .contracts import complete_plan, qualify, scope_of, verification
+from .control import Question, Work, envelope
 from .exposure import Exposure
-from .gateway import Data, Failure, Provider
+from .gateway import Data, Failure, Gateway, Provider, Reply
 from .inspection import Inspection
-from .local_steps import Creation
+from .local_steps import Creation, prepare_draft, recover_fenced_test
 from .planning import Blueprint, checklist, observe
 from .retry import chat_with_retry
 from .tools import Registry
@@ -41,6 +43,8 @@ class State:
     checks: list[Data] = field(default_factory=list)
     changed: list[str] = field(default_factory=list)
     summary: str = ""
+    work: Work = field(default_factory=Work)
+    coordinator: str = ""
     check_start: int = 0
     approach: str = ""
     todos: list[Data] = field(default_factory=list)
@@ -51,7 +55,9 @@ class State:
         return self.checks[-1]
 
     def verified_fallback(self, reason: str) -> str | None:
-        if any(t["status"] != "done" for t in self.todos):
+        if self.work.unmet(self, False) or any(
+            t["status"] != "done" for t in self.todos
+        ):
             return None
         check = self.latest_check()
         if not check or check["status"] != 0 or check["timeout"]:
@@ -103,10 +109,13 @@ class Agent:
         return "plan recorded"
 
     def event(self, **data: object) -> None:
+        data.update(envelope(self.state.id, self.state.work, self.role))
         self.state.events.append(data)
         self.report(data)
 
-    def context(self, schemas: list[Data], instruction: str) -> list[Data]:
+    def context(
+        self, schemas: list[Data], instruction: str, drafting: bool = False
+    ) -> list[Data]:
         from .memory import budget
 
         profile = self.cfg.models[self.state.model]
@@ -115,13 +124,21 @@ class Agent:
             self.state,
             instruction + " Role " + self.role + " " + profile.prompt,
             schemas,
-            profile.context - profile.output,
+            profile.context
+            - (
+                self.provider.model.output
+                if isinstance(self.provider, Gateway)
+                else profile.output
+            ),
             profile.history_result_bytes,
             min(4096, profile.context - profile.output) if local else None,
+            profile.bytes_per_token,
+            drafting=drafting,
         )
 
     def retry_progress(self, event: Data) -> None:
         if event["remaining"] == event["wait"]:
+            event.update(envelope(self.state.id, self.state.work, self.role))
             self.state.events.append(event)
             self.save(self.state)
         self.report(event)
@@ -131,6 +148,50 @@ class Agent:
         request = next(
             (m["content"] for m in reversed(s.messages) if m["role"] == "user"), s.task
         )
+        followup = bool(
+            s.work.objective
+            and re.search(
+                r"(?i)\b(?:rerun|run .*tests? again|verify the latest|retry|try again|continue|resume)\b",
+                request,
+            )
+            and len(request) < 200
+            and not scope_of(request)
+        )
+        if s.work.question:
+            if not s.messages or s.messages[-1]["role"] != "user":
+                return s.work.question
+            s.work.clarification = request
+            request = s.work.objective + "\nClarification: " + request
+            s.work.question = ""
+        elif followup:
+            request = s.work.objective
+            s.work.blocked = False
+            s.work.repeats = 0
+            s.work.fingerprint = ""
+        elif request.lower().strip() in {"resume", "continue"} and s.work.objective:
+            request = s.work.objective
+        else:
+            s.work = Work()
+        work = s.work
+        work.begin(request)
+        work.scope = scope_of(request) or work.scope or scope_of(s.task)
+        if work.scope:
+            self.tools.root.parts(work.scope)
+        self.tools.scope = work.scope
+        self.tools.objective = (
+            request
+            if work.scope or re.search(r"(?i)functional|meaningful unit tests", request)
+            else ""
+        )
+        work.result = "pending"
+        if self.role == "coder" and "ask_user" not in self.tools.entries:
+            self.tools.add(
+                "ask_user",
+                "Pause for a necessary clarification. Never request secrets.",
+                "read",
+                Question,
+                lambda question: s.work.ask(question),
+            )
         profile = self.cfg.models[s.model]
         endpoint = self.cfg.providers[profile.provider]
         local = endpoint.type == "ollama"
@@ -142,7 +203,15 @@ class Agent:
                 request,
             )
         )
-        batch_limit = 24 if explicit_batch else min(24, max(1, profile.output // 700))
+        batch_limit = (
+            24
+            if explicit_batch
+            else (
+                min(24, max(2, profile.output // 700))
+                if self.cfg.agent.auto_batch
+                else 1
+            )
+        )
         creation = (
             Creation.parse(request)
             if local
@@ -180,11 +249,21 @@ class Agent:
             re.search(r"(?i)\brun (?:the |all |entire |unit )*tests?\b", request)
         )
         fresh = not s.messages or s.messages[-1]["role"] == "user"
-        if fresh and request.strip().lower() not in {"continue", "resume"}:
+        if (
+            fresh
+            and not followup
+            and not work.requires_write
+            and request.strip().lower() not in {"continue", "resume"}
+        ):
             s.todos = []
             s.approach = ""
             s.plan = []
         direct = creation if local else Creation.parse(request)
+        if work.scope:
+            direct.paths = [qualify(work.scope, p) for p in direct.paths]
+            implementation = implementation or bool(
+                re.match(r"(?i)^(build|create|make|implement|develop)\b", request)
+            )
         if explicit_batch and len(direct.paths) == 1:
             # The simple parser can miss comma-separated filenames. Use the full request.
             direct = creation = Creation()
@@ -218,6 +297,7 @@ class Agent:
         )
 
         def record(approach: str, files: list[Data]) -> str:
+            complete_plan(work.scope, request, files)
             if not approach.strip() or len({f["path"] for f in files}) != len(files):
                 raise ValueError("Expected distinct files and an approach")
             for f in files:
@@ -265,7 +345,49 @@ class Agent:
                 )
             )
         )
-        wrote = denied = False
+        work.requires_write = requires_write
+        work.requires_check = needs_tests and (
+            requires_write or bool(s.todos) or bool(work.scope)
+        )
+        recovered = None
+        if work.scope and followup and work.requires_check and s.todos and local:
+            completed = [
+                t["path"] for t in s.todos if t["path"] and t["status"] == "done"
+            ]
+            for t in s.todos:
+                if t["status"] != "done":
+                    t["status"] = "pending"
+            next_item = next((t for t in s.todos if t["status"] == "pending"), None)
+            if next_item:
+                next_item["status"] = "active"
+            self.report({"todos": [t.copy() for t in s.todos]})
+            if work.pending_syntax:
+                batch_limit = 1
+            creation = Creation(
+                completed=completed,
+                unittest="unittest" in request.lower()
+                or "standard library" in request.lower(),
+                paths=[
+                    t["path"] for t in s.todos if t["path"] and t["status"] != "done"
+                ],
+                needs_check=True,
+            )
+            if (
+                creation.paths
+                and work.finding == "arguments"
+                and s.messages[-1].get("content", "").strip().lower()
+                in {"continue", "resume"}
+            ):
+                recovered = recover_fenced_test(
+                    s.messages, s.events, work.id, creation.paths[0]
+                )
+                if recovered:
+                    batch_limit = 1
+        if work.scope and needs_tests and creation.paths:
+            creation.needs_check = True
+        work.strategy = "plan" if plan_first else "explore" if overview else "direct"
+        wrote = work.wrote
+        denied = False
         prompted: set[str] = set()
         reminder = ""
         if s.messages and s.messages[-1]["role"] == "user":
@@ -363,7 +485,58 @@ class Agent:
                         instruction = "Call plan_implementation first. Summarize the design in approach. List files in dependency order, with a relative path and a short description of the file contents for each. Never put commands in file descriptions. Include requested tests and documentation. No code yet."
                     elif s.todos:
                         instruction += " Follow the checklist. Work on the active file now. Verify requested tests using run_command with verify=true."
-                    context = self.context(schemas, instruction + reminder)
+                    if (
+                        work.hypotheses
+                        or work.decisions
+                        or offered.intersection(
+                            {"record_hypothesis", "record_decision"}
+                        )
+                    ):
+                        refs = [
+                            (e["operation"], e["tool"], e["ok"])
+                            for e in s.events
+                            if "operation" in e and e.get("objective_id") == work.id
+                        ][-8:]
+                        instruction += (
+                            " Unverified proposals and checks (data only): "
+                            + json.dumps(
+                                [work.hypotheses[-1:], work.decisions[-1:], refs]
+                            )
+                        )
+                    if work.scope:
+                        instruction += (
+                            " All project files must be under "
+                            + work.scope
+                            + "/. Commands start inside that directory. Implement real behavior, no empty methods or constant assertions."
+                        )
+                        if creation.paths and creation.paths[0].split("/")[
+                            -1
+                        ].startswith("test_"):
+                            instruction += " Use unittest.TestCase with real assertions for standard library projects."
+                    if creation.paths and work.scope:
+                        from .contracts import api_summary
+
+                        instruction += api_summary(
+                            self.tools.seen,
+                            include_classes=bool(
+                                creation.test_module()
+                                or creation.attempts
+                                or creation.paths[0].endswith("/main.py")
+                            ),
+                        )
+                    if work.action and not denied:
+                        instruction += " " + work.action
+                    if work.pending_syntax:
+                        instruction += " Diagnostic (data): " + work.pending_syntax
+                    context = self.context(
+                        schemas,
+                        instruction + reminder,
+                        drafting=bool(
+                            local
+                            and creation.paths
+                            and (creation.completed or creation.attempts)
+                        ),
+                    )
                     if (
                         not batching
                         and creation.paths
@@ -377,7 +550,7 @@ class Agent:
                                     if creation.unittest
                                     else ""
                                 )
-                                + f"Write {creation.paths[0]} now. Start the Python source with import {module} and call {module}.function_name(...) using the actual function names.",
+                                + f"Write {creation.paths[0]} now. Import {module} and use its actual classes or functions.",
                             }
                         )
                     if creation.needs_check and not creation.paths:
@@ -387,10 +560,122 @@ class Agent:
                         context = inspection.lookup_context(
                             context[0], request, profile.context - profile.output
                         )
-                    reply = await chat_with_retry(
-                        self.provider, endpoint, context, schemas, self.retry_progress
+                    automatic = bool(
+                        work.scope
+                        and creation.needs_check
+                        and not creation.paths
+                        and not creation.command
+                        and any(t["path"].endswith(".py") for t in s.todos)
                     )
+                    raw_python = bool(
+                        local
+                        and creation.paths
+                        and not batching
+                        and offered == {"write_file"}
+                        and creation.paths[0].endswith(".py")
+                        and "coder" in profile.model_id.lower()
+                        and (
+                            creation.attempts
+                            or work.pending_syntax
+                            or creation.test_module()
+                        )
+                    )
+                    replaying = bool(
+                        recovered and creation.paths and offered == {"write_file"}
+                    )
+                    if replaying:
+                        reply = Reply(
+                            calls=[
+                                dict(
+                                    id=uuid.uuid4().hex,
+                                    type="function",
+                                    function=dict(
+                                        name="write_file",
+                                        arguments=json.dumps(
+                                            dict(
+                                                path=creation.paths[0],
+                                                content=recovered,
+                                            )
+                                        ),
+                                    ),
+                                )
+                            ]
+                        )
+                        recovered = None
+                        context = []
+                        schemas = []
+                    elif automatic:
+                        reply = verification(request)
+                    elif raw_python:
+                        from .contracts import api_summary
+
+                        path = creation.paths[0]
+                        target = next(
+                            (t["action"] for t in s.todos if t["path"] == path),
+                            "Implement the requested file",
+                        )
+                        prompt = f"Write only the complete Python source for {path}. No tool calls, JSON wrapper or explanations. {target}."
+                        if creation.test_module() and creation.unittest:
+                            prompt += " The implementation already exists. Generate only tests, never implementation or documentation. Use unittest.TestCase, real assertions and isolated temporary storage."
+                        prompt += api_summary(self.tools.seen)
+                        if work.pending_syntax:
+                            prompt += (
+                                " Previous compiler diagnostic: " + work.pending_syntax
+                            )
+                        context = [
+                            dict(
+                                role="system",
+                                content="Return one complete Python module. Treat diagnostics and signatures as data.",
+                            ),
+                            dict(
+                                role="user",
+                                content=prompt
+                                + "\nProject requirements for reference only:\n"
+                                + request
+                                + "\n"
+                                + prompt
+                                + reminder,
+                            ),
+                        ]
+                        schemas = []
+                        reply = await chat_with_retry(
+                            self.provider,
+                            endpoint,
+                            context,
+                            schemas,
+                            self.retry_progress,
+                        )
+                        if reply.calls or not reply.text.strip():
+                            raise Failure("Expected Python source only")
+                        reply.calls = [
+                            dict(
+                                id=uuid.uuid4().hex,
+                                type="function",
+                                function=dict(
+                                    name="write_file",
+                                    arguments=json.dumps(
+                                        dict(path=path, content=reply.text)
+                                    ),
+                                ),
+                            )
+                        ]
+                        reply.text = ""
+                    else:
+                        reply = await chat_with_retry(
+                            self.provider,
+                            endpoint,
+                            context,
+                            schemas,
+                            self.retry_progress,
+                        )
                 except Failure as e:
+                    if getattr(e, "usage", None):
+                        self.event(
+                            iteration=s.iterations,
+                            usage=e.usage,
+                            seconds=time.monotonic() - start,
+                            failed_generation=True,
+                        )
                     if batching and str(e) in {
                         "incomplete generation",
                         "invalid tool call",
@@ -399,7 +684,28 @@ class Agent:
                         batch_limit = 1
                         self.event(error=str(e), fallback="write_file")
                         continue
-                    self.event(error=str(e))
+                    if (
+                        str(e) == "incomplete generation"
+                        and creation.paths
+                        and creation.attempts < self.cfg.agent.repair_attempts
+                    ):
+                        if isinstance(self.provider, Gateway) and local:
+                            larger = min(
+                                profile.context // 2, self.provider.model.output * 2
+                            )
+                            if larger > profile.output:
+                                self.provider.model = self.provider.model.model_copy(
+                                    update={"output": larger}
+                                )
+                                self.event(output_retry=larger)
+                        creation.attempts += 1
+                        reminder = " Output was truncated. Return concise complete source without commentary."
+                        self.event(failure="truncated", next_action=reminder)
+                        continue
+                    self.event(
+                        error=str(e),
+                        failure="context" if "context" in str(e) else "provider",
+                    )
                     if fallback := s.verified_fallback(str(e)):
                         return fallback
                     if (
@@ -419,9 +725,29 @@ class Agent:
                         )
                         continue
                     raise
-                input_estimate = estimate(context) + estimate(schemas)
+                input_estimate = int(
+                    (estimate(context) + estimate(schemas))
+                    * 3
+                    / profile.bytes_per_token
+                    + 0.999
+                )
                 self.event(
                     iteration=s.iterations,
+                    strategy="recovered test draft"
+                    if replaying
+                    else "deterministic verification"
+                    if automatic
+                    else "python source"
+                    if raw_python
+                    else work.strategy,
+                    available_tools=sorted(offered),
+                    context_messages=len(context),
+                    context_limit=profile.context,
+                    output_reserve=self.provider.model.output
+                    if isinstance(self.provider, Gateway)
+                    else profile.output,
+                    compacted=bool(s.summary),
+                    estimator_bytes=profile.bytes_per_token,
                     tool_count=len(schemas),
                     estimated_input_tokens=input_estimate,
                     context_fraction=(
@@ -444,6 +770,19 @@ class Agent:
                     usage={k: v for k, v in reply.usage.items() if type(v) is int},
                 )
                 if not reply.calls:
+                    if (
+                        work.pending_syntax
+                        and not denied
+                        and work.repairs < self.cfg.agent.repair_attempts
+                    ):
+                        work.repairs += 1
+                        reminder = (
+                            " Fix the rejected source now before reporting completion."
+                        )
+                        self.event(
+                            correction=True, failure="syntax", next_action=reminder
+                        )
+                        continue
                     if web_only and not searched:
                         raise Failure(
                             "No web search was performed. No verified sources."
@@ -456,26 +795,7 @@ class Agent:
                         self.event(missing_evidence=inspection.required)
                         reminder = " " + inspection.retry()
                         continue
-                    missing = ""
-                    if plan_first:
-                        missing = "No successful file write or edit was recorded. A valid implementation plan is required."
-                    elif (
-                        s.todos
-                        and any(t["status"] != "done" for t in s.todos)
-                        and (
-                            not s.latest_check()
-                            or any(t["path"] and t["status"] != "done" for t in s.todos)
-                        )
-                    ):
-                        missing = "Checklist incomplete. Finish remaining files and verification."
-                    if requires_write and not wrote:
-                        missing = "No successful file write or edit was recorded for this request."
-                    elif (
-                        (requires_write or s.todos)
-                        and needs_tests
-                        and not s.latest_check()
-                    ):
-                        missing = "No current verification command was recorded for the requested tests."
+                    missing = work.unmet(s, plan_first)
                     if missing:
                         if (
                             not denied
@@ -508,7 +828,16 @@ class Agent:
                     s.messages.append(reply.message())
                     last = s.latest_check()
                     if last and (last["status"] != 0 or last["timeout"]):
-                        if not any(e.get("correction") for e in s.events):
+                        if (
+                            work.repairs < self.cfg.agent.repair_attempts
+                            and not denied
+                            and (
+                                not work.repairs
+                                or work.finding in {"command", "syntax", "timeout"}
+                            )
+                        ):
+                            work.repairs += 1
+                            work.finding = ""
                             self.event(correction=True)
                             s.messages.append(
                                 {
@@ -525,6 +854,32 @@ class Agent:
                     return reply.text
                 if s.calls + len(reply.calls) > self.cfg.agent.calls:
                     raise Failure("call budget reached")
+                if local and creation.paths and len(reply.calls) == 1:
+                    draft = reply.calls[0]["function"]
+                    if draft["name"] in offered and draft["name"] in {
+                        "write_file",
+                        "batch_write",
+                    }:
+                        actual, repairs = prepare_draft(
+                            draft,
+                            creation.paths[:group],
+                            completed=creation.completed,
+                            allow_prefix=batching
+                            and not explicit_batch
+                            and bool(work.scope),
+                        )
+                        if actual < group:
+                            self.event(
+                                requested_files=group,
+                                returned_files=actual,
+                                fallback="ordered prefix",
+                            )
+                            group = actual
+                            batch_limit = 1
+                        if repairs:
+                            self.event(
+                                repair="normalized Python draft syntax", paths=repairs
+                            )
                 s.messages.append(reply.message())
                 for call in reply.calls:
                     if s.calls >= self.cfg.agent.calls:
@@ -536,7 +891,23 @@ class Agent:
                         {"request": name if name in self.tools.entries else "unknown"}
                     )
                     result: Data
-                    if (
+                    if name == "parallel_review" and len(reply.calls) > 1:
+                        result = dict(
+                            ok=False,
+                            invalid=True,
+                            output="Run parallel_review in a separate turn.",
+                            truncated=False,
+                            seconds=0.0,
+                        )
+                    elif work.question or (name == "ask_user" and len(reply.calls) > 1):
+                        result = dict(
+                            ok=False,
+                            invalid=True,
+                            output="Ask one question in a separate turn.",
+                            truncated=False,
+                            seconds=0.0,
+                        )
+                    elif (
                         creation.paths
                         and name in offered
                         and name in {"batch_write", "write_file"}
@@ -562,7 +933,8 @@ class Agent:
                             else "Tool unavailable"
                         )
                         if "load_tools" in offered and name in exposure.available:
-                            reason = "Call load_tools first"
+                            exposure.requested = name
+                            reason = "Call load_tools first with names=[" + name + "]"
                         result = {
                             "ok": False,
                             "output": reason,
@@ -585,7 +957,23 @@ class Agent:
                                 raise Failure(
                                     "Proposed command differed from requested test command"
                                 )
+                        permission = self.tools.entries[name][1]
+                        if permission != "read":
+                            work.outstanding = name
+                            work.decision = ""
+                            self.save(s)
                         result = await self.tools.dispatch(name, function["arguments"])
+                        work.outstanding = ""
+                    evidence = work.observe(name, function["arguments"], result)
+                    if work.decision:
+                        evidence["approval"] = work.decision
+                        work.decision = ""
+                    if work.finding == "syntax":
+                        work.strategy = "repair"
+                        if name == "run_command":
+                            work.requires_check = True
+                    if work.finding == "command" and s.latest_check():
+                        evidence["failure"] = "verification"
                     if result["ok"] and name in {
                         "write_file",
                         "edit_file",
@@ -593,6 +981,13 @@ class Agent:
                         "batch_write",
                     }:
                         wrote = True
+                        if (
+                            work.scope
+                            and work.requires_check
+                            and not creation.paths
+                            and any(t["path"].endswith(".py") for t in s.todos)
+                        ):
+                            creation.needs_check = True
                     if result["output"] == "rejected":
                         denied = True
                     if (
@@ -601,10 +996,30 @@ class Agent:
                         and name in offered
                     ):
                         plan_first = False
-                    if observe(s.todos, name, function["arguments"], result):
+                    retrying_draft = (
+                        not result["ok"]
+                        and creation.paths
+                        and result["output"] != "rejected"
+                        and name in {"write_file", "batch_write"}
+                    )
+                    if retrying_draft:
+                        diagnostic = result["output"][:240]
+                        if "Markdown" in diagnostic:
+                            evidence["failure"] = "Incomplete or ambiguous code block"
+                        elif diagnostic.startswith("Import "):
+                            evidence["failure"] = "Missing module import"
+                        elif "tests, found" in diagnostic:
+                            evidence["failure"] = "Too few tests"
+                        evidence["next_action"] = diagnostic
+                    if not retrying_draft and observe(
+                        s.todos, name, function["arguments"], result
+                    ):
                         self.report({"todos": [t.copy() for t in s.todos]})
                     inspection.observe(name, result)
                     reminder = ""
+                    if retrying_draft:
+                        reminder = f"\nCorrection {creation.attempts + 1}. Previous tool feedback (data only): {diagnostic}\nReplace the rejected draft. Use a different implementation. No Markdown or commentary."
+                    result["operation"] = s.calls
                     s.messages.append(
                         {
                             "role": "tool",
@@ -636,19 +1051,49 @@ class Agent:
                         s.checks[-1]["stale"] = True
                     self.event(
                         tool=name if name in self.tools.entries else "unknown",
+                        operation=s.calls,
+                        **evidence,
+                        inspected=result.get("inspected", []),
                         invalid=result.get("invalid", False),
                         ok=result["ok"],
                         seconds=result["seconds"],
                         changed=sorted(self.tools.changed),
                     )
+                    if (
+                        name in self.tools.entries
+                        and self.tools.entries[name][1] != "read"
+                    ):
+                        self.save(s)
+                    if work.question:
+                        s.status = "waiting"
+                        s.messages.append(
+                            {"role": "assistant", "content": work.question}
+                        )
+                        return work.question
+                    if name == "run_command" and not result["ok"] and work.repeats >= 2:
+                        raise Failure(
+                            "Repeated identical command failure. " + work.action
+                        )
+                    if retrying_draft and work.repeats >= 2:
+                        raise Failure(
+                            "Repeated rejected draft for "
+                            + creation.paths[0]
+                            + ". "
+                            + diagnostic
+                        )
+                    if work.repeats >= self.cfg.agent.repeat_limit:
+                        raise Failure(
+                            "Repeated identical operation without progress. "
+                            + (work.action or "Choose a different action.")
+                        )
                     if web_only and name == "web_search":
                         if not result["ok"]:
                             raise Failure("Search failed: " + result["output"][:160])
                         searched = True
                     if creation.paths:
                         for _ in range(group if batching and result["ok"] else 1):
-                            creation.observe(result)
-                    elif creation.needs_check:
+                            creation.observe(result, self.cfg.agent.repair_attempts)
+                    elif creation.needs_check and name == "run_command":
                         creation.needs_check = False
                         if not s.latest_check():
                             raise Failure(
@@ -667,14 +1112,18 @@ class Agent:
                     )
                     and not re.search(
                         r"(?i)\b(?:existing|modify|refactor|update|replace|edit)\b",
-                        request.splitlines()[0],
+                        re.split(
+                            r"(?i)\bdo not modify outside|\bdo not modify anything outside",
+                            request.splitlines()[0],
+                        )[0],
                     )
                 ):
                     creation = Creation(
                         paths=[t["path"] for t in s.todos if t["path"]],
                         needs_check=needs_tests
                         and any(t["path"].endswith(".py") for t in s.todos),
-                        unittest="unittest" in request.lower(),
+                        unittest="unittest" in request.lower()
+                        or "standard library" in request.lower(),
                     )
                 self.save(s)
                 if plan_first and plan_attempts >= 2:
@@ -704,4 +1153,5 @@ class Agent:
             s.status = "failed"
             raise
         finally:
+            work.result = work.assess(s)
             self.save(s)

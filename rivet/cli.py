@@ -33,7 +33,9 @@ def select(cfg: Settings, name: str) -> Gateway:
     if name not in cfg.models:
         raise Failure("unknown model alias")
     m = cfg.models[name]
-    return Gateway(cfg.providers[m.provider], m)
+    gateway = Gateway(cfg.providers[m.provider], m)
+    gateway.settings = cfg
+    return gateway
 
 
 async def execute(args: argparse.Namespace) -> None:

@@ -1,3 +1,4 @@
+import { Resources, Trials, Residency } from "./resources";
 import { Picker } from "./interactions";
 import { useEffect, useState, useMemo, type ReactNode } from "react";
 import {
@@ -152,6 +153,7 @@ function Usage() {
         Agent sessions in this workspace, grouped by last update. Standalone Ask
         requests and provider billing are excluded.
       </p>
+      <Trials />
       <section className="meter">
         <h3>Reported tokens</h3>
         <strong>{number(sum("tokens"))}</strong>
@@ -205,6 +207,7 @@ function Models() {
         Installed local models and eligible free hosted profiles. Switching
         starts a new session.
       </p>
+      <Residency />
       <Filter q={q} edit={edit} what="models" />
       {filtered?.map((m) => (
         <div className="record model" key={m.id}>
@@ -213,6 +216,11 @@ function Models() {
             <strong>{m.alias}</strong>
             <small>
               {m.model} · {m.provider} · {number(m.context)} context
+            </small>
+            <small>
+              Configured · {m.tools ? "tool calls" : "text tools"} ·{" "}
+              {m.streaming ? "streaming" : "buffered"} ·{" "}
+              {m.structured ? "structured" : "plain"} · {m.output} output
             </small>
           </div>
           <button
@@ -313,13 +321,14 @@ function Settings() {
       {Object.values(catalog?.notes || {}).map((n) => (
         <p key={n}>{n}</p>
       ))}
+      <Resources key={home?.path} />
       <h3>Runtime policy</h3>
       <p>Effective values from the trusted Rivet configuration.</p>
       {Object.entries({ ...home?.policy, ...home?.limits }).map(
         ([key, value]) => (
           <div className="policy" key={key}>
             {key}
-            <code>{value}</code>
+            <code>{String(value)}</code>
           </div>
         ),
       )}

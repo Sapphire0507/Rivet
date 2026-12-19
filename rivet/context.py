@@ -77,7 +77,7 @@ def project_messages(
             projected.append(m)
             continue
         output = result["output"]
-        flags = []
+        flags: list[str] = []
         if not result.get("ok"):
             flags.append("error")
         if result.get("truncated"):

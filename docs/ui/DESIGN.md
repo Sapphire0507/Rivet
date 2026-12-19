@@ -55,3 +55,7 @@ The [black workbench](evidence/black/done.png) and [approval dialog](evidence/bl
 [The Complexity Trap](https://arxiv.org/abs/2508.21433) motivated masking older successful observations without an extra model request. [SWE-Pruner](https://arxiv.org/abs/2601.16746) motivated retaining task-relevant lines. Rivet uses lexical overlap with the request, without a learned pruning model. The two newest exchanges retain existing budgets. Earlier successful local results use up to 512 bytes plus omission markers. The saved session remains intact. [SWE-agent](https://arxiv.org/abs/2405.15793) informed explicit tool interfaces with concrete recovery instructions.
 
 The five-exchange synthetic example in tests/test_extensions.py projected 8,140 bytes of tool content with the targeted symbol retained, compared with 12,518 bytes using the previous split head/tail policy at 2,048 history and 4,096 recent bytes. This measures prompt material only. Inference latency and task success depend on the model and workload.
+
+## Runtime inspection
+
+Apply B09 and B37 through a bounded Activity filter, visible recovery feedback and explicit unknown measurements. Load trusted runtime metadata only when requested. Keep Settings and Models as the existing navigation targets. Use the sourcebook's React leaf components and native details controls for keyboard access, avoid prompt bodies in diagnostics and keep event updates independent of the page tree.

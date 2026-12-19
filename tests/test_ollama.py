@@ -31,6 +31,7 @@ def response(content: str, reason: str = "stop") -> httpx.Response:
 
 async def test_native_write(tmp_path: Path) -> None:
     cfg = load()
+    cfg.agent.auto_batch = False
     requests = []
 
     def handler(req: httpx.Request) -> httpx.Response:
@@ -268,7 +269,7 @@ def test_exact_unittest_command_and_discovery() -> None:
     )
 
 
-async def test_explicit_batch_creation(tmp_path: Path) -> None:
+async def test_automatic_batch_creation(tmp_path: Path) -> None:
     cfg = load()
     requests = []
 
@@ -298,7 +299,7 @@ async def test_explicit_batch_creation(tmp_path: Path) -> None:
         lambda _, name, args: not approved.append(name),
         lambda _: None,
     )
-    state = State("Create demo/a.py then demo/b.md in one batch", "smoke")
+    state = State("Create demo/a.py and demo/b.md", "smoke")
     await runtime.run(state)
     assert len(requests) == 1 and approved == ["batch_write"]
     assert state.changed == ["demo/a.py", "demo/b.md"]

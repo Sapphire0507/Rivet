@@ -3,6 +3,7 @@
 import asyncio
 import json
 import os
+import re
 import sys
 import threading
 import uuid
@@ -10,10 +11,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
-from . import credentials
+from . import ablation, credentials, knowledge
 from .agent import State
 from .cli import select
-from .config import HOME, load
+from .config import HOME, Preferences, load
 from .discovery import availability, catalog, client_for
 from .gateway import Data, Failure, Gateway
 from .memory import Store
@@ -26,7 +27,7 @@ _output_lock = threading.Lock()
 
 
 def send(kind: str, **fields: Any) -> None:
-    line = json.dumps(dict(kind=kind, **fields), ensure_ascii=True)
+    line = json.dumps(dict(protocol=1, kind=kind, **fields), ensure_ascii=True)
     with _output_lock:
         print(line, flush=True)
 
@@ -35,6 +36,16 @@ class Bridge:
     def __init__(self) -> None:
         config = os.environ.get("RIVET_DESKTOP_CONFIG")
         self.cfg = load(Path(config) if config else None)
+        self.base_security = load(
+            Path(config)
+            if config
+            else (
+                HOME / "config.toml"
+                if (HOME / "config.toml").exists()
+                else Path(__file__).with_name("default.toml")
+            )
+        ).security.isolation
+        self.custom_config = bool(config)
         self.path = Path(os.environ.get("RIVET_WORKSPACE", os.getcwd())).resolve(
             strict=True
         )
@@ -119,6 +130,9 @@ class Bridge:
             status=s.status,
             messages=messages,
             events=s.events,
+            assessment=s.work.result,
+            question=s.work.question,
+            summary=s.summary,
             checks=s.checks,
             changed=s.changed,
             todos=s.todos or s.plan,
@@ -171,6 +185,9 @@ class Bridge:
                     context=cfg.models[n].context,
                     output=cfg.models[n].output,
                     status=status[n],
+                    streaming=cfg.models[n].streaming,
+                    tools=cfg.models[n].tools,
+                    structured=cfg.models[n].structured,
                     reasoning=select(cfg, n).reasoning_control,
                 )
                 for a, n in cfg.visible().items()
@@ -181,6 +198,111 @@ class Bridge:
         cfg = self.cfg
         root = store.root
         action = p["action"]
+        if p.get("protocol", 1) != 1:
+            raise Failure("Unsupported protocol version")
+        if action == "trials":
+            return store.trial_history()
+        if action == "compare":
+            alias = p["profile"]
+            if (
+                alias not in ("smoke", "lfm350")
+                or cfg.security.network == "deny"
+                or cfg.security.modify == "deny"
+            ):
+                raise Failure("Comparison disabled by profile or policy")
+            for index in range(2):
+                for enabled in (bool(index), not bool(index)):
+                    row = await ablation.trial(alias, enabled, index)
+                    store.record_trial(row)
+            return store.trial_history()
+        if action == "residency":
+            rows = {}
+            for key, ep in cfg.providers.items():
+                if ep.type != "ollama":
+                    continue
+                if cfg.security.network == "deny":
+                    raise Failure("Network disabled")
+                client = client_for(cfg, key, lambda n: select(cfg, n))
+                if client:
+                    async with asyncio.timeout(5):
+                        payload = await client.request("ps")
+                    if not isinstance(payload.get("models"), list):
+                        raise Failure("Residency unavailable")
+                    for m in payload["models"]:
+                        if isinstance(m, dict) and isinstance(m.get("name"), str):
+                            rows[key + "/" + m["name"]] = (
+                                m.get("size_vram")
+                                if type(m.get("size_vram")) is int
+                                else None
+                            )
+            return rows
+        if action == "runtime_preferences":
+            prefs = Preferences.model_validate(p["preferences"])
+            for name, server in prefs.servers.items():
+                if (
+                    not re.fullmatch(r"[\w-]{1,48}", name)
+                    or not Path(server.script).is_absolute()
+                ):
+                    raise Failure("Use a short server name and absolute script path")
+            if not self.custom_config:
+                prefs.save()
+            cfg.security.isolation = self.base_security
+            cfg.mcp = {}
+            prefs.apply(cfg)
+            return True
+        if action == "inspect_server":
+            inspector = Runtime(
+                store, lambda n: select(cfg, n), self.approve, lambda _: None
+            )
+            session = State("", cfg.default)
+            data = await inspector.registry(session, 0, session).dispatch(
+                "mcp_request", json.dumps(dict(server=p["server"]))
+            )
+            if not data["ok"]:
+                raise Failure(data["output"])
+            return data["output"]
+        if action == "note_history":
+            return store.history(p["note"])
+        if action == "revise_note":
+            if type(p["valid"]) is not bool or type(p["confirmed"]) is not bool:
+                raise Failure("Invalid note status")
+            return store.revise(
+                p["note"], p["revision"], p["body"], "user", p["valid"], p["confirmed"]
+            )
+        if action == "resources":
+            runtime = Runtime(
+                store, lambda n: select(cfg, n), self.approve, lambda _: None
+            )
+            state = State("", cfg.default)
+            reg = runtime.registry(state, 0, state)
+            return dict(
+                hardware=knowledge.hardware(),
+                skills=knowledge.skills(root),
+                notes=store.notes(p.get("query", ""), all_states=True),
+                preferences=Preferences(
+                    servers=cfg.mcp,
+                    isolate=cfg.security.isolation == "bubblewrap",
+                    workers=cfg.agent.workers,
+                ).model_dump(),
+                locked=self.base_security == "bubblewrap",
+                tools=[
+                    dict(
+                        name=name,
+                        description=t[0],
+                        permission=t[1],
+                        schema=t[2].model_json_schema(),
+                    )
+                    for name, t in reg.entries.items()
+                ],
+            )
+        if action == "map":
+            return await asyncio.to_thread(
+                knowledge.project_map, root, p.get("query", "")
+            )
+        if action == "forget_note":
+            if type(p.get("note")) is not int:
+                raise Failure("Select a note")
+            return store.forget_note(p["note"])
         if action == "open":
             path = Path(p["path"]).expanduser().resolve(strict=True)
             if not path.is_dir():

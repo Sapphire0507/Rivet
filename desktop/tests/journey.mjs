@@ -159,12 +159,30 @@ try {
   );
   await click("Activity");
   await snap("trace");
+  await page.getByLabel("Filter activity").fill("batch_write");
+  await page
+    .locator(".trace details summary")
+    .filter({ hasText: "batch_write" })
+    .last()
+    .waitFor();
   await click("Settings");
   await page.getByText("API credentials").waitFor();
   await snap("settings");
+  await click("Inspect runtime");
+  await page.getByText("Tool catalogue").waitFor();
+  await page.getByLabel("Filter tools").fill("hash_artifact");
+  await page.locator("summary").filter({ hasText: "hash_artifact" }).click();
+  await click("Inspect project map");
+  await page.getByText(/bounded scan/).waitFor();
+  await snap("resources");
   issues += await axe();
+  await click("Models");
+  await click("Check Ollama residency");
+  await page.getByText(/VRAM unavailable/).first().waitFor();
   await click("Usage");
-  await page.getByText("656", { exact: true }).first().waitFor();
+  await page.getByText("492", { exact: true }).first().waitFor();
+  await click("Trial history");
+  await page.getByText(/No trials recorded/).waitFor();
   await snap("usage");
   await click("Files");
   await click("large.py");
