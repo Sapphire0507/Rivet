@@ -1,3 +1,4 @@
+import { branchSession } from "./runtime";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, ChevronDown, Sun, Moon } from "lucide-react";
@@ -199,6 +200,7 @@ export function Interactions() {
             pos: { x, y, top: y, width: 0 },
             items: [
               { label: "Open session", action: () => loadSession(id) },
+              { label: "Branch conversation", action: () => branchSession(id) },
               {
                 label: "Delete session",
                 action: () =>

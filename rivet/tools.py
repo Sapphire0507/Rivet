@@ -14,6 +14,7 @@ from pydantic import Field, ValidationError, field_validator
 from .config import Strict
 from .contracts import validate_project
 from .gateway import Data
+from .journal import Journal
 from .privacy import redact
 from .process import Command, command_environment, normalize_args, resolve_program, run
 from .skills import Library
@@ -85,6 +86,8 @@ type Handler = Callable[..., Any]
 
 
 class Registry:
+    journal: Journal | None = None
+    review: str = ""
     library: "Library | None" = None
 
     def __init__(
@@ -217,7 +220,7 @@ class Registry:
             and len(self.seen.get(path, "").encode()) > self.preview_bytes
         ):
             raise Denied("Use edit_file for files with shortened previews")
-        return self._save(path, content)
+        return self._tracked({path: content}, False)
 
     def _save(self, path: str, content: str) -> str:
         validate_project(self.root, self.objective, {path: content})
@@ -232,7 +235,7 @@ class Registry:
             raise Denied("read file first and supply unique match")
         updated = text.replace(old, new)
         validate_source(path, updated)
-        return self._save(path, updated)
+        return self._tracked({path: updated}, False)
 
     def batch(self, edits: list[dict[str, str]]) -> str:
         staged: dict[str, str] = {}
@@ -256,7 +259,7 @@ class Registry:
             staged[path] = updated
         for path, content in staged.items():
             validate_source(path, content)
-        return self._commit(staged)
+        return self._tracked(staged, True)
 
     def batch_write(self, files: list[dict[str, str]]) -> str:
         staged: dict[str, str] = {}
@@ -291,7 +294,50 @@ class Registry:
             ):
                 raise Denied(f"Use batch_edit for shortened previews: {path}")
             staged[path] = content
-        return self._commit(staged)
+        return self._tracked(staged, True)
+
+    def _tracked(self, staged: dict[str, str], batch: bool) -> str:
+        validate_project(self.root, self.objective, staged)
+        from difflib import unified_diff
+
+        preview = []
+        for path, new in staged.items():
+            old = self.seen.get(path, "")
+            if len(old) + len(new) > 60000 or old.count("\n") + new.count("\n") > 1800:
+                preview.append(f"{path} · diff too large. Review in Files.")
+            else:
+                preview.extend(
+                    unified_diff(
+                        old.splitlines(),
+                        new.splitlines(),
+                        fromfile="a/" + path,
+                        tofile="b/" + path,
+                        n=2,
+                        lineterm="",
+                    )
+                )
+            if len(preview) > 300:
+                break
+        review = redact("\n".join(preview), self.root.cfg)
+        if len(review) > 12000 or len(preview) > 300:
+            review = (
+                "\n".join(review.splitlines()[:300])[:12000] + "\n… preview shortened"
+            )
+        key = self.journal.begin(self.seen, staged) if self.journal else ""
+        try:
+            result = (
+                self._commit(staged)
+                if batch
+                else self._save(*next(iter(staged.items())))
+            )
+        except (OSError, ValueError) as exc:
+            if self.journal and not str(exc).startswith("Partial batch"):
+                self.journal.finish(key, "aborted")
+            raise
+        if self.journal:
+            self.journal.finish(key, "committed")
+        self.review = review
+        return result
 
     def _commit(self, staged: dict[str, str]) -> str:
         validate_project(self.root, self.objective, staged)
@@ -379,6 +425,11 @@ class Registry:
             if name not in self.entries:
                 raise Denied("unknown tool")
             _, permission, schema, handler = self.entries[name]
+            if self.root.cfg.workspace.read_only and (
+                permission != "read"
+                or name in {"mcp_request", "delegate", "parallel_review"}
+            ):
+                raise Denied("Workspace is read only")
             args = schema.model_validate_json(raw).model_dump()
             if (
                 name == "web_search"

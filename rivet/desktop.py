@@ -14,7 +14,7 @@ from typing import Any
 from . import ablation, credentials, knowledge
 from .agent import State
 from .cli import select
-from .config import HOME, Preferences, load
+from .config import HOME, Preferences, Settings, load
 from .discovery import availability, catalog, client_for
 from .gateway import Data, Failure, Gateway
 from .memory import Store
@@ -33,22 +33,30 @@ def send(kind: str, **fields: Any) -> None:
 
 
 class Bridge:
-    def __init__(self) -> None:
+    def __init__(
+        self, worker_config: Settings | None = None, worker_root: Path | None = None
+    ) -> None:
+        self.worker = worker_config is not None
         config = os.environ.get("RIVET_DESKTOP_CONFIG")
-        self.cfg = load(Path(config) if config else None)
-        self.base_security = load(
-            Path(config)
-            if config
-            else (
-                HOME / "config.toml"
-                if (HOME / "config.toml").exists()
-                else Path(__file__).with_name("default.toml")
-            )
-        ).security.isolation
-        self.custom_config = bool(config)
-        self.path = Path(os.environ.get("RIVET_WORKSPACE", os.getcwd())).resolve(
-            strict=True
+        self.cfg = worker_config or load(Path(config) if config else None)
+        self.base_security = (
+            "bubblewrap"
+            if self.worker
+            else load(
+                Path(config)
+                if config
+                else (
+                    HOME / "config.toml"
+                    if (HOME / "config.toml").exists()
+                    else Path(__file__).with_name("default.toml")
+                )
+            ).security.isolation
         )
+        self.custom_config = bool(config)
+        self.path = worker_root or Path(
+            os.environ.get("RIVET_WORKSPACE", os.getcwd())
+        ).resolve(strict=True)
+        self.read_only = self.cfg.workspace.read_only
         self.preferred = os.environ.get("RIVET_DESKTOP_MODEL")
         self.closed = False
         self.pending: tuple[str, threading.Event] | None = None
@@ -97,7 +105,8 @@ class Bridge:
         )
         result = []
         for sid, model, status, title, stamp, events in rows:
-            usage = [e["usage"] for e in json.loads(events or "[]") if e.get("usage")]
+            trace = json.loads(events or "[]")
+            usage = [e["usage"] for e in trace if e.get("usage")]
 
             def total(key: str, entries: list[Data] = usage) -> int | None:
                 numbers = [u[key] for u in entries if type(u.get(key)) is int]
@@ -113,6 +122,19 @@ class Bridge:
                     input=total("prompt_tokens"),
                     output=total("completion_tokens"),
                     tokens=total("total_tokens"),
+                    model_steps=sum(
+                        bool(e.get("model_call") or e.get("failed_generation"))
+                        for e in trace
+                    )
+                    if any("model_call" in e for e in trace)
+                    else None,
+                    operations=sum("tool" in e for e in trace),
+                    failed_tools=sum(
+                        e.get("ok") is False and "tool" in e for e in trace
+                    ),
+                    recoveries=sum(bool(e.get("recovery")) for e in trace)
+                    if any("recovery" in e for e in trace)
+                    else None,
                 )
             )
         return result
@@ -188,6 +210,9 @@ class Bridge:
                     streaming=cfg.models[n].streaming,
                     tools=cfg.models[n].tools,
                     structured=cfg.models[n].structured,
+                    protocol=cfg.models[n].ollama_protocol
+                    if cfg.providers[cfg.models[n].provider].type == "ollama"
+                    else None,
                     reasoning=select(cfg, n).reasoning_control,
                 )
                 for a, n in cfg.visible().items()
@@ -198,8 +223,20 @@ class Bridge:
         cfg = self.cfg
         root = store.root
         action = p["action"]
+        if self.worker:
+            from .worker import ACTIONS
+
+            if action not in ACTIONS:
+                raise Failure("Unavailable in worker mode")
         if p.get("protocol", 1) != 1:
             raise Failure("Unsupported protocol version")
+        if self.read_only and action in {
+            "resolve_write",
+            "inspect_server",
+            "diff",
+            "compare",
+        }:
+            raise Failure("This workspace is read only")
         if action == "trials":
             return store.trial_history()
         if action == "compare":
@@ -317,12 +354,26 @@ class Bridge:
             if not path.is_dir():
                 raise Failure("Choose a directory")
             Root(path, cfg)
+            self.read_only = cfg.workspace.read_only or p.get("read_only") is True
             self.path = path
             return str(path)
-        if action == "home":
+        if action in {"home", "resolve_write"}:
+            from .journal import Journal
+
+            journal = Journal(store, "")
+            if action == "resolve_write":
+                if (
+                    p.get("choice") not in {"undo", "keep"}
+                    or p.get("workspace") != store.key
+                ):
+                    raise Failure("Invalid workspace or recovery choice")
+                journal.resolve(p["operation"], p["choice"] == "undo")
+                return True
             return dict(
                 path=str(self.path),
+                read_only=self.read_only,
                 sessions=self.history(store),
+                pending=journal.pending(),
                 policy=cfg.security.model_dump(),
                 limits=cfg.agent.model_dump(),
                 providers={n: e.base_url for n, e in cfg.providers.items()},
@@ -343,21 +394,51 @@ class Bridge:
                     except Failure as exc:
                         results[name] = str(exc)
             return results
+        if action == "branch_session":
+            old = store.get(p["id"])
+            branch = State(old.task, old.model, status="branched")
+            branch.messages = [
+                m
+                for m in old.messages
+                if m["role"] in {"assistant", "user"}
+                and m.get("content")
+                and not m.get("tool_calls")
+            ]
+            branch.events = [dict(branched_from=old.id)]
+            store.save(branch)
+            return self.snapshot(branch)
         if action == "delete_session":
             store.delete_session(p["id"])
             return True
         if action == "session":
             return self.snapshot(store.get(p["id"]))
+        if action in {"restore_preview", "restore_apply"}:
+            from .project import restore_index
+
+            if self.read_only or not self.approve(
+                "command",
+                "git_inspect",
+                dict(action="read index", path=p["path"], cwd=store.key),
+            ):
+                raise Failure("Restore declined")
+            return await restore_index(
+                store,
+                p["path"],
+                str(p["digest"]) if action == "restore_apply" else None,
+            )
         if action == "diff":
+            view = p.get("view", "diff")
+            if view not in {"diff", "staged", "unstaged", "status"}:
+                raise Failure("Unknown Git view")
             if (
                 cfg.security.command == "deny"
                 or cfg.security.network == "deny"
                 or not self.approve(
-                    "command", "git_inspect", dict(action="diff", cwd=str(self.path))
+                    "command", "git_inspect", dict(action=view, cwd=str(self.path))
                 )
             ):
                 raise Failure("Diff declined")
-            return await inspect_git(root, "diff")
+            return await inspect_git(root, view)
         if action == "default":
             if p["model"] not in cfg.visible().values():
                 raise Failure("Model unavailable")
@@ -374,6 +455,15 @@ class Bridge:
 
         def configured(name: str) -> Gateway:
             gateway = select(cfg, name)
+            mode = p.get("ollama_protocol")
+            if (
+                name == alias
+                and gateway.endpoint.type == "ollama"
+                and mode in ("native", "json")
+            ):
+                gateway.model = gateway.model.model_copy(
+                    update={"ollama_protocol": mode}
+                )
             if isinstance(p.get("reasoning"), bool):
                 gateway.set_reasoning(p["reasoning"])
             return gateway
@@ -412,7 +502,11 @@ class Bridge:
         key = p.get("request")
         store = None
         try:
-            store = Store(Path(self.cfg.session.database), Root(self.path, self.cfg))
+            active = self.cfg
+            if self.read_only:
+                active = self.cfg.model_copy(deep=True)
+                active.workspace.read_only = True
+            store = Store(Path(self.cfg.session.database), Root(self.path, active))
             result = await self.execute(p, store)
             send("result", request=key, data=result)
         except asyncio.CancelledError:
@@ -458,6 +552,22 @@ class Bridge:
             try:
                 for line in sys.stdin:
                     p = json.loads(line)
+                    if self.worker:
+                        from .worker import ACTIONS
+
+                        if (
+                            p.get("protocol") != 1
+                            or p.get("action") not in ACTIONS
+                            or p.get("action") in {"run", "ask"}
+                            and p.get("workspace") != str(self.path)
+                        ):
+                            send(
+                                "error",
+                                request=p.get("request"),
+                                message="Worker requires protocol 1 and matching workspace",
+                            )
+                            continue
+                        p.pop("edits", None)
                     if p["action"] in ("read", "files"):
                         reads.submit(self.inspect, p, self.path)
                     elif p["action"] == "revoke":

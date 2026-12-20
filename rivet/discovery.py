@@ -110,6 +110,7 @@ def detected(source: str, mid: str, row: Data, native: bool) -> Profile:
         return Profile(
             provider=source,
             model_id=mid,
+            stream_artifacts=coder3,
             context=12288 if coder3 else 6144 if coder else 4096,
             output=4096 if coder3 else 1536 if coder else 768,
             history_result_bytes=768,

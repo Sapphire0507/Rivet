@@ -1,3 +1,6 @@
+import { Layouts, Panels } from "./board";
+import { Recovery } from "./evidence";
+const workspaceDrafts = new Map<string, string>();
 import { Theme, Interactions } from "./interactions";
 import {
   Component,
@@ -53,6 +56,7 @@ const Pages = lazy(() => import("./pages"));
 const links = [
   ["Workbench", SquareTerminal],
   ["Sessions", History],
+  ["Board", Activity],
   ["Files", Files],
   ["Changes", GitCompare],
   ["Models", Cpu],
@@ -77,6 +81,14 @@ function Palette() {
           if (e.key === "Enter" && entries[0]) navigate(entries[0][0]);
         }}
       />
+      {!q && <Layouts />}
+      {(["Preview", "Output"] as const)
+        .filter((n) => n.toLowerCase().includes(q.toLowerCase()))
+        .map((n) => (
+          <button key={n} className="file" onClick={() => navigate(n)}>
+            {n} panel
+          </button>
+        ))}
       {entries.map(([name, Icon]) => (
         <button key={name} className="file" onClick={() => navigate(name)}>
           <Icon />
@@ -88,15 +100,21 @@ function Palette() {
 }
 function Consent() {
   const p = app((s) => s.approval);
+  const workspace = app((s) => s.home?.path);
   const editable =
     p &&
     p.level === "modify" &&
     ["write_file", "edit_file", "batch_edit", "batch_write"].includes(p.name);
   return p ? (
     <Modal title={"Approval required · " + p.name} close={() => decide(false)}>
+      <p className="scope">
+        {workspace} · {p.level} · one operation
+      </p>
       <p>
         {p.level === "command"
-          ? "Host access can read credentials, use the network or modify files outside this project."
+          ? p.args.isolation === "bubblewrap"
+            ? "Bubblewrap isolation. Review the command and workspace writes."
+            : "Host access can read credentials, use the network or modify files outside this project."
           : p.name === "web_search"
             ? "Send the query to DuckDuckGo. If unavailable, Rivet will try Stack Overflow. Results are untrusted."
             : "Review the exact operation before granting access."}
@@ -137,6 +155,11 @@ function Consent() {
 }
 function Project({ close }: { close: () => void }) {
   const path = app((s) => s.home?.path);
+  const roots: Record<string, boolean> = JSON.parse(
+    localStorage.getItem("rivet.roots") || "{}",
+  );
+  const [directory, change] = useState(path || "");
+  const [readonly, restrict] = useState(!!app.getState().home?.read_only);
   return (
     <Modal title="Open workspace" close={close}>
       <form
@@ -145,21 +168,57 @@ function Project({ close }: { close: () => void }) {
           const path = new FormData(e.currentTarget).get("path");
           close();
           job("Opening", async () => {
-            await rpc("open", { path });
+            const old = app.getState();
+            const opened = await rpc<string>("open", {
+              path,
+              read_only: readonly,
+            });
+            if (old.home) roots[old.home.path] = !!old.home.read_only;
+            roots[opened] = readonly;
+            localStorage.setItem("rivet.roots", JSON.stringify(roots));
+            if (old.home) workspaceDrafts.set(old.home.path, old.draft);
             clearTask();
-            set({ file: "" });
+            set({ file: "", draft: workspaceDrafts.get(opened) || "" });
             await refreshHome();
           });
         }}
       >
         <label>
           Local directory
-          <input required defaultValue={path} name="path" />
+          <input
+            required
+            value={directory}
+            onChange={(e) => {
+              change(e.target.value);
+              restrict(roots[e.target.value] ?? true);
+            }}
+            name="path"
+          />
         </label>
-        <p>
-          Switching clears the current draft. Saved sessions stay with their
-          project.
-        </p>
+        <div>
+          {Object.entries(roots).map(([root, ro]) => (
+            <button
+              type="button"
+              className="file"
+              key={root}
+              onClick={() => {
+                change(root);
+                restrict(ro);
+              }}
+            >
+              {root} · {ro ? "read only" : "workspace policy"}
+            </button>
+          ))}
+        </div>
+        <label>
+          <input
+            type="checkbox"
+            checked={readonly}
+            onChange={(e) => restrict(e.target.checked)}
+          />{" "}
+          Read only · block commands, extensions and project writes
+        </label>
+        <p>Drafts stay with each workspace until Rivet closes.</p>
         <button className="primary">
           Open directory <ArrowRight />
         </button>
@@ -188,7 +247,7 @@ function Nav({ page }: { page: Page }) {
         <Plus />
         New task<kbd>Ctrl N</kbd>
       </button>
-      {links.slice(0, 4).map(([name, Icon]) => (
+      {links.slice(0, 5).map(([name, Icon]) => (
         <button
           key={name}
           aria-current={name === page ? "page" : undefined}
@@ -217,7 +276,7 @@ function Nav({ page }: { page: Page }) {
         {!sessions?.length && <small>No recent sessions</small>}
       </section>
       <div className="tail">
-        {links.slice(4).map(([name, Icon]) => (
+        {links.slice(5).map(([name, Icon]) => (
           <button
             key={name}
             aria-current={name === page ? "page" : undefined}
@@ -300,7 +359,12 @@ function App() {
       }
     };
     const query = matchMedia("(max-width:1000px)");
-    const resize = () => set({ inspector: !query.matches, menu: false });
+    const resize = () =>
+      set({
+        inspector:
+          !query.matches && localStorage.getItem("rivet.layout") !== "focus",
+        menu: false,
+      });
     resize();
     query.addEventListener("change", resize);
     window.addEventListener("keydown", key);
@@ -341,6 +405,7 @@ function App() {
             <Folder />
             <span className="truncate">
               {home?.path.split("/").pop() || "Workspace"}
+              {home?.read_only ? " · Read only" : ""}
             </span>
             <ChevronDown />
           </button>
@@ -373,6 +438,8 @@ function App() {
             </button>
           </div>
         )}
+        <Panels key={home?.path} page={page} />
+        <Recovery />
         <motion.div
           className="surface"
           key={page}

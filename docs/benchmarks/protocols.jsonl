@@ -1,0 +1,8 @@
+{"model": "qwen2.5-coder:3b-instruct-q5_K_M", "protocol": "json", "pair": 0, "seconds": 24.05, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 175, "recovery_steps": 0}
+{"model": "qwen2.5-coder:3b-instruct-q5_K_M", "protocol": "native", "pair": 0, "seconds": 26.09, "passed": false, "error": "Failure Incomplete local task: missing required tool call", "tools": 0, "model_calls": 1, "tokens": 356, "recovery_steps": 0}
+{"model": "qwen2.5-coder:3b-instruct-q5_K_M", "protocol": "native", "pair": 1, "seconds": 8.72, "passed": false, "error": "Failure Incomplete local task: missing required tool call", "tools": 0, "model_calls": 1, "tokens": 356, "recovery_steps": 0}
+{"model": "qwen2.5-coder:3b-instruct-q5_K_M", "protocol": "json", "pair": 1, "seconds": 10.07, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 175, "recovery_steps": 0}
+{"model": "gemma4:e2b-it-qat", "protocol": "json", "pair": 0, "seconds": 55.26, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 374, "recovery_steps": 0}
+{"model": "gemma4:e2b-it-qat", "protocol": "native", "pair": 0, "seconds": 26.99, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 368, "recovery_steps": 0}
+{"model": "gemma4:e2b-it-qat", "protocol": "native", "pair": 1, "seconds": 25.02, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 368, "recovery_steps": 0}
+{"model": "gemma4:e2b-it-qat", "protocol": "json", "pair": 1, "seconds": 40.33, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 374, "recovery_steps": 0}

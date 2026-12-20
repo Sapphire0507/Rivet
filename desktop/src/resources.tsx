@@ -2,6 +2,9 @@ import { useState } from "react";
 import { app, job, rpc, stop } from "./runtime";
 type Server = {
   script: string;
+  sha256?: string;
+  version?: string;
+  publisher?: string;
   tools: string[];
   resources: string[];
   enabled: boolean;
@@ -125,7 +128,13 @@ export function Resources() {
           </p>
           {Object.entries(info.preferences.servers).map(([name, item]) => (
             <div key={name}>
-              <strong>{name}</strong> · {item.enabled ? "Enabled" : "Disabled"}{" "}
+              <strong>{name}</strong> {item.version} · {item.publisher}{" "}
+              <small title={item.sha256}>
+                {item.sha256
+                  ? "Pinned " + item.sha256.slice(0, 12)
+                  : "Unpinned"}
+              </small>{" "}
+              · {item.enabled ? "Enabled" : "Disabled"}{" "}
               <button
                 disabled={busy}
                 onClick={() => {

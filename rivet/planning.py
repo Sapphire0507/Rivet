@@ -81,3 +81,36 @@ def observe(items: list[Data], tool: str, raw: str, result: Data) -> bool:
             item["status"] = "active"
             break
     return before != [t["status"] for t in items]
+
+
+def reactivate(items: list[Data]) -> None:
+    """Preserve finished work and reopen the first unfinished step."""
+    active = False
+    for item in items:
+        if item["status"] != "done":
+            item["status"] = "pending" if active else "active"
+            active = True
+
+
+def python_manifest(request: str) -> list[Data]:
+    """Only use explicit consecutive Python deliverables, never inferred paths."""
+    import re
+
+    header = re.search(r"(?i)\bcreate (?:these|the following) files:[ \t]*\n", request)
+    if not header or re.search(
+        r"(?i)\b(?:if|unless|existing|instead|never|not|before|ask|inspect)\b", request
+    ):
+        return []
+    files = []
+    for line in request[header.end() :].splitlines():
+        match = re.fullmatch(r"(?:[-*] +)?`?([\w-]+\.py)`?[: ]+(.+)", line.strip())
+        if not match:
+            if line.strip() and not re.match(
+                r"(?i)^run (?:the )?tests?\b", line.strip()
+            ):
+                return []
+            break
+        files.append(dict(path=match[1], action=match[2][:400]))
+    if not 2 <= len(files) <= 12 or len({f["path"] for f in files}) != len(files):
+        return []
+    return files

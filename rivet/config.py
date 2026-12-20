@@ -50,6 +50,8 @@ class Profile(Strict):
     bytes_per_token: float = Field(default=3, ge=1, le=5)
     history_result_bytes: int = Field(default=2048, ge=64)
     tools: bool = True
+    ollama_protocol: Literal["json", "native"] = "json"
+    stream_artifacts: bool = False
     tool_exposure: Literal["adaptive", "full"] = "adaptive"
     streaming: bool = True
     parallel: bool = False
@@ -83,6 +85,11 @@ class Agent(Strict):
 
 
 class Limits(Strict):
+    cpu_seconds: PositiveInt = 120
+    address_mib: PositiveInt = 2048
+    file_mib: PositiveInt = 128
+    processes: PositiveInt = 4096
+    workspace_mib: PositiveInt | None = None
     seconds: PositiveInt = 60
     output: PositiveInt = 30000
     file_bytes: PositiveInt = 2000000
@@ -90,6 +97,9 @@ class Limits(Strict):
 
 
 class Server(Strict):
+    sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    version: str | None = None
+    publisher: str | None = None
     script: str
     enabled: bool = False
     tools: list[str] = []
@@ -108,6 +118,7 @@ class Policy(Strict):
 
 
 class Workspace(Strict):
+    read_only: bool = False
     exclude: list[str] = []
 
 

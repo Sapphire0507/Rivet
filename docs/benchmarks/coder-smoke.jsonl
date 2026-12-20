@@ -1,0 +1,6 @@
+{"model": "qwen2.5-coder:3b-instruct-q5_K_M", "task": "python", "protocol": "json", "pair": 0, "seconds": 14.91, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 99, "fallback": false, "recovery_steps": 0}
+{"model": "qwen2.5-coder:3b-instruct-q5_K_M", "task": "lookup", "protocol": "json", "pair": 0, "seconds": 13.48, "passed": false, "error": "", "tools": 0, "model_calls": 1, "tokens": 191, "fallback": false, "recovery_steps": 0}
+{"model": "qwen2.5-coder:1.5b-instruct-q4_K_M", "task": "python", "protocol": "json", "pair": 0, "seconds": 15.92, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 156, "fallback": false, "recovery_steps": 0}
+{"model": "qwen2.5-coder:1.5b-instruct-q4_K_M", "task": "lookup", "protocol": "json", "pair": 0, "seconds": 9.44, "passed": false, "error": "", "tools": 0, "model_calls": 1, "tokens": 194, "fallback": false, "recovery_steps": 0}
+{"model": "qwen2.5-coder:0.5b-instruct-q8_0", "task": "python", "protocol": "json", "pair": 0, "seconds": 8.95, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 153, "fallback": false, "recovery_steps": 0}
+{"model": "qwen2.5-coder:0.5b-instruct-q8_0", "task": "lookup", "protocol": "json", "pair": 0, "seconds": 3.34, "passed": false, "error": "", "tools": 0, "model_calls": 1, "tokens": 186, "fallback": false, "recovery_steps": 0}

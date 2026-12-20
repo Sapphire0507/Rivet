@@ -8,7 +8,7 @@ from pathlib import Path
 
 from pydantic import PositiveInt
 
-from .config import Strict
+from .config import Limits, Strict
 from .workspace import Denied, Root
 
 
@@ -107,6 +107,32 @@ def sandbox() -> list[str]:
     ]
 
 
+def quotas(limits: Limits) -> list[str]:
+    if not os.access("/usr/bin/prlimit", os.X_OK):
+        raise Denied("Process resource limits unavailable")
+    return [
+        "/usr/bin/prlimit",
+        f"--cpu={limits.cpu_seconds}",
+        f"--as={limits.address_mib << 20}",
+        f"--fsize={limits.file_mib << 20}",
+        f"--nproc={limits.processes}",
+        "--core=0",
+        "--",
+    ]
+
+
+def workspace_size(root: Root) -> int:
+    total = 0
+    with root.directory() as fd:
+        for _, _, files, parent in os.fwalk(".", dir_fd=fd, follow_symlinks=False):
+            for file in files:
+                try:
+                    total += os.stat(file, dir_fd=parent, follow_symlinks=False).st_size
+                except FileNotFoundError:
+                    pass
+    return total
+
+
 async def run(
     root: Root,
     c: Command,
@@ -128,6 +154,7 @@ async def run(
         )
         proc = await asyncio.create_subprocess_exec(
             *prefix,
+            *quotas(limits),
             c.program,
             *c.args,
             cwd=f"/proc/self/fd/{fd}",
@@ -158,13 +185,34 @@ async def run(
         asyncio.create_task(proc.wait()),
     ]
     timed = False
+    over = False
+
+    async def monitor() -> None:
+        while limits.workspace_mib and proc.returncode is None:
+            if (
+                await asyncio.to_thread(workspace_size, root)
+                > limits.workspace_mib << 20
+            ):
+                nonlocal over
+                over = True
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                return
+            await asyncio.sleep(1)
+
+    watcher = asyncio.create_task(monitor())
     try:
         _, pending = await asyncio.wait(
             tasks, timeout=min(c.timeout or limits.seconds, limits.seconds)
         )
         timed = bool(pending)
     finally:
+        watcher.cancel()
         try:
+            os.killpg(proc.pid, signal.SIGTERM)
+            await asyncio.sleep(0.2)
             os.killpg(proc.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
@@ -175,7 +223,9 @@ async def run(
             await asyncio.gather(*tasks, return_exceptions=True)
             raise TimeoutError("subprocess pipes did not close")
         await asyncio.gather(*tasks)
+        await asyncio.gather(watcher, return_exceptions=True)
     return dict(
+        workspace_quota=over,
         pid=proc.pid,
         status=proc.returncode,
         timeout=timed,

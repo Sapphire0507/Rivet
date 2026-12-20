@@ -359,3 +359,101 @@ async def test_empty_suite_and_unknown_executable(db):
     assert not r["ok"] and "No tests discovered" in r["output"]
     r = await reg.dispatch("run_command", '{"program":"missing_rivet_runtime"}')
     assert not r["ok"] and "Executable missing" in r["output"]
+
+
+async def test_resume_unscoped_checklist(db):
+    db.root.cfg.agent.auto_batch = False
+    objective = "Build a Python app using only the standard library. Create a module and a unittest file. Run the tests."
+    files = [
+        dict(path="calc.py", action="addition"),
+        dict(path="test_calc.py", action="unit tests"),
+    ]
+    plan = calls(
+        (
+            "plan_implementation",
+            json.dumps(dict(approach="implement then test", files=files)),
+        )
+    )
+    source = "def add(a,b): return a+b"
+    first = calls(("write_file", json.dumps(dict(path="calc.py", content=source))))
+
+    class Pause(Script):
+        async def chat(self, *args):
+            if not self.queue:
+                raise asyncio.CancelledError()
+            return await super().chat(*args)
+
+    script = Pause(plan, first)
+    state = State(objective, "smoke")
+    events = []
+    rt = Runtime(db, lambda _: script, lambda *_: True, events.append)
+    with pytest.raises(asyncio.CancelledError):
+        await rt.run(state)
+    state = db.get(state.id)
+    assert [t["status"] for t in state.todos] == ["done", "active", "pending"]
+    state.messages.append({"role": "user", "content": "continue"})
+    state.iterations = db.root.cfg.agent.iterations
+    test = "import unittest, calc\nclass Tests(unittest.TestCase):\n def test_add(self): self.assertEqual(calc.add(1,2),3)"
+    script = Script(
+        calls(("write_file", json.dumps(dict(path="test_calc.py", content=test)))),
+        Reply("Verified"),
+    )
+    events.clear()
+    await rt.run(state)
+    assert db.root.read("calc.py").strip() == source
+    assert all(t["status"] == "done" for t in state.todos)
+    assert state.latest_check()["status"] == 0
+    assert [t["status"] for t in next(e["todos"] for e in events if "todos" in e)] == [
+        "done",
+        "active",
+        "pending",
+    ]
+
+
+def test_manifest_and_cli_validation(db):
+    from rivet.planning import python_manifest
+
+    prompt = "Build a CLI. Create these files:\ncore.py for math\ncli.py for python3 cli.py add 1 2\nRun the tests."
+    assert [f["path"] for f in python_manifest(prompt)] == ["core.py", "cli.py"]
+    assert not python_manifest("Do not " + prompt)
+    for code in ("import core", "if __name__ == '__main__': main()"):
+        with pytest.raises(Denied):
+            validate_project(db.root, prompt, {"cli.py": code})
+    validate_project(db.root, prompt, {"cli.py": "from core import main\nmain()"})
+    with pytest.raises(Denied):
+        validate_project(
+            db.root, "at least four unittest tests", {"test_core.py": "import unittest"}
+        )
+
+
+async def test_stop_during_commit_records_receipt(db, monkeypatch):
+    from rivet.tools import Registry
+
+    entered = asyncio.Event()
+    release = asyncio.Event()
+    dispatch = Registry.dispatch
+
+    async def held(self, name, raw):
+        result = await dispatch(self, name, raw)
+        if name == "write_file":
+            entered.set()
+            await release.wait()
+        return result
+
+    monkeypatch.setattr(Registry, "dispatch", held)
+    state = State("Create result.txt containing hello", "smoke")
+    script = Script(
+        calls(("write_file", json.dumps(dict(path="result.txt", content="hello"))))
+    )
+    rt = Runtime(db, lambda _: script, lambda *_: True, lambda _: None)
+    task = asyncio.create_task(rt.run(state))
+    await asyncio.wait_for(entered.wait(), 5)
+    task.cancel()
+    release.set()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    saved = db.get(state.id)
+    assert saved.status == "cancelled"
+    assert saved.todos[0]["status"] == "done"
+    assert saved.changed == ["result.txt"]
+    assert saved.work.wrote

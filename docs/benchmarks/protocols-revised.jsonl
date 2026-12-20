@@ -1,0 +1,8 @@
+{"model": "qwen2.5-coder:3b-instruct-q5_K_M", "protocol": "json", "pair": 0, "seconds": 15.69, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 175, "fallback": false, "recovery_steps": 0}
+{"model": "qwen2.5-coder:3b-instruct-q5_K_M", "protocol": "native", "pair": 0, "seconds": 46.62, "passed": true, "error": "", "tools": 1, "model_calls": 2, "tokens": 553, "fallback": true, "recovery_steps": 1}
+{"model": "qwen2.5-coder:3b-instruct-q5_K_M", "protocol": "native", "pair": 1, "seconds": 20.81, "passed": true, "error": "", "tools": 1, "model_calls": 2, "tokens": 553, "fallback": true, "recovery_steps": 1}
+{"model": "qwen2.5-coder:3b-instruct-q5_K_M", "protocol": "json", "pair": 1, "seconds": 16.92, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 175, "fallback": false, "recovery_steps": 0}
+{"model": "gemma4:e2b-it-qat", "protocol": "json", "pair": 0, "seconds": 42.71, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 374, "fallback": false, "recovery_steps": 0}
+{"model": "gemma4:e2b-it-qat", "protocol": "native", "pair": 0, "seconds": 60.75, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 429, "fallback": false, "recovery_steps": 0}
+{"model": "gemma4:e2b-it-qat", "protocol": "native", "pair": 1, "seconds": 63.88, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 429, "fallback": false, "recovery_steps": 0}
+{"model": "gemma4:e2b-it-qat", "protocol": "json", "pair": 1, "seconds": 71.87, "passed": true, "error": "", "tools": 1, "model_calls": 1, "tokens": 374, "fallback": false, "recovery_steps": 0}

@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 import httpx
 
 from .gateway import Data, Failure, Reply
+from .native import Calls, decode_native, transcript
 
 if TYPE_CHECKING:
     from .gateway import Gateway
@@ -137,6 +138,7 @@ async def chat(
     emit: Callable[[str], None] | None,
 ) -> Reply:
     m = client.model
+    native = bool(tools and m.tools and m.ollama_protocol == "native")
     if emit and tools:
         raise Failure("stream only plain text on Ollama")
     opts: Data = {"num_ctx": m.context, "num_predict": m.output, "temperature": 0}
@@ -144,10 +146,10 @@ async def chat(
         opts["num_thread"] = client.endpoint.threads
     payload: Data = {
         "model": m.model_id,
-        "messages": chat_messages(messages, tools),
+        "messages": transcript(messages) if native else chat_messages(messages, tools),
         "options": opts,
         "keep_alive": client.endpoint.keep_alive,
-        "stream": bool(emit),
+        "stream": bool(emit or (native and m.streaming)),
     }
     if m.reasoning is not None:
         payload["think"] = (
@@ -167,9 +169,14 @@ async def chat(
             "retrieve",
         }:
             opts["num_predict"] = min(m.output, 128)
-        payload["format"] = action_schema(tools)
+        if native:
+            payload["tools"] = tools
+        else:
+            payload["format"] = action_schema(tools)
     start = time.monotonic()
-    data = await client.request("chat", payload, emit)
+    data = await client.request(
+        "chat", payload, (lambda _: None) if native and m.streaming else emit
+    )
     if data.get("done_reason") == "length":
         exc = Failure("incomplete generation")
         prompt, output = data.get("prompt_eval_count"), data.get("eval_count")
@@ -187,14 +194,22 @@ async def chat(
         or not isinstance(msg, dict)
         or msg.get("role") != "assistant"
         or not isinstance(msg.get("content"), str)
-        or not msg["content"].strip()
+        or (not msg["content"].strip() and not (native and msg.get("tool_calls")))
+        or (not native and msg.get("tool_calls"))
     ):
         raise Failure("malformed completion")
-    reply = decode(msg["content"], tools)
+    reply = (
+        decode_native(msg, tools)
+        if native and msg.get("tool_calls")
+        else Reply(msg["content"])
+        if native
+        else decode(msg["content"], tools)
+    )
     reply.metadata = {
         "model": data.get("model"),
         "seconds": time.monotonic() - start,
         "ttft": data.get("ttft"),
+        "protocol": "native" if native else "json" if tools else "text",
     }
     for key in ["load_duration", "prompt_eval_duration", "eval_duration"]:
         if type(data.get(key)) is int:
@@ -217,6 +232,7 @@ async def stream(response: httpx.Response, emit: Callable[[str], None]) -> Data:
     parts = []
     size = 0
     first = None
+    calls = Calls()
     async for line in response.aiter_lines():
         if not line.strip():
             continue
@@ -227,7 +243,11 @@ async def stream(response: httpx.Response, emit: Callable[[str], None]) -> Data:
         if packet.get("error"):
             raise Failure("stream error")
         msg = packet["message"]
-        text = msg["content"]
+        text = msg.get("content", "")
+        if msg.get("tool_calls"):
+            calls.add(msg["tool_calls"])
+            if first is None:
+                first = time.monotonic() - start
         if msg["role"] != "assistant" or not isinstance(text, str):
             raise Failure("malformed response")
         if text:
@@ -237,6 +257,8 @@ async def stream(response: httpx.Response, emit: Callable[[str], None]) -> Data:
             emit(text)
         if packet.get("done") is True:
             msg["content"] = "".join(parts)
+            if calls.items and packet.get("done_reason") != "length":
+                msg["tool_calls"] = calls.finish()
             packet["ttft"] = first
             return packet
     raise Failure("interrupted stream")

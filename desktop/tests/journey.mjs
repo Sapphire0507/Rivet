@@ -191,6 +191,14 @@ try {
   );
   await click("Activity");
   await snap("trace");
+  await page.getByText("Review writes", { exact: true }).waitFor();
+  await page.locator(".run-summary button.file").first().click();
+  await page
+    .locator(".review-lines")
+    .filter({ hasText: "print(42)" })
+    .waitFor();
+  await snap("write-preview");
+  await page.keyboard.press("Escape");
   await page.getByLabel("Filter activity").fill("batch_write");
   await page
     .locator(".trace details summary")
@@ -308,6 +316,29 @@ try {
   assert(existsSync(cwd + "/demo/a.py"));
   await click("Workbench");
   assert.equal(await page.locator(".message.mine").count(), 0);
+  await click("Sessions");
+  await page
+    .locator(".record[data-session-id]")
+    .first()
+    .click({ button: "right" });
+  await page.getByRole("menuitem", { name: "Branch conversation" }).click();
+  await page.getByText(/Conversation copied/).waitFor();
+  await click("Sessions");
+  await click("Compare sessions");
+  for (const row of (
+    await page.locator(".record[data-session-id]").all()
+  ).slice(0, 2))
+    await row.click();
+  assert.equal(await page.locator(".compare-runs section").count(), 2);
+  await snap("comparison");
+  await click("Board");
+  await page.getByText("Run board", { exact: true }).waitFor();
+  await snap("board");
+  issues += await axe();
+  await click("Workbench");
+  const grip = page.getByRole("separator", { name: "Inspector width" });
+  await grip.press("ArrowLeft");
+  assert.equal(await grip.getAttribute("aria-valuenow"), "330");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(250);
   await snap("phone");

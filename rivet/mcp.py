@@ -132,6 +132,11 @@ def install(reg: Registry) -> None:
         script = Path(srv.script)
         if not script.is_absolute() or not script.is_file() or script.is_symlink():
             raise Denied("Expected trusted absolute MCP script path")
+        import hashlib
+        from tempfile import TemporaryDirectory
+
+        from .process import quotas
+
         token = os.getenv(srv.auth_env, "") if srv.auth_env else ""
         if srv.auth_env and not token:
             raise Denied("Missing MCP credential")
@@ -141,44 +146,60 @@ def install(reg: Registry) -> None:
         if token:
             args.remove("--clearenv")
             env["RIVET_MCP_TOKEN"] = token
-        proc = await asyncio.create_subprocess_exec(
-            *args,
-            "--ro-bind",
-            str(script),
-            "/server.py",
-            "--chdir",
-            "/tmp",
-            "--",
-            "/usr/bin/python3",
-            "-IBu",
-            "/server.py",
-            env=env,
-            cwd="/",
-            stdin=asyncio.subprocess.PIPE,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.DEVNULL,
-            limit=131072,
-        )
-        try:
-            async with asyncio.timeout(min(15, cfg.tools.seconds)):
-                data = await exchange(proc, req, srv.tools, srv.resources)
-                return dict(untrusted_mcp=data)
-        except Denied:
-            raise
-        except (ValueError, TypeError, RecursionError, TimeoutError, OSError) as exc:
-            raise Denied("MCP exchange failed: " + type(exc).__name__) from None
-        finally:
-            if proc.returncode is None:
-                try:
-                    proc.kill()
-                except ProcessLookupError:
-                    pass
-            if proc.stdin:
-                proc.stdin.close()
-            if proc.stdout:
-                while await proc.stdout.read(16384):
-                    pass
-            await proc.wait()
+        with TemporaryDirectory() as tmp:
+            snapshot = Path(tmp) / "server.py"
+            with script.open("rb") as source:
+                content = source.read(1048577)
+            if len(content) > 1048576 or (
+                srv.sha256 and hashlib.sha256(content).hexdigest() != srv.sha256
+            ):
+                raise Denied("MCP script integrity check failed")
+            snapshot.write_bytes(content)
+            proc = await asyncio.create_subprocess_exec(
+                *args,
+                "--ro-bind",
+                str(snapshot),
+                "/server.py",
+                "--chdir",
+                "/tmp",
+                "--",
+                *quotas(cfg.tools),
+                "/usr/bin/python3",
+                "-IBu",
+                "/server.py",
+                env=env,
+                cwd="/",
+                stdin=asyncio.subprocess.PIPE,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.DEVNULL,
+                limit=131072,
+            )
+            try:
+                async with asyncio.timeout(min(15, cfg.tools.seconds)):
+                    data = await exchange(proc, req, srv.tools, srv.resources)
+                    return dict(untrusted_mcp=data)
+            except Denied:
+                raise
+            except (
+                ValueError,
+                TypeError,
+                RecursionError,
+                TimeoutError,
+                OSError,
+            ) as exc:
+                raise Denied("MCP exchange failed: " + type(exc).__name__) from None
+            finally:
+                if proc.returncode is None:
+                    try:
+                        proc.kill()
+                    except ProcessLookupError:
+                        pass
+                if proc.stdin:
+                    proc.stdin.close()
+                if proc.stdout:
+                    while await proc.stdout.read(16384):
+                        pass
+                await proc.wait()
 
     reg.add(
         "mcp_request",

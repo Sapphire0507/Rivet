@@ -1,3 +1,4 @@
+import { Evidence } from "./evidence";
 import { Fragment } from "react";
 import { WorkLog } from "./live";
 import { Agent, Picker } from "./interactions";
@@ -386,6 +387,7 @@ function Trace({ events }: { events: EventData[] }) {
   const longest = Math.max(0.001, ...rows.map((e) => e.seconds || 0));
   return (
     <div className="trace">
+      <Evidence events={events} />
       {assessment && <p>Assessment · {assessment}</p>}
       {latest && (
         <details className="budget">
@@ -431,6 +433,7 @@ function Trace({ events }: { events: EventData[] }) {
                 ? "Retry · " + e.remaining + "s"
                 : "Model · " + e.iteration)}
             <small>
+              {e.protocol ? e.protocol + " · " : ""}
               {e.seconds?.toFixed(2)}
               {e.seconds != null ? "s " : ""}
               {e.tool
@@ -470,6 +473,20 @@ function Trace({ events }: { events: EventData[] }) {
   );
 }
 function Inspector() {
+  const [width, resize] = useState(
+    () => Number(localStorage.getItem("rivet.inspector")) || 310,
+  );
+  function adjust(value: number) {
+    const next = Math.min(560, Math.max(270, Math.round(value)));
+    resize(next);
+    localStorage.setItem("rivet.inspector", String(next));
+  }
+  useEffect(() => {
+    const load = () =>
+      resize(Number(localStorage.getItem("rivet.inspector")) || 310);
+    window.addEventListener("rivet-layout", load);
+    return () => window.removeEventListener("rivet-layout", load);
+  }, []);
   const [tab, select] = useState("Plan");
   const todos = task((s) => s.todos),
     approach = task((s) => s.approach),
@@ -477,7 +494,35 @@ function Inspector() {
     files = task((s) => s.changed),
     checks = task((s) => s.checks);
   return (
-    <aside className="inspector">
+    <aside
+      className="inspector"
+      style={{ "--pane": width + "px" } as React.CSSProperties}
+    >
+      <div
+        className="pane-grip"
+        role="separator"
+        aria-label="Inspector width"
+        aria-orientation="vertical"
+        tabIndex={0}
+        aria-valuemin={270}
+        aria-valuemax={560}
+        aria-valuenow={width}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+            e.preventDefault();
+            adjust(width + (e.key === "ArrowLeft" ? 20 : -20));
+          }
+        }}
+        onDoubleClick={() => adjust(310)}
+        onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+        onPointerMove={(e) => {
+          if (e.currentTarget.hasPointerCapture(e.pointerId))
+            adjust(
+              e.currentTarget.parentElement!.getBoundingClientRect().right -
+                e.clientX,
+            );
+        }}
+      />
       <header>
         {["Plan", "Activity"].map((t) => (
           <button key={t} aria-pressed={tab === t} onClick={() => select(t)}>

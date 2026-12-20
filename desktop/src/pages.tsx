@@ -1,3 +1,5 @@
+import { Board, Preview, OutputPage } from "./board";
+import { Protocol } from "./evidence";
 import { Skills } from "./skills";
 import { Resources, Trials, Residency } from "./resources";
 import { Picker } from "./interactions";
@@ -67,6 +69,8 @@ function PageHead({ children }: { children?: ReactNode }) {
   );
 }
 function Sessions() {
+  const [compare, choose] = useState<string[]>([]);
+  const [comparing, toggle] = useState(false);
   const sessions = app((s) => s.home?.sessions || []),
     busy = app((s) => s.busy);
   const [q, edit] = useState(""),
@@ -91,6 +95,53 @@ function Sessions() {
           Refresh
         </button>
       </PageHead>
+      {sessions.length >= 2 && (
+        <>
+          <button
+            aria-pressed={comparing}
+            onClick={() => {
+              toggle(!comparing);
+              choose([]);
+            }}
+          >
+            {comparing ? "Finish comparison" : "Compare sessions"}
+          </button>
+          {comparing && (
+            <>
+              <p>
+                Select two sessions below. Metrics cover each saved
+                conversation.
+              </p>
+              <div className="compare-runs">
+                {sessions
+                  .filter((s) => compare.includes(s.id))
+                  .map((s) => (
+                    <section key={s.id}>
+                      <strong>{s.title}</strong>
+                      <p>
+                        {s.model} · {s.status}
+                      </p>
+                      <dl>
+                        {Object.entries({
+                          "Reported tokens": s.tokens,
+                          "Model steps": s.model_steps,
+                          "Tool operations": s.operations,
+                          "Failed tools": s.failed_tools,
+                          "Recovery steps": s.recoveries,
+                        }).map(([key, v]) => (
+                          <div key={key}>
+                            <dt>{key}</dt>
+                            <dd>{number(v)}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </section>
+                  ))}
+              </div>
+            </>
+          )}
+        </>
+      )}
       <Filter q={q} edit={edit} what="sessions" />
       {!sessions.length && (
         <p>Session history will appear after an agent run in this workspace.</p>
@@ -102,7 +153,16 @@ function Sessions() {
           key={s.id}
           data-session-id={s.id}
           aria-haspopup="menu"
-          onClick={() => loadSession(s.id)}
+          aria-pressed={comparing ? compare.includes(s.id) : undefined}
+          onClick={() =>
+            comparing
+              ? choose(
+                  compare.includes(s.id)
+                    ? compare.filter((id) => id !== s.id)
+                    : [...compare.slice(-1), s.id],
+                )
+              : loadSession(s.id)
+          }
         >
           <div>
             <strong>{s.title}</strong>
@@ -225,6 +285,7 @@ function Models() {
               {m.streaming ? "streaming" : "buffered"} ·{" "}
               {m.structured ? "structured" : "plain"} · {m.output} output
             </small>
+            <Protocol model={m} />
           </div>
           <button
             disabled={!!busy || m.id === catalog?.preferred}
@@ -483,11 +544,42 @@ function Files() {
   );
 }
 function Changes() {
+  const file = app((s) => s.file),
+    home = app((s) => s.home);
+  const [preview, review] = useState<{
+    path: string;
+    digest: string;
+    diff: string;
+  }>();
   const [diff, update] = useState<string>(),
     busy = app((s) => s.busy);
   return (
     <div className="document">
       <PageHead>
+        {(["status", "staged", "unstaged"] as const).map((view) => (
+          <button
+            key={view}
+            disabled={!!busy}
+            onClick={() =>
+              job("Inspecting Git", async () => {
+                const result = await rpc<{
+                  stdout: string;
+                  stderr: string;
+                  status: number;
+                  truncated: boolean;
+                }>("diff", { view });
+                update(
+                  (result.status
+                    ? result.stderr
+                    : result.stdout || "No changes.") +
+                    (result.truncated ? "\n[Output truncated]" : ""),
+                );
+              })
+            }
+          >
+            {view}
+          </button>
+        ))}
         <button
           disabled={!!busy}
           onClick={() =>
@@ -511,6 +603,45 @@ function Changes() {
           Review Git diff
         </button>
       </PageHead>
+      {file && !home?.read_only && (
+        <button
+          className="file"
+          disabled={!!busy}
+          onClick={() =>
+            job("Preparing restore", async () =>
+              review(await rpc("restore_preview", { path: file })),
+            )
+          }
+        >
+          Review restore from index · {file}
+        </button>
+      )}
+      {preview && (
+        <Modal title="Restore tracked file?" close={() => review(undefined)}>
+          <p>
+            This replaces unstaged edits in {preview.path} with the indexed
+            version. The Git index stays unchanged.
+          </p>
+          <pre>{preview.diff}</pre>
+          <button onClick={() => review(undefined)}>Cancel</button>
+          <button
+            className="remove-session"
+            disabled={!!busy}
+            onClick={() => {
+              review(undefined);
+              void job("Restoring", async () => {
+                await rpc("restore_apply", {
+                  path: preview.path,
+                  digest: preview.digest,
+                });
+                update("Restored " + preview.path + " from the index.");
+              });
+            }}
+          >
+            Restore file
+          </button>
+        </Modal>
+      )}
       {diff == null ? (
         <p>
           Inspect tracked changes against HEAD. Rivet will request permission
@@ -528,7 +659,13 @@ export default function Pages({ page }: { page: Page }) {
   return (
     <div className="page">
       <div className="pagebody">
-        {page === "Skills" ? (
+        {page === "Board" ? (
+          <Board />
+        ) : page === "Preview" ? (
+          <Preview />
+        ) : page === "Output" ? (
+          <OutputPage />
+        ) : page === "Skills" ? (
           <Skills />
         ) : page === "Settings" ? (
           <Settings />

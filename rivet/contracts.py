@@ -82,18 +82,61 @@ def validate_project(root: Root, text: str, staged: dict[str, str]) -> None:
                 raise Denied(
                     f"{path}:{fn.lineno} implement {fn.name} instead of a placeholder"
                 )
-        if not PurePosixPath(path).name.startswith("test_"):
+        filename = PurePosixPath(path).name
+        if re.search(
+            r"(?i)\bpython3? +" + re.escape(filename) + r" +\S", text
+        ) and not any(
+            isinstance(node, (ast.If, ast.Try, ast.For, ast.With, ast.While))
+            or isinstance(node, (ast.Expr, ast.Assign))
+            and isinstance(node.value, ast.Call)
+            for node in tree.body
+        ):
+            raise Denied(
+                f"{path} needs an executable entry point to handle the example command."
+            )
+        if re.search(r"(?i)\bpython3? +" + re.escape(filename) + r" +\S", text):
+            calls_main = any(
+                isinstance(node, ast.Expr)
+                and isinstance(node.value, ast.Call)
+                and isinstance(node.value.func, ast.Name)
+                and node.value.func.id == "main"
+                for statement in tree.body
+                for node in (
+                    statement.body if isinstance(statement, ast.If) else [statement]
+                )
+            )
+            if calls_main and not any(
+                getattr(n, "name", "") == "main"
+                or isinstance(n, ast.Name)
+                and isinstance(n.ctx, ast.Store)
+                and n.id == "main"
+                or isinstance(n, ast.alias)
+                and (n.asname or n.name) in ("main", "*")
+                for n in ast.walk(tree)
+            ):
+                raise Denied(f"{path} calls main() but never defines or imports it.")
+        if not filename.startswith("test_"):
             continue
         tests = [f for f in functions if f.name.startswith("test")]
         count = re.search(
-            r"(?i)at least (\d{1,4}) (?:meaningful )?(?:unit )?tests", text
+            r"(?i)at least (\d{1,4}|one|two|three|four|five|six|seven|eight|nine|ten) (?:meaningful )?(?:unit |unittest )?tests",
+            text,
         )
+        minimum = 0
+        if count:
+            minimum = (
+                int(count[1])
+                if count[1].isdigit()
+                else "zero one two three four five six seven eight nine ten".split().index(
+                    count[1].lower()
+                )
+            )
         if (
             count
-            and len(tests) < int(count[1])
+            and len(tests) < minimum
             and len(set(re.findall(r"test_\w+\.py", text))) <= 1
         ):
-            raise Denied(f"{path} needs {count[1]} tests, found {len(tests)}")
+            raise Denied(f"{path} needs {minimum} tests, found {len(tests)}")
         for node in ast.walk(tree):
             if isinstance(node, ast.Assert) and isinstance(node.test, ast.Constant):
                 raise Denied(

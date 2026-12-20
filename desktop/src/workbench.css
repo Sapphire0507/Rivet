@@ -1582,3 +1582,102 @@ dialog button.remove-session {
 dialog button.remove-session:hover {
   background: #98241c;
 }
+.run-summary dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  font: 12px var(--mono);
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+.run-summary dd {
+  color: var(--good);
+}
+.run-summary button.file {
+  overflow-wrap: anywhere;
+  text-align: left;
+  justify-content: start;
+  width: 100%;
+  font: 12px var(--mono);
+}
+.run-summary details {
+  margin: 12px 0;
+  color: var(--muted);
+}
+.review-lines span[data-kind="+"] {
+  color: var(--good);
+}
+.review-lines span[data-kind="-"] {
+  color: light-dark(#a03928, #ff9482);
+}
+.protocol-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.protocol-choice .picker {
+  font-size: 12px;
+}
+.recovery-warning {
+  color: var(--accent);
+  background: var(--raised);
+  padding: 10px;
+}
+.compare-runs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 12px;
+  margin-block: 18px;
+}
+.compare-runs section {
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--rail);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.compare-runs dl div {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+}
+.compare-runs dd {
+  font-family: var(--mono);
+  color: var(--good);
+}
+.record[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+.pane-grip {
+  display: none;
+}
+@media (min-width: 1001px) {
+  .inspector {
+    position: relative;
+    width: min(40vw, var(--pane));
+  }
+  .pane-grip {
+    display: block;
+    position: absolute;
+    inset: 0 auto 0 -4px;
+    width: 8px;
+    cursor: col-resize;
+    touch-action: none;
+    z-index: 2;
+  }
+  .pane-grip:hover,
+  .pane-grip:focus-visible {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+}
+
+.pagehead {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.project form .file {
+  overflow-wrap: anywhere;
+}

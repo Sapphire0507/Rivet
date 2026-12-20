@@ -83,8 +83,10 @@ class Runtime:
             return allowed
 
         reg = Registry(root, consent, self.stream)
+        from .journal import Journal
         from .skills import Library
 
+        reg.journal = Journal(self.store, s.id)
         reg.library = Library(self.store)
         install(reg)
         knowledge.install(reg)

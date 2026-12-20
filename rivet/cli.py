@@ -39,6 +39,16 @@ def select(cfg: Settings, name: str) -> Gateway:
 
 
 async def execute(args: argparse.Namespace) -> None:
+    if args.command in {"worker", "remote"}:
+        from .worker import serve, ssh_args
+
+        if not args.task:
+            raise Failure("Specify the worker worktree or SSH alias")
+        if args.command == "worker":
+            await serve(Path(args.task))
+            return
+        connection = ssh_args(args.task)
+        os.execv(connection[0], connection)
     if args.command == "desktop":
         base = Path(__file__).resolve().parents[1] / "desktop" / "src-tauri" / "target"
         binary = next(
@@ -65,6 +75,18 @@ async def execute(args: argparse.Namespace) -> None:
         pref.read_text().strip() if not args.config and pref.exists() else cfg.default
     )
     cmd = args.command
+    if cmd == "extension":
+        from .extensions import manage
+
+        manage(args.task or "", args.value or "")
+        return
+    if cmd == "support-bundle":
+        from .support import bundle
+
+        destination = Path(args.task or "rivet-support.zip")
+        bundle(destination, cfg)
+        print("Saved offline diagnostics to", destination)
+        return
     out = Console(markup=False, highlight=False)
     fancy = out.is_terminal and not out.is_dumb_terminal
     if cmd == "config":
@@ -191,6 +213,10 @@ def main() -> None:
             "providers",
             "ask",
             "doctor",
+            "support-bundle",
+            "extension",
+            "worker",
+            "remote",
         ],
     )
     p.add_argument("task", nargs="?")

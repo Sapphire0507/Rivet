@@ -127,6 +127,9 @@ class Store:
         fd = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
         os.close(fd)
         self.db = sqlite3.connect(path, check_same_thread=False)
+        from .journal import migrate
+
+        migrate(self.db, path)
         self.db.executescript("""CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,root TEXT,data TEXT,updated REAL);
   CREATE TABLE IF NOT EXISTS skill_settings(root TEXT,name TEXT,enabled INTEGER,body TEXT,PRIMARY KEY(root,name));
   CREATE TABLE IF NOT EXISTS trials(root TEXT NOT NULL, recorded INTEGER NOT NULL, payload TEXT NOT NULL);

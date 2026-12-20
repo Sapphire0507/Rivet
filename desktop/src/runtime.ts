@@ -3,6 +3,9 @@ import { listen } from "@tauri-apps/api/event";
 import { create } from "zustand";
 
 export type Page =
+  | "Board"
+  | "Preview"
+  | "Output"
   | "Workbench"
   | "Sessions"
   | "Files"
@@ -12,6 +15,10 @@ export type Page =
   | "Usage"
   | "Settings";
 export type Summary = {
+  model_steps: number | null;
+  operations: number;
+  failed_tools: number;
+  recoveries: number | null;
   id: string;
   title: string;
   status: string;
@@ -22,6 +29,7 @@ export type Summary = {
   tokens: number | null;
 };
 export type Model = {
+  protocol?: string;
   alias: string;
   tools: boolean;
   streaming: boolean;
@@ -41,6 +49,8 @@ export type Catalog = {
   notes: Record<string, string>;
 };
 export type Home = {
+  read_only?: boolean;
+  pending?: { id: string; paths: string[] }[];
   path: string;
   sessions: Summary[];
   policy: Record<string, string>;
@@ -50,6 +60,14 @@ export type Home = {
 export type Todo = { status: string; action: string; path?: string };
 export type Entry = { role: string; content: string };
 export type EventData = {
+  trace_id?: string;
+  model_call?: boolean;
+  failed_generation?: boolean;
+  recovery?: boolean;
+  context_breakdown?: Record<string, number>;
+  review?: string;
+  operation?: number;
+  protocol?: string;
   routing?: string;
   turn?: number;
   target?: string;
@@ -387,6 +405,7 @@ export function run() {
       } else {
         const session = await rpc<Session>("run", {
           id,
+          ollama_protocol: localStorage.getItem("rivet.protocol." + model),
           prompt,
           model,
           reasoning,
@@ -425,6 +444,23 @@ export function deleteSession(id: string, workspace: string) {
     set({
       home: { ...home, sessions: home.sessions.filter((s) => s.id !== id) },
       notice: "Session deleted.",
+    });
+    await refreshHome();
+  });
+}
+
+export function branchSession(id: string) {
+  return job("Branching session", async () => {
+    const session = await rpc<Session>("branch_session", { id });
+    const draft = app.getState().draft;
+    clearTask();
+    task.setState(session, true);
+    set({
+      draft,
+      model: session.model,
+      mode: "run",
+      notice:
+        "Conversation copied. Files are shared. Run checks again for this branch.",
     });
     await refreshHome();
   });
