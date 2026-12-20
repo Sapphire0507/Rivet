@@ -269,6 +269,15 @@ class Bridge:
             return store.revise(
                 p["note"], p["revision"], p["body"], "user", p["valid"], p["confirmed"]
             )
+        if action in {"skills", "toggle_skill", "import_skill"}:
+            from .skills import Library
+
+            library = Library(store)
+            if action == "toggle_skill":
+                library.change(p["name"], p["enabled"])
+            elif action == "import_skill":
+                library.change(p["name"], True, p["body"])
+            return library.view()
         if action == "resources":
             runtime = Runtime(
                 store, lambda n: select(cfg, n), self.approve, lambda _: None
@@ -334,6 +343,9 @@ class Bridge:
                     except Failure as exc:
                         results[name] = str(exc)
             return results
+        if action == "delete_session":
+            store.delete_session(p["id"])
+            return True
         if action == "session":
             return self.snapshot(store.get(p["id"]))
         if action == "diff":

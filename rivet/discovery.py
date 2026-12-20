@@ -106,11 +106,12 @@ async def validate_key(
 def detected(source: str, mid: str, row: Data, native: bool) -> Profile:
     if native:
         coder = "coder" in mid.lower().split("/")[-1].split(":")[0]
+        coder3 = mid.lower().split("/")[-1].split("-instruct")[0] == "qwen2.5-coder:3b"
         return Profile(
             provider=source,
             model_id=mid,
-            context=6144 if coder else 4096,
-            output=1536 if coder else 768,
+            context=12288 if coder3 else 6144 if coder else 4096,
+            output=4096 if coder3 else 1536 if coder else 768,
             history_result_bytes=768,
             structured=True,
             reasoning="none"

@@ -8,6 +8,7 @@ export type Page =
   | "Files"
   | "Changes"
   | "Models"
+  | "Skills"
   | "Usage"
   | "Settings";
 export type Summary = {
@@ -49,6 +50,10 @@ export type Home = {
 export type Todo = { status: string; action: string; path?: string };
 export type Entry = { role: string; content: string };
 export type EventData = {
+  routing?: string;
+  turn?: number;
+  target?: string;
+  skills?: string[];
   session?: string;
   depth?: number;
   approach?: string;
@@ -400,5 +405,27 @@ export function run() {
     } finally {
       await refreshHome();
     }
+  });
+}
+
+export function deleteSession(id: string, workspace: string) {
+  return job("Deleting session", async () => {
+    const { home, draft, page } = app.getState();
+    if (
+      !home ||
+      home.path !== workspace ||
+      !home.sessions.some((s) => s.id === id)
+    )
+      throw new Error("Session unavailable in this workspace.");
+    await rpc("delete_session", { id });
+    if (task.getState().id === id) {
+      clearTask();
+      set({ draft, page });
+    }
+    set({
+      home: { ...home, sessions: home.sessions.filter((s) => s.id !== id) },
+      notice: "Session deleted.",
+    });
+    await refreshHome();
   });
 }

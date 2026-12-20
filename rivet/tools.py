@@ -16,6 +16,7 @@ from .contracts import validate_project
 from .gateway import Data
 from .privacy import redact
 from .process import Command, command_environment, normalize_args, resolve_program, run
+from .skills import Library
 from .web_search import WebSearch, web_search
 from .workspace import Denied, Root
 
@@ -84,6 +85,8 @@ type Handler = Callable[..., Any]
 
 
 class Registry:
+    library: "Library | None" = None
+
     def __init__(
         self, root: Root, approve: Approval, stream: Callable[[str], None] | None = None
     ):

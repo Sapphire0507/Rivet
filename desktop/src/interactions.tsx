@@ -1,7 +1,17 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, ChevronDown, Sun, Moon } from "lucide-react";
-import { app, feed, task, navigate, set, clearTask } from "./runtime";
+import { Modal } from "./primitives";
+import {
+  deleteSession,
+  loadSession,
+  app,
+  feed,
+  task,
+  navigate,
+  set,
+  clearTask,
+} from "./runtime";
 
 type Item = { label: string; action: () => void; checked?: boolean };
 type Anchor = { x: number; y: number; top: number; width: number };
@@ -160,6 +170,12 @@ export function Theme() {
   );
 }
 export function Interactions() {
+  const [pending, confirmDelete] = useState<{
+    id: string;
+    title: string;
+    workspace: string;
+  }>();
+  const busy = app((s) => !!s.busy);
   const [menu, show] = useState<{ pos: Anchor; items: Item[] }>();
   useEffect(() => {
     function context(e: MouseEvent) {
@@ -173,6 +189,30 @@ export function Interactions() {
       const r = target.getBoundingClientRect();
       const x = e.clientX || r.left,
         y = e.clientY || r.bottom;
+      const id =
+        target.closest<HTMLElement>("[data-session-id]")?.dataset.sessionId;
+      if (id) {
+        const { home, busy } = app.getState();
+        const session = home?.sessions.find((s) => s.id === id);
+        if (!busy && home && session) {
+          show({
+            pos: { x, y, top: y, width: 0 },
+            items: [
+              { label: "Open session", action: () => loadSession(id) },
+              {
+                label: "Delete session",
+                action: () =>
+                  confirmDelete({
+                    id,
+                    title: session.title,
+                    workspace: home.path,
+                  }),
+              },
+            ],
+          });
+        }
+        return;
+      }
       const items: Item[] = [];
       if (!app.getState().busy)
         items.push({
@@ -186,6 +226,7 @@ export function Interactions() {
         { label: "Command palette", action: () => set({ palette: true }) },
         { label: "Files", action: () => navigate("Files") },
         { label: "Review changes", action: () => navigate("Changes") },
+        { label: "Skills", action: () => navigate("Skills") },
         { label: "Settings", action: () => navigate("Settings") },
       );
       if (app.getState().page === "Workbench")
@@ -226,6 +267,28 @@ export function Interactions() {
       document.removeEventListener("click", press, true);
     };
   }, []);
+  if (pending)
+    return (
+      <Modal title="Delete session?" close={() => confirmDelete(undefined)}>
+        <p className="my-4 break-words">
+          Permanently delete “{pending.title}” and its activity history? Project
+          files will stay on disk.
+        </p>
+        <div className="flex justify-end gap-3">
+          <button onClick={() => confirmDelete(undefined)}>Cancel</button>
+          <button
+            className="remove-session"
+            disabled={busy}
+            onClick={() => {
+              confirmDelete(undefined);
+              void deleteSession(pending.id, pending.workspace);
+            }}
+          >
+            Delete session
+          </button>
+        </div>
+      </Modal>
+    );
   return menu ? (
     <Popup
       key={menu.pos.x + "-" + menu.pos.y}

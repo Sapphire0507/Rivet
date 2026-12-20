@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { WorkLog } from "./live";
 import { Agent, Picker } from "./interactions";
 import { memo, useState, useRef, useEffect } from "react";
 import {
@@ -126,9 +128,28 @@ function Streaming() {
     </article>
   ) : null;
 }
+function followPointer(event: React.PointerEvent<HTMLDivElement>) {
+  const layer = event.currentTarget.lastElementChild as HTMLElement;
+  if (
+    event.pointerType !== "mouse" ||
+    !layer.classList.contains("pointer-light")
+  )
+    return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  layer.style.setProperty(
+    "--spot",
+    "translate3d(" +
+      (event.clientX - rect.left - 70) +
+      "px," +
+      (event.clientY - rect.top - 70) +
+      "px,0)",
+  );
+}
 function Transcript() {
   const messages = task((s) => s.messages),
     status = task((s) => s.status);
+  let turn = -1;
+  const lastTurn = messages.filter((m) => m.role === "user").length - 1;
   const area = useRef<HTMLDivElement>(null),
     stick = useRef(true);
   const [away, mark] = useState(false);
@@ -141,40 +162,48 @@ function Transcript() {
     return () => ro.disconnect();
   }, []);
   return (
-    <div
-      className="thread"
-      ref={area}
-      onScroll={(e) => {
-        const el = e.currentTarget;
-        stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 64;
-        mark(!stick.current);
-      }}
-    >
-      <div className="flow">
-        {messages.length ? (
-          <>
-            {messages.map((m, i) => (
-              <Message key={i} {...m} />
-            ))}
-            <Streaming />
-            {status !== "running" && (
-              <div className="stamp">{status.replaceAll("_", " ")}</div>
-            )}
-          </>
-        ) : (
-          <Start />
+    <div className="thread-shell" onPointerMove={followPointer}>
+      <div
+        className="thread"
+        ref={area}
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 64;
+          mark(!stick.current);
+        }}
+      >
+        <div className="flow">
+          {messages.length ? (
+            <>
+              {messages.map((m, i) => (
+                <Fragment key={i}>
+                  <Message {...m} />
+                  {m.role === "user" && (
+                    <WorkLog turn={++turn} last={turn === lastTurn} />
+                  )}
+                </Fragment>
+              ))}
+              <Streaming />
+              {status !== "running" && (
+                <div className="stamp">{status.replaceAll("_", " ")}</div>
+              )}
+            </>
+          ) : (
+            <Start />
+          )}
+        </div>
+        {away && (
+          <button
+            className="latest"
+            onClick={() => {
+              area.current!.scrollTop = area.current!.scrollHeight;
+            }}
+          >
+            <ArrowDown /> Latest
+          </button>
         )}
       </div>
-      {away && (
-        <button
-          className="latest"
-          onClick={() => {
-            area.current!.scrollTop = area.current!.scrollHeight;
-          }}
-        >
-          <ArrowDown /> Latest
-        </button>
-      )}
+      <div className="pointer-light" aria-hidden />
     </div>
   );
 }
@@ -334,6 +363,7 @@ function Trace({ events }: { events: EventData[] }) {
           e.role,
           e.agent_id,
           e.tool,
+          e.routing,
           e.failure,
           e.error,
           e.ok === false ? "failed" : "",
@@ -345,6 +375,7 @@ function Trace({ events }: { events: EventData[] }) {
     )
     .filter(
       (e) =>
+        e.routing ||
         e.tool ||
         e.iteration ||
         e.error ||
@@ -391,7 +422,8 @@ function Trace({ events }: { events: EventData[] }) {
         <details key={i} className={e.error || e.ok === false ? "bad" : ""}>
           <summary>
             <i />
-            {e.failure ||
+            {e.routing ||
+              e.failure ||
               e.tool ||
               e.error ||
               e.missing_evidence ||
@@ -409,6 +441,9 @@ function Trace({ events }: { events: EventData[] }) {
                   ? e.usage.total_tokens.toLocaleString() + " tokens"
                   : ""}
             </small>
+            {e.iteration != null && !e.tool && e.skills?.length ? (
+              <small className="skill-trace">{e.skills.join(" · ")}</small>
+            ) : null}
             {e.seconds != null && (
               <div className="duration" aria-hidden>
                 <b style={{ width: (100 * e.seconds) / longest + "%" }} />

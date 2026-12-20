@@ -1,0 +1,217 @@
+.work-log {
+  margin: 16px 0 20px;
+  padding: 0 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.log-toggle {
+  padding: 4px 0;
+  color: var(--muted);
+  gap: 6px;
+  font-size: 12px;
+}
+.log-toggle svg {
+  transition: transform 0.18s ease;
+}
+.log-toggle[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.log-list {
+  margin: 6px 0 10px 8px;
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+.log-item,
+.live-line,
+.live-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.log-item {
+  padding: 7px 0;
+  overflow-wrap: anywhere;
+}
+.log-item > svg:last-child {
+  color: var(--good);
+  width: 15px;
+}
+.log-item[data-failed="true"],
+.log-item[data-failed="true"] > svg,
+.log-toggle span,
+.work-log p {
+  color: light-dark(#a03928, #ff9280);
+}
+.work-log time {
+  margin-left: auto;
+  font: 11px var(--mono);
+  color: var(--muted);
+  flex: none;
+}
+.work-log code {
+  color: var(--ink);
+  font: 12px var(--mono);
+  overflow-wrap: anywhere;
+}
+.live-line {
+  padding: 10px 0;
+  color: var(--accent);
+  font-weight: 550;
+}
+.live-label {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.live-core {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.live-core i {
+  width: 3px;
+  height: 12px;
+  border-radius: 3px;
+  background: currentColor;
+}
+.live-core i:nth-child(2) {
+  height: 18px;
+  animation-delay: -0.62s;
+}
+.live-core i:last-child {
+  animation-delay: -0.32s;
+}
+.live-line[data-paused="true"] {
+  color: var(--muted);
+}
+.thread {
+  isolation: isolate;
+}
+.flow {
+  position: relative;
+}
+.compose-wrap {
+  position: relative;
+  isolation: isolate;
+}
+.compose-wrap:has(.running)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -50px 5% 0;
+  background:
+    radial-gradient(
+      ellipse at 45% 60%,
+      color-mix(in srgb, var(--accent) 20%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(ellipse at 75% 60%, #8975ff24, transparent 55%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live-line[data-paused="false"] .live-core i {
+    animation-name: signal;
+    animation-duration: 0.94s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+  .compose-wrap:has(.running)::before {
+    animation: warmth 4s ease-in-out infinite alternate;
+  }
+  .message,
+  .live-label,
+  .log-item,
+  .live-line {
+    animation: arrive 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .composer button:enabled:hover svg,
+  .log-toggle:hover {
+    color: var(--accent);
+  }
+  .composer button.primary:enabled:hover svg {
+    color: inherit;
+    translate: 0 -2px;
+  }
+  .composer button svg {
+    transition:
+      translate 0.16s ease,
+      color 0.16s ease;
+  }
+  .composer button:enabled:active,
+  .log-toggle:active {
+    scale: 0.95;
+  }
+  .composer:focus-within {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 9%, transparent);
+  }
+}
+@keyframes signal {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes warmth {
+  from {
+    opacity: 0.5;
+    transform: translateX(-4%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(4%);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pointer-light {
+  display: none;
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .thread-shell .pointer-light {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s;
+  }
+  .thread-shell:hover .pointer-light {
+    opacity: 1;
+  }
+  .pointer-light::after {
+    content: "";
+    display: block;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent
+    );
+    transform: var(--spot, translate(-200px, -200px));
+  }
+}
+.thread-shell {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}

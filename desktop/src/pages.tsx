@@ -1,3 +1,4 @@
+import { Skills } from "./skills";
 import { Resources, Trials, Residency } from "./resources";
 import { Picker } from "./interactions";
 import { useEffect, useState, useMemo, type ReactNode } from "react";
@@ -99,6 +100,8 @@ function Sessions() {
           className="record"
           disabled={!!busy}
           key={s.id}
+          data-session-id={s.id}
+          aria-haspopup="menu"
           onClick={() => loadSession(s.id)}
         >
           <div>
@@ -525,7 +528,9 @@ export default function Pages({ page }: { page: Page }) {
   return (
     <div className="page">
       <div className="pagebody">
-        {page === "Settings" ? (
+        {page === "Skills" ? (
+          <Skills />
+        ) : page === "Settings" ? (
           <Settings />
         ) : page === "Usage" ? (
           <Usage />

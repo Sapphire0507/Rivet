@@ -1,0 +1,132 @@
+.skill-search,
+.skill-heading,
+.skill-import {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.skill-search {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  color: var(--muted);
+}
+.skill-search input {
+  flex: 1;
+  min-width: 145px;
+  color: var(--ink);
+}
+.skill-grid {
+  display: grid;
+  grid-template-columns: minmax(210px, 34%) 1fr;
+  gap: clamp(16px, 4vw, 52px);
+  padding-bottom: 42px;
+  align-items: start;
+}
+.skill-grid h3 {
+  font: 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  margin: 22px 0 9px;
+}
+.skill-row {
+  width: 100%;
+  justify-content: flex-start;
+  font: 13px var(--mono);
+  padding: 9px;
+  overflow-wrap: anywhere;
+}
+.skill-row span {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+}
+.skill-row[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  color: var(--accent);
+}
+.skill-inspector,
+.skill-import {
+  border: 1px solid var(--line);
+  padding: 22px;
+  border-radius: 14px;
+  background: var(--rail);
+  margin: 21px 0;
+  overflow-wrap: anywhere;
+}
+.skill-inspector {
+  position: sticky;
+  top: 12px;
+}
+.skill-heading {
+  justify-content: space-between;
+}
+.skill-heading h2 {
+  font: 18px var(--mono);
+}
+.skill-heading button {
+  border-color: var(--line);
+  font-size: 12px;
+}
+.skill-heading i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.skill-heading [aria-checked="true"] i {
+  background: var(--good);
+}
+.skill-grid p,
+.skill-import p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+.skill-grid pre {
+  white-space: pre-wrap;
+  font: 13px/1.65 var(--mono);
+  background: var(--base);
+  padding: 15px;
+  border-radius: 8px;
+  max-height: 29vh;
+  overflow: auto;
+}
+.skill-grid dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: 10px;
+  padding: 15px 0;
+  border-block: 1px solid var(--line);
+}
+.skill-grid dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.skill-grid dd {
+  font: 18px var(--mono);
+  margin-top: 5px;
+}
+.skill-trace {
+  overflow-wrap: anywhere;
+  color: var(--accent);
+}
+.skill-import button {
+  border-color: var(--line);
+}
+@media (max-width: 760px) {
+  .skill-grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .skill-grid > div {
+    width: 100%;
+    max-height: 28vh;
+    overflow: auto;
+  }
+  .skill-inspector {
+    width: 100%;
+    position: static;
+  }
+}

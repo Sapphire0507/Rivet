@@ -14,6 +14,7 @@ import {
   ChevronDown,
   Command,
   Cpu,
+  Library,
   Files,
   Folder,
   GitCompare,
@@ -55,6 +56,7 @@ const links = [
   ["Files", Files],
   ["Changes", GitCompare],
   ["Models", Cpu],
+  ["Skills", Library],
   ["Usage", Activity],
   ["Settings", Settings],
 ] as const;
@@ -203,6 +205,8 @@ function Nav({ page }: { page: Page }) {
             key={s.id}
             disabled={!!busy}
             title={s.title}
+            data-session-id={s.id}
+            aria-haspopup="menu"
             onClick={() => loadSession(s.id)}
             aria-current={id === s.id ? "true" : undefined}
           >

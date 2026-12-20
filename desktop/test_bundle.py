@@ -40,6 +40,13 @@ with tempfile.TemporaryDirectory() as tmp:
         )
         line = proc.stdout.readline()
         assert str(Path(tmp).resolve()) in line and '"sessions"' in line, line
+        print(
+            json.dumps(dict(action="skills", request="skills")),
+            file=proc.stdin,
+            flush=True,
+        )
+        line = proc.stdout.readline()
+        assert "implementation-plan" in line and "truncation-recovery" in line, line
         proc.stdin.close()
         assert proc.wait(timeout=10) == 0
 print("Isolated runtime and workbench handshake passed")

@@ -145,11 +145,43 @@ try {
   await prompt.fill("Build an application in sample with a README.");
   await click("Send task");
   await btn("Approve once").waitFor();
+  await page
+    .locator(".live-label")
+    .filter({ hasText: "Waiting for approval" })
+    .waitFor();
+  assert(
+    await page
+      .locator(".thread")
+      .evaluate((el) => getComputedStyle(el).cursor.includes("url(")),
+  );
+  assert.equal(
+    await page
+      .locator(".live-core i")
+      .first()
+      .evaluate((el) => getComputedStyle(el).animationName),
+    "none",
+  );
   await snap("approval");
   await click("Approve for me");
   await page.getByText(/Created both files/).waitFor();
   assert(existsSync(cwd + "/sample/main.py"));
   await snap("done");
+  await page.locator(".log-toggle").click();
+  await page
+    .locator(".log-item")
+    .filter({ hasText: "sample/main.py" })
+    .first()
+    .waitFor();
+  await snap("live-history");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.mouse.move(550, 360);
+  await page.waitForFunction(() =>
+    document
+      .querySelector(".pointer-light")
+      .style.getPropertyValue("--spot")
+      .includes("translate3d"),
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const own = await page.locator(".message.mine").first().boundingBox();
   const reply = await page.locator(".message.reply").last().boundingBox();
   assert(own.x > reply.x);
@@ -165,6 +197,26 @@ try {
     .filter({ hasText: "batch_write" })
     .last()
     .waitFor();
+  await click("Skills");
+  const toggle = page.getByRole("switch", {
+    name: "Enable implementation-plan",
+  });
+  await toggle.waitFor();
+  await snap("skills");
+  issues += await axe();
+  await toggle.click();
+  await page.locator(".skill-heading [aria-checked=false]").waitFor();
+  await click("Import skill");
+  await page.getByLabel("Skill name").fill("review-changes");
+  await page.getByLabel("Skill file").setInputFiles({
+    name: "SKILL.md",
+    mimeType: "text/markdown",
+    buffer: Buffer.from("Review diff before completion."),
+  });
+  await click("Save skill");
+  await page.getByText("Review diff before completion.").waitFor();
+  await page.getByLabel("Search skills").fill("syntax");
+  await page.getByRole("switch", { name: "Enable syntax-repair" }).waitFor();
   await click("Settings");
   await page.getByText("API credentials").waitFor();
   await snap("settings");
@@ -178,7 +230,10 @@ try {
   issues += await axe();
   await click("Models");
   await click("Check Ollama residency");
-  await page.getByText(/VRAM unavailable/).first().waitFor();
+  await page
+    .getByText(/VRAM unavailable/)
+    .first()
+    .waitFor();
   await click("Usage");
   await page.getByText("492", { exact: true }).first().waitFor();
   await click("Trial history");
@@ -232,7 +287,27 @@ try {
   await click("Approve once");
   await page.getByText(/Wrote demo/).waitFor();
   assert(existsSync(cwd + "/demo/a.py") && existsSync(cwd + "/demo/b.md"));
-  await click("Close task");
+  const recent = page.locator("[data-session-id][aria-current=true]").first();
+  await recent.click({ button: "right" });
+  const remove = page.getByRole("menuitem", { name: "Delete session" });
+  await remove.click();
+  await click("Cancel");
+  await recent.waitFor();
+  await click("Sessions");
+  const row = page
+    .locator(".record[data-session-id]")
+    .filter({ hasText: "demo/a.py" });
+  await row.click({ button: "right" });
+  await remove.click();
+  await snap("delete-session");
+  await click("Delete session");
+  await row.waitFor({ state: "detached" });
+  await click("Refresh");
+  await page.locator(".record[data-session-id]").first().waitFor();
+  assert.equal(await row.count(), 0);
+  assert(existsSync(cwd + "/demo/a.py"));
+  await click("Workbench");
+  assert.equal(await page.locator(".message.mine").count(), 0);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(250);
   await snap("phone");

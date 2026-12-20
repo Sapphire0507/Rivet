@@ -190,3 +190,93 @@ async def test_plan_checklist_work_order(tmp_path: Path) -> None:
     ]
     assert store.get(a.state.id).todos == a.state.todos
     store.db.close()
+
+
+def test_tool_target_omits_private_arguments_and_file_content() -> None:
+    from rivet.agent import tool_target
+
+    cfg = load()
+    assert (
+        tool_target("run_command", '{"program":"python","args":["private"]}', cfg)
+        == "python"
+    )
+    assert (
+        tool_target(
+            "batch_write",
+            '{"files":[{"path":"x.py","content":"private"},{"path":"README.md"}]}',
+            cfg,
+        )
+        == "x.py, README.md"
+    )
+    assert (
+        tool_target("edit_file", '{"path":"src/file.py","new":"private"}', cfg)
+        == "src/file.py"
+    )
+    assert tool_target("write_file", "{", cfg) == ""
+    assert tool_target("run_command", '{"program":"python; echo secret"}', cfg) == ""
+
+
+def test_session_delete_is_workspace_scoped(tmp_path: Path) -> None:
+    from rivet.memory import Store
+
+    db = tmp_path / "sessions.db"
+    other = tmp_path / "other"
+    other.mkdir()
+    first = Store(db, Root(tmp_path, load()))
+    second = Store(db, Root(other, load()))
+    state = State("keep private", "local4")
+    first.save(state)
+    with pytest.raises(Failure):
+        second.delete_session(state.id)
+    assert first.get(state.id).task == state.task
+    first.delete_session(state.id)
+    with pytest.raises(Failure):
+        first.get(state.id)
+    first.db.close()
+    second.db.close()
+
+
+def test_budgeted_groups():
+    from rivet.discovery import detected
+    from rivet.local_steps import write_group
+
+    p = detected("ollama", "qwen2.5-coder:3b-instruct-q5_K_M", {}, True)
+    assert (p.context, p.output) == (12288, 4096)
+
+    def count(*paths):
+        return write_group(list(paths), [], p.output, 4)[0]
+
+    assert count("a.py", "b.py", "c.py", "d.py") == 3
+    assert count("cli.py", "database.py") == 1
+    assert count("tests/test_a.py", "tests/test_b.py", "tests/test_c.py") == 2
+    assert count("a.py", "test_a.py") == 1
+    assert count("a.txt", "b.txt", "c.txt", "d.txt") == 4
+    assert count("ledger/__init__.py", "ledger/cli.py", "ledger/database.py") == 2
+
+
+async def test_batch_restored_after_truncation(tmp_path: Path) -> None:
+    from rivet.discovery import detected
+
+    script = Script(
+        Failure("incomplete generation"),
+        calls(("write_file", '{"path":"a.txt","content":"a"}')),
+        calls(
+            (
+                "batch_write",
+                '{"files":[{"path":"b.txt","content":"b"},{"path":"c.txt","content":"c"}]}',
+            )
+        ),
+    )
+    a = agent(tmp_path, script)
+    a.cfg.models["coder"] = detected(
+        "ollama", "qwen2.5-coder:3b-instruct-q5_K_M", {}, True
+    )
+    a.state.model = "coder"
+    a.state.task = "Create a.txt, b.txt and c.txt containing their respective letters."
+    await a.run()
+    assert [e["group_size"] for e in a.state.events if "routing" in e] == [3, 1, 2]
+    assert [e["tool"] for e in a.state.events if "tool" in e] == [
+        "write_file",
+        "batch_write",
+    ]
+    assert [a.tools.root.read(n + ".txt") for n in "abc"] == list("abc")

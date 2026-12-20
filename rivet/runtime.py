@@ -83,6 +83,9 @@ class Runtime:
             return allowed
 
         reg = Registry(root, consent, self.stream)
+        from .skills import Library
+
+        reg.library = Library(self.store)
         install(reg)
         knowledge.install(reg)
         reg.add(
@@ -192,7 +195,6 @@ class Runtime:
         )
         experience = self.store.experience(s.model)
         if experience["prefer_single"]:
-            agent.cfg = reg.root.cfg.model_copy(deep=True)
-            agent.cfg.agent.auto_batch = False
-            agent.event(adaptation="prefer single writes", **experience)
+            agent.batch_cap = 2
+            agent.event(adaptation="limit automatic batches to pairs", **experience)
         return await agent.run()

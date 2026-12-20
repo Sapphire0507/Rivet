@@ -30,6 +30,7 @@ def budget(
     bytes_per_token: float = 3,
     *,
     drafting: bool = False,
+    guidance: str = "",
 ) -> list[Data]:
     def count(value: object) -> int:
         return int((estimate(value) * 3) / bytes_per_token + 0.999)
@@ -40,6 +41,7 @@ def budget(
         {
             "role": "user",
             "content": state.task
+            + guidance
             + (
                 "\nDesign: "
                 + state.approach
@@ -126,6 +128,7 @@ class Store:
         os.close(fd)
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.executescript("""CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,root TEXT,data TEXT,updated REAL);
+  CREATE TABLE IF NOT EXISTS skill_settings(root TEXT,name TEXT,enabled INTEGER,body TEXT,PRIMARY KEY(root,name));
   CREATE TABLE IF NOT EXISTS trials(root TEXT NOT NULL, recorded INTEGER NOT NULL, payload TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS notes(id INTEGER PRIMARY KEY,root TEXT NOT NULL,kind TEXT NOT NULL,body TEXT NOT NULL,source TEXT NOT NULL,updated REAL NOT NULL);
   CREATE TABLE IF NOT EXISTS note_state(note INTEGER PRIMARY KEY, revision INTEGER, confirmed INTEGER, valid INTEGER, confidence REAL, expires INTEGER);
@@ -286,6 +289,14 @@ class Store:
                     json.dumps(clean_record(asdict(state), self.root.cfg)),
                 ),
             )
+
+    def delete_session(self, session_id: str) -> None:
+        with self.db:
+            deleted = self.db.execute(
+                "DELETE FROM sessions WHERE root=? AND id=?", (self.key, session_id)
+            )
+            if deleted.rowcount != 1:
+                raise Failure("Unknown session for this workspace")
 
     def get(self, id: str) -> "State":
         from .agent import State

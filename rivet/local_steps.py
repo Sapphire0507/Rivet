@@ -461,3 +461,69 @@ def recover_fenced_test(
         except (ValueError, KeyError, AttributeError, TypeError, RecursionError):
             continue
     return None
+
+
+def write_group(
+    paths: list[str],
+    todos: list[Data],
+    output: int,
+    limit: int,
+    *,
+    explicit: bool = False,
+    recovery: bool = False,
+) -> tuple[int, str]:
+    """Pack an ordered prefix. Estimates include JSON overhead and leave headroom."""
+    if not paths:
+        return 0, ""
+    if recovery:
+        return 1, "Repair one file before retrying batches"
+    if len(paths) == 1:
+        return 1, "Last pending file"
+    if explicit:
+        return min(24, len(paths)), "Requested batch"
+    if limit <= 1:
+        return 1, "Automatic batching disabled"
+    if output < 2048:
+        return min(limit, len(paths), 2), "Compact model pair"
+    actions = {t.get("path"): str(t.get("action", "")) for t in todos}
+    remaining = output * 9 // 10
+    count = 0
+    for path in paths[:limit]:
+        file = PurePosixPath(path)
+        action = actions.get(path, "")
+        if file.name == "__init__.py":
+            cost = 120
+        elif file.name.startswith("test_") or file.stem.endswith("_test"):
+            if any(
+                PurePosixPath(p).stem
+                == file.stem.removeprefix("test_").removesuffix("_test")
+                for p in paths[:count]
+            ):
+                return count, "Write the implementation before its tests"
+            cost = 1550
+        elif file.stem in {
+            "cli",
+            "database",
+            "business_logic",
+            "service",
+            "server",
+        } or re.search(
+            r"(?i)\b(?:argparse|migration|CRUD|persistence|authentication)\b", action
+        ):
+            cost = 2150
+        elif file.suffix in {".md", ".rst"}:
+            cost = 650
+        elif file.suffix in {".txt", ".ini", ".toml", ".json", ".cfg", ".yaml", ".yml"}:
+            cost = 220
+        else:
+            cost = 1050 if output >= 3000 else 800
+        cost += max(0, len(action) - 60) * 3 + len(path)
+        if cost > remaining:
+            break
+        count += 1
+        remaining -= cost
+    return (
+        (count, "Fits output budget")
+        if count >= 2
+        else (1, "Next pair may exceed output budget")
+    )

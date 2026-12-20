@@ -5,7 +5,7 @@ base_url="http://127.0.0.1:11434/v1"
 type="ollama"
 base_url="http://127.0.0.1:11434/api"
 threads=2
-timeout=240
+timeout=1800
 keep_alive="10m"
 [providers.gemini]
 base_url="https://generativelanguage.googleapis.com/v1beta/openai"
